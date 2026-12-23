@@ -2,7 +2,18 @@
 
 The project files keep their original name, `HalalLens`. People who use the app never see it.
 
-An iPhone app (iOS 17 or later) that checks whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
+A web app and an iPhone app (iOS 17 or later) that check whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
+
+## The web app (free)
+
+The `web` folder holds a version that runs in a phone's browser: **https://qaharpa.github.io/HalalLens/**
+
+- **To publish it the first time:** open **Settings > Pages** in this repository and set **Source** to **GitHub Actions**. Then open **Actions**, choose "3. Publish the web app" and press **Run workflow**. After that, it publishes itself whenever the web app changes.
+- **To put it on a phone:** open the link in Safari on iPhone, tap **Share**, then **Add to Home Screen**. On Android, use the browser menu.
+- **Differences from the iPhone app:** it doesn't guess what a food is from its appearance, Nearby opens a maps app, and Urdu labels usually need to be typed.
+- **If you change the halal rules** in `HalalLens/Core`, run `sh web/tools/export-rules.sh` so the web app gets them too. It needs a Swift compiler.
+
+# The iPhone app
 
 ## Part 1: see the app without a Mac (free)
 
@@ -78,4 +89,5 @@ A photo of the food alone never gives Haram, and gives Halal only for what looks
 - `Core`: rules, verdicts, allergy checks and barcode parsing
 - `Services`: photo reading and product lookup
 - `Views`: screens
+- `web`: the web app
 - `CoreTests`: checks for the rules. The command to run them is at the top of `main.swift`.

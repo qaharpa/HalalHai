@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://world.openfoodfacts.org; img-src 'self' data: blob: https://*.openfoodfacts.org; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halal Hai?</title>
+<meta name="description" content="Check whether food is halal from its barcode or ingredients.">
+<meta name="theme-color" content="#1b3f8b">
+<meta name="apple-mobile-web-app-title" content="Halal Hai?">
+<meta property="og:title" content="Halal Hai?">
+<meta property="og:description" content="Check whether food is halal from its barcode or ingredients.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="screen"></main>
+<nav id="tabs"></nav>
+<div id="busy" role="status" hidden></div>
+<noscript>Halal Hai? needs JavaScript to run.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

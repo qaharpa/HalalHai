@@ -1,0 +1,402 @@
+{
+  "additives" : {
+    "120" : [
+      "doubtful",
+      "reason.carmine"
+    ],
+    "422" : [
+      "doubtful",
+      "reason.glycerine"
+    ],
+    "430" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "431" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "432" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "433" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "434" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "435" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "436" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "441" : [
+      "doubtful",
+      "reason.gelatine"
+    ],
+    "470" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "471" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "472" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "473" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "474" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "475" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "476" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "477" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "478" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "479" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "481" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "482" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "483" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "491" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "492" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "493" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "494" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "495" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "542" : [
+      "doubtful",
+      "reason.bone"
+    ],
+    "570" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "572" : [
+      "doubtful",
+      "reason.emulsifier"
+    ],
+    "627" : [
+      "doubtful",
+      "reason.nucleotide"
+    ],
+    "631" : [
+      "doubtful",
+      "reason.nucleotide"
+    ],
+    "635" : [
+      "doubtful",
+      "reason.nucleotide"
+    ],
+    "640" : [
+      "doubtful",
+      "reason.cysteine"
+    ],
+    "904" : [
+      "doubtful",
+      "reason.shellac"
+    ],
+    "920" : [
+      "doubtful",
+      "reason.cysteine"
+    ],
+    "921" : [
+      "doubtful",
+      "reason.cysteine"
+    ],
+    "1510" : [
+      "haram",
+      "reason.alcohol"
+    ],
+    "1518" : [
+      "doubtful",
+      "reason.glycerine"
+    ]
+  },
+  "diet" : {
+    "celery" : {
+      "tags" : [
+        "en:celery"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:sellerie\\p{L}*|celeriac|selderij|kereviz|seledri|celery|celeri|sedano|(?:و|ب|ل)?(?:ال)?سيلري|apio|(?:و|ب|ل)?(?:ال)?كرفس)(?![\\p{L}\\p{N}])"
+    },
+    "eggs" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:egg[\\s-]+free)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:eggs"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:mayonnaise|egg[\\s-]+white|egg[\\s-]+yolk|\\p{L}*vollei\\p{L}*|albumen|albumin|yumurta|eigelb|huevos|eieren|oeufs|huevo|telur|eggs|oeuf|eier|uovo|uova|(?:و|ب|ل)?(?:ال)?انڈا|(?:و|ب|ل)?(?:ال)?انڈي|egg|(?:و|ب|ل)?(?:ال)?بيض|ei)(?![\\p{L}\\p{N}])"
+    },
+    "fish" : {
+      "tags" : [
+        "en:fish"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:anchovies|sardines|anchovy|sardine|poisson|pescado|salmon|saumon|fisch\\p{L}*|pesce|tonno|balik|(?:و|ب|ل)?(?:ال)?مچهلي|fish|tuna|thon|atun|ikan|(?:و|ب|ل)?(?:ال)?تونه|cod|vis|(?:و|ب|ل)?(?:ال)?سمك)(?![\\p{L}\\p{N}])"
+    },
+    "gluten" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:wheat[\\s-]+free|ble[\\s-]+noir)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:gluten"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:semolina|couscous|frumento|froment|weizen\\p{L}*|gerste\\p{L}*|roggen\\p{L}*|dinkel\\p{L}*|gluten|barley|bulgur|seigle|hafer\\p{L}*|cebada|tarwe\\p{L}*|bugday|gandum|terigu|(?:و|ب|ل)?(?:ال)?غلوتين|(?:و|ب|ل)?(?:ال)?جلوتين|wheat|spelt|durum|trigo|grano|malt|oats|orge|orzo|arpa|(?:و|ب|ل)?(?:ال)?شعير|(?:و|ب|ل)?(?:ال)?گندم|rye|oat|ble|(?:و|ب|ل)?(?:ال)?قمح|(?:و|ب|ل)?(?:ال)?جو)(?![\\p{L}\\p{N}])"
+    },
+    "lupin" : {
+      "tags" : [
+        "en:lupin"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:altramuces|lupinen\\p{L}*|altramuz|lupine|lupins|lupini|lupin|(?:و|ب|ل)?(?:ال)?ترمس)(?![\\p{L}\\p{N}])"
+    },
+    "milk" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:manteca[\\s-]+de[\\s-]+cacao|cream[\\s-]+of[\\s-]+tartar|beurre[\\s-]+de[\\s-]+cacao|creme[\\s-]+de[\\s-]+tartre|burro[\\s-]+di[\\s-]+cacao|latte[\\s-]+di[\\s-]+cocco|(?:و|ب|ل)?(?:ال)?حليب[\\s-]+جوز[\\s-]+الهند|coconut[\\s-]+cream|peanut[\\s-]+butter|almond[\\s-]+butter|creme[\\s-]+de[\\s-]+coco|leche[\\s-]+de[\\s-]+coco|coconut[\\s-]+milk|cocoa[\\s-]+butter|butter[\\s-]+beans|lait[\\s-]+de[\\s-]+coco|vegan[\\s-]+cheese|(?:و|ب|ل)?(?:ال)?زبده[\\s-]+الكاكاو|almond[\\s-]+milk|shea[\\s-]+butter|nut[\\s-]+butter|rice[\\s-]+milk|oat[\\s-]+milk|soy[\\s-]+milk)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:milk"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:milk[\\s-]+solids|mantequilla|buttermilk|lactoserum|caseinate|formaggio|sut[\\s-]+tozu|lactose|yoghurt|fromage|\\p{L}*milch\\p{L}*|butter|cheese|casein|yogurt|beurre|molke\\p{L}*|cream|creme|sahne|kase\\p{L}*|leche|queso|latte|burro|panna|melk\\p{L}*|milk|whey|ghee|lait|nata|susu|keju|(?:و|ب|ل)?(?:ال)?حليب|(?:و|ب|ل)?(?:ال)?زبده|(?:و|ب|ل)?(?:ال)?دوده|(?:و|ب|ل)?(?:ال)?مكهن|sut|(?:و|ب|ل)?(?:ال)?لبن|(?:و|ب|ل)?(?:ال)?جبن)(?![\\p{L}\\p{N}])"
+    },
+    "mustard" : {
+      "tags" : [
+        "en:mustard"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:moutarde|mosterd\\p{L}*|mustard|mostaza|senape|hardal|senf\\p{L}*|(?:و|ب|ل)?(?:ال)?سرسوں|(?:و|ب|ل)?(?:ال)?خردل)(?![\\p{L}\\p{N}])"
+    },
+    "nuts" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:noix[\\s-]+de[\\s-]+muscade|noix[\\s-]+de[\\s-]+coco|ground[\\s-]+nuts|(?:و|ب|ل)?(?:ال)?جوزه[\\s-]+الطيب|(?:و|ب|ل)?(?:ال)?جوز[\\s-]+الهند)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:nuts"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:kacang[\\s-]+almond|brazil[\\s-]+nuts|pistachios|macadamias|brazil[\\s-]+nut|haselnuss\\p{L}*|haselnusse|tree[\\s-]+nuts|hazelnuts|pistachio|macadamia|noisettes|almendras|avellanas|amandelen|hazelnut|noisette|walnuss\\p{L}*|almendra|avellana|mandorle|nocciole|almonds|walnuts|cashews|amandes|mandel\\p{L}*|almond|walnut|cashew|pecans|amande|nueces|findik|(?:و|ب|ل)?(?:ال)?مكسرات|pecan|nusse|noten|badem|ceviz|(?:و|ب|ل)?(?:ال)?بادام|(?:و|ب|ل)?(?:ال)?اخروٹ|nuts|noix|noci|(?:و|ب|ل)?(?:ال)?بندق|(?:و|ب|ل)?(?:ال)?فستق|(?:و|ب|ل)?(?:ال)?كاجو|(?:و|ب|ل)?(?:ال)?كاجو|(?:و|ب|ل)?(?:ال)?پسته|(?:و|ب|ل)?(?:ال)?لوز|(?:و|ب|ل)?(?:ال)?جوز)(?![\\p{L}\\p{N}])"
+    },
+    "peanuts" : {
+      "tags" : [
+        "en:peanuts"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:(?:و|ب|ل)?(?:ال)?الفول[\\s-]+السوداني|peanut[\\s-]+butter|kacang[\\s-]+tanah|yer[\\s-]+fistigi|groundnuts|cacahuetes|cacahuetes|(?:و|ب|ل)?(?:ال)?فول[\\s-]+سوداني|groundnut|arachides|cacahuete|cacahuete|(?:و|ب|ل)?(?:ال)?مونگ[\\s-]+پهلي|arachide|erdnuss\\p{L}*|erdnusse|arachidi|peanuts|peanut|pinda\\p{L}*)(?![\\p{L}\\p{N}])"
+    },
+    "sesame" : {
+      "tags" : [
+        "en:sesame-seeds"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:sesame|tahini|sesame|sesam\\p{L}*|sesamo|sesamo|susam|tahin|wijen|(?:و|ب|ل)?(?:ال)?طحينه|(?:و|ب|ل)?(?:ال)?سمسم|(?:و|ب|ل)?(?:ال)?تل)(?![\\p{L}\\p{N}])"
+    },
+    "shellfish" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:oyster[\\s-]+mushrooms|oyster[\\s-]+mushroom)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:crustaceans",
+        "en:molluscs"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:crustaceans|crustacean|krebstiere|shellfish|crevettes|crayfish|molluscs|scallops|crevette|garnelen|garnalen|shrimps|lobster|mollusc|oysters|mussels|octopus|scallop|camaron|gamberi|karides|prawns|shrimp|oyster|mussel|gambas|(?:و|ب|ل)?(?:ال)?روبيان|(?:و|ب|ل)?(?:ال)?جهينگا|prawn|squid|clams|crabe|udang|(?:و|ب|ل)?(?:ال)?جمبري|crab|clam)(?![\\p{L}\\p{N}])"
+    },
+    "soy" : {
+      "tags" : [
+        "en:soybeans"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:soya[\\s-]+beans|soya[\\s-]+bean|soybeans|soybean|edamame|kedelai|soja\\p{L}*|soya|tofu|(?:و|ب|ل)?(?:ال)?صويا|(?:و|ب|ل)?(?:ال)?سويا|soy)(?![\\p{L}\\p{N}])"
+    },
+    "sulphites" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:220[\\s-]+kcal|221[\\s-]+kcal|222[\\s-]+kcal|223[\\s-]+kcal|224[\\s-]+kcal|228[\\s-]+kcal|220[\\s-]+mg|220[\\s-]+ml|220[\\s-]+kj|220[\\s-]+g)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:sulphur-dioxide-and-sulphites"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:sulphur[\\s-]+dioxide|sulfur[\\s-]+dioxide|metabisulphite|schwefeldioxid|metabisulfite|sulphites|sulphite|sulfites|sulfitos|sulfite|sulfit\\p{L}*|solfiti|(?:و|ب|ل)?(?:ال)?كبريتيت|e220|e221|e222|e223|e224|e225|e226|e227|e228|220|221|222|223|224|228)(?![\\p{L}\\p{N}])"
+    },
+    "vegan" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:manteca[\\s-]+de[\\s-]+cacao|oyster[\\s-]+mushrooms|cream[\\s-]+of[\\s-]+tartar|beurre[\\s-]+de[\\s-]+cacao|creme[\\s-]+de[\\s-]+tartre|oyster[\\s-]+mushroom|burro[\\s-]+di[\\s-]+cacao|latte[\\s-]+di[\\s-]+cocco|(?:و|ب|ل)?(?:ال)?حليب[\\s-]+جوز[\\s-]+الهند|coconut[\\s-]+cream|peanut[\\s-]+butter|almond[\\s-]+butter|creme[\\s-]+de[\\s-]+coco|leche[\\s-]+de[\\s-]+coco|coconut[\\s-]+milk|cocoa[\\s-]+butter|butter[\\s-]+beans|lait[\\s-]+de[\\s-]+coco|vegan[\\s-]+cheese|(?:و|ب|ل)?(?:ال)?زبده[\\s-]+الكاكاو|almond[\\s-]+milk|shea[\\s-]+butter|nut[\\s-]+butter|rice[\\s-]+milk|oat[\\s-]+milk|soy[\\s-]+milk)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:crustaceans",
+        "en:eggs",
+        "en:fish",
+        "en:milk",
+        "en:molluscs"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:animal[\\s-]+rennet|crustaceans|milk[\\s-]+solids|mantequilla|crustacean|krebstiere|buttermilk|lactoserum|mayonnaise|anchovies|shellfish|crevettes|caseinate|formaggio|egg[\\s-]+white|sardines|crayfish|molluscs|scallops|crevette|garnelen|garnalen|sut[\\s-]+tozu|egg[\\s-]+yolk|\\p{L}*vollei\\p{L}*|anchovy|sardine|poisson|pescado|shrimps|lobster|mollusc|oysters|mussels|octopus|scallop|camaron|gamberi|karides|lactose|yoghurt|fromage|\\p{L}*milch\\p{L}*|albumen|albumin|yumurta|beeswax|shellac|salmon|saumon|fisch\\p{L}*|prawns|shrimp|oyster|mussel|gambas|(?:و|ب|ل)?(?:ال)?روبيان|(?:و|ب|ل)?(?:ال)?جهينگا|butter|cheese|casein|yogurt|beurre|molke\\p{L}*|eigelb|huevos|eieren|pesce|tonno|balik|(?:و|ب|ل)?(?:ال)?مچهلي|prawn|squid|clams|crabe|udang|(?:و|ب|ل)?(?:ال)?جمبري|cream|creme|sahne|kase\\p{L}*|leche|queso|latte|burro|panna|melk\\p{L}*|oeufs|huevo|telur|honey|honig|miele|fish|tuna|thon|atun|ikan|(?:و|ب|ل)?(?:ال)?تونه|crab|clam|milk|whey|ghee|lait|nata|susu|keju|(?:و|ب|ل)?(?:ال)?حليب|(?:و|ب|ل)?(?:ال)?زبده|(?:و|ب|ل)?(?:ال)?دوده|(?:و|ب|ل)?(?:ال)?مكهن|eggs|oeuf|eier|uovo|uova|(?:و|ب|ل)?(?:ال)?انڈا|(?:و|ب|ل)?(?:ال)?انڈي|miel|madu|e901|e904|cod|vis|(?:و|ب|ل)?(?:ال)?سمك|sut|(?:و|ب|ل)?(?:ال)?لبن|(?:و|ب|ل)?(?:ال)?جبن|egg|(?:و|ب|ل)?(?:ال)?بيض|bal|(?:و|ب|ل)?(?:ال)?عسل|(?:و|ب|ل)?(?:ال)?شهد|ei)(?![\\p{L}\\p{N}])"
+    },
+    "vegetarian" : {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:oyster[\\s-]+mushrooms|oyster[\\s-]+mushroom)(?![\\p{L}\\p{N}])",
+      "tags" : [
+        "en:crustaceans",
+        "en:fish",
+        "en:molluscs"
+      ],
+      "terms" : "(?<![\\p{L}\\p{N}])(?:animal[\\s-]+rennet|crustaceans|crustacean|krebstiere|anchovies|shellfish|crevettes|sardines|crayfish|molluscs|scallops|crevette|garnelen|garnalen|anchovy|sardine|poisson|pescado|shrimps|lobster|mollusc|oysters|mussels|octopus|scallop|camaron|gamberi|karides|salmon|saumon|fisch\\p{L}*|prawns|shrimp|oyster|mussel|gambas|(?:و|ب|ل)?(?:ال)?روبيان|(?:و|ب|ل)?(?:ال)?جهينگا|pesce|tonno|balik|(?:و|ب|ل)?(?:ال)?مچهلي|prawn|squid|clams|crabe|udang|(?:و|ب|ل)?(?:ال)?جمبري|fish|tuna|thon|atun|ikan|(?:و|ب|ل)?(?:ال)?تونه|crab|clam|cod|vis|(?:و|ب|ل)?(?:ال)?سمك)(?![\\p{L}\\p{N}])"
+    }
+  },
+  "haramCategories" : {
+    "en:alcoholic-beverages" : "reason.alcohol",
+    "en:beers" : "reason.alcohol",
+    "en:hams" : "reason.pork",
+    "en:hard-liquors" : "reason.alcohol",
+    "en:pork" : "reason.pork",
+    "en:pork-and-its-products" : "reason.pork",
+    "en:pork-meat" : "reason.pork",
+    "en:porks" : "reason.pork",
+    "en:spirits" : "reason.alcohol",
+    "en:wines" : "reason.alcohol"
+  },
+  "needs" : [
+    "gluten",
+    "milk",
+    "eggs",
+    "peanuts",
+    "nuts",
+    "sesame",
+    "soy",
+    "fish",
+    "shellfish",
+    "mustard",
+    "celery",
+    "lupin",
+    "sulphites",
+    "vegetarian",
+    "vegan"
+  ],
+  "patterns" : {
+    "bare" : "(?<!\\d)(\\d{3,4})(?!\\d)",
+    "claim" : "(?<![\\p{L}\\p{N}])(?:halal|helal|(?:و|ب|ل)?(?:ال)?حلال)(?![\\p{L}\\p{N}])",
+    "classGroup" : "(?:emulsifiers?|colou?rs?|colou?rings?|flavou?r enhancers?|humectants?|glazing agents?|stabili[sz]ers?|thickeners?|anti-?caking agents?|flour treatment agents?|gelling agents?|additives?|food acids?|raising agents?|acidity regulators?|improvers?)[\\s:]*(\\([^)]{0,160}\\)|(?:[(\\[]?\\s*(?:e|ins)?\\s?\\d{3,4}[a-i]?\\s*[)\\]]?(?:\\s*(?:,|&|and|;)\\s*)?)+)",
+    "coded" : "(?<![\\p{L}\\p{N}])(?:e|ins)[\\s.-]?(\\d{3,4})(?:[a-i]|i{1,3}|iv|v)?(?![\\p{L}\\p{N}])",
+    "denial" : "(?<![\\p{L}\\p{N}])(?:tidak[\\s-]+halal|nicht[\\s-]+halal|not[\\s-]+halal|non[\\s-]+halal|non-halal|pas[\\s-]+halal|(?:و|ب|ل)?(?:ال)?غير[\\s-]+حلال|haram)(?![\\p{L}\\p{N}])",
+    "header" : "(?<![\\p{L}\\p{N}])(?:(?:و|ب|ل)?(?:ال)?اجزايي[\\s-]+تركيبي|ingredientes|ingredienten|ingredients|ingredients|ingredienti|icindekiler|bahan-bahan|ingredient|komposisi|(?:و|ب|ل)?(?:ال)?المكونات|zutaten|ramuan|(?:و|ب|ل)?(?:ال)?مكونات|(?:و|ب|ل)?(?:ال)?اجزاء)(?![\\p{L}\\p{N}])",
+    "partial" : "(?:halal|helal)[\\s-]+(?:certified[\\s-]+)?(?:beef|lamb|chicken|gelatine?|meat|turkey|mutton|veal|goat|sausages?|bacon)",
+    "trace" : "(?:may (?:also )?contain|may be present|traces? of|peut contenir|traces? de|kann spuren|spuren von|puede contener|trazas de|puo contenere|tracce di|kan sporen|eser miktarda|mungkin mengandung|قد يحتوي)[^.;]{0,120}"
+  },
+  "rules" : [
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:chicken[\\s-]+mortadella|turkey[\\s-]+mortadella|vegetarian[\\s-]+bacon|turkey[\\s-]+pepperoni|bacon[\\s-]+flavouring|jambon[\\s-]+de[\\s-]+poulet|vegan[\\s-]+pepperoni|beef[\\s-]+mortadella|bacon[\\s-]+flavoring|jambon[\\s-]+de[\\s-]+dinde|beef[\\s-]+pepperoni|chicken[\\s-]+bacon|bacon[\\s-]+flavour|turkey[\\s-]+bacon|veggie[\\s-]+bacon|bacon[\\s-]+flavor|vegan[\\s-]+bacon|chicken[\\s-]+ham|ham[\\s-]+flavour|beef[\\s-]+bacon|lamb[\\s-]+bacon|turkey[\\s-]+ham|ham[\\s-]+flavor|guinea[\\s-]+pig|vegan[\\s-]+ham|ham[\\s-]+madde|ham[\\s-]+seker|beef[\\s-]+ham)(?![\\p{L}\\p{N}])",
+      "level" : "haram",
+      "reasonKey" : "reason.pork",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:pork[\\s-]+gelatine|pork[\\s-]+gelatin|(?:و|ب|ل)?(?:ال)?سور[\\s-]+كا[\\s-]+گوشت|prosciutto|mortadella|guanciale|pepperoni|schinken\\p{L}*|pancetta|saindoux|schwein\\p{L}*|lardons|porcine|schmalz|strutto|varken\\p{L}*|gammon|jambon|cochon|tocino|maiale|porks|swine|bacon|speck|porcs|cerdo|jamon|suino|lardo|domuz|(?:و|ب|ل)?(?:ال)?خنزير|(?:و|ب|ل)?(?:ال)?خنزير|(?:و|ب|ل)?(?:ال)?بيكون|pork|pigs|hams|lard|porc|spek|babi|pig|ham)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:aceto[\\s-]+di[\\s-]+vino[\\s-]+bianco|apple[\\s-]+cider[\\s-]+vinegar|aceto[\\s-]+di[\\s-]+vino[\\s-]+rosso|white[\\s-]+wine[\\s-]+vinegar|vinagre[\\s-]+de[\\s-]+alcohol|non[\\s-]+alcoholic[\\s-]+beer|non[\\s-]+alcoholic[\\s-]+wine|rice[\\s-]+wine[\\s-]+vinegar|champagne[\\s-]+vinegar|vinaigre[\\s-]+de[\\s-]+cidre|vinaigre[\\s-]+d'alcool|alcohol[\\s-]+free[\\s-]+beer|alcohol[\\s-]+free[\\s-]+wine|red[\\s-]+wine[\\s-]+vinegar|cetearyl[\\s-]+alcohol|vinaigre[\\s-]+de[\\s-]+vin|vinagre[\\s-]+de[\\s-]+vino|aceto[\\s-]+di[\\s-]+alcool|stearyl[\\s-]+alcohol|levure[\\s-]+de[\\s-]+biere|sherry[\\s-]+vinegar|spirit[\\s-]+vinegar|sugar[\\s-]+alcohols|benzyl[\\s-]+alcohol|cider[\\s-]+vinegar|aceto[\\s-]+di[\\s-]+vino|sugar[\\s-]+alcohol|cetyl[\\s-]+alcohol|wine[\\s-]+vinegar|ginger[\\s-]+beer|beer[\\s-]+yeast|wijnazijn|root[\\s-]+beer|wine[\\s-]+gums|(?:و|ب|ل)?(?:ال)?خل[\\s-]+الكحول|(?:و|ب|ل)?(?:ال)?خل[\\s-]+النبيذ|wine[\\s-]+gum)(?![\\p{L}\\p{N}])",
+      "level" : "haram",
+      "reasonKey" : "reason.alcohol",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:alcohol[\\s-]+etilico|ethyl[\\s-]+alcohol|champagne|vin[\\s-]+blanc|vin[\\s-]+rouge|weisswein|(?:و|ب|ل)?(?:ال)?شراب[\\s-]+مسكر|liqueurs|prosecco|amaretto|alcohol|ethanol|whiskey|bourbon|liqueur|tequila|marsala|alkohol|rotwein|cerveza|brandy|whisky|liquor|sherry|cognac|kirsch|alcool|wines|beers|cider|vodka|mirin|lager|biere|birra|alkol|sarap|(?:و|ب|ل)?(?:ال)?الكحل|(?:و|ب|ل)?(?:ال)?الكحل|wine|beer|sake|wein|bier|vino|wijn|bira|arak|(?:و|ب|ل)?(?:ال)?كحول|(?:و|ب|ل)?(?:ال)?نبيذ|(?:و|ب|ل)?(?:ال)?بيره|rum|gin|vin|(?:و|ب|ل)?(?:ال)?خمر)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:blood[\\s-]+cholesterol|blood[\\s-]+pressure|blood[\\s-]+oranges|blood[\\s-]+glucose|blood[\\s-]+orange|blood[\\s-]+sugar)(?![\\p{L}\\p{N}])",
+      "level" : "haram",
+      "reasonKey" : "reason.blood",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:blood[\\s-]+sausage|black[\\s-]+pudding|blood[\\s-]+plasma|sanguinaccio|boudin[\\s-]+noir|blutwurst|morcilla|blood|(?:و|ب|ل)?(?:ال)?دم)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "haram",
+      "reasonKey" : "reason.forbiddenAnimal",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:horse[\\s-]+meat|horsemeat|frog[\\s-]+legs|escargots|alligator|crocodile|escargot|donkey|snails|snail|snake|frog)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:sigir[\\s-]+jelatini[\\s-]+helal|gelatine[\\s-]+de[\\s-]+poisson|vegetable[\\s-]+gelatine|vegetable[\\s-]+gelatin|marine[\\s-]+collagen|vegan[\\s-]+gelatine|fish[\\s-]+gelatine|fischgelatine|vegan[\\s-]+gelatin|fish[\\s-]+collagen|fish[\\s-]+gelatin)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.gelatine",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:hydrolysed[\\s-]+collagen|\\p{L}*gelatine|gelatines|collagene|gelatine|gelatine|gelatina|collagen|kollagen|gelatin|jelatin|(?:و|ب|ل)?(?:ال)?جيلاتين|(?:و|ب|ل)?(?:ال)?جلاتين|(?:و|ب|ل)?(?:ال)?جيليٹن|(?:و|ب|ل)?(?:ال)?جيلاٹن)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:vegetarian[\\s-]+sausages|vegetarian[\\s-]+sausage|produced[\\s-]+in[\\s-]+turkey|vegetable[\\s-]+sausage|product[\\s-]+of[\\s-]+turkey|plant[\\s-]+based[\\s-]+meat|meat[\\s-]+alternative|meat[\\s-]+substitute|vegan[\\s-]+sausages|lamb's[\\s-]+lettuce|made[\\s-]+in[\\s-]+turkey|vegan[\\s-]+sausage|goat's[\\s-]+cheese|origin[\\s-]+turkey|coconut[\\s-]+meat|lobster[\\s-]+meat|chicken[\\s-]+eggs|susu[\\s-]+kambing|goat's[\\s-]+milk|goat[\\s-]+cheese|chicken[\\s-]+egg|from[\\s-]+turkey|goats[\\s-]+milk|crab[\\s-]+meat|meat[\\s-]+free|goat[\\s-]+milk|duck[\\s-]+eggs|huhnerei\\p{L}*|duck[\\s-]+egg)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.meat",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:turkey[\\s-]+pepperoni|bacon[\\s-]+flavouring|bacon[\\s-]+flavoring|beef[\\s-]+pepperoni|bacon[\\s-]+flavour|turkey[\\s-]+bacon|bacon[\\s-]+flavor|rindfleisch\\p{L}*|chicken[\\s-]+ham|ham[\\s-]+flavour|beef[\\s-]+bacon|turkey[\\s-]+ham|ham[\\s-]+flavor|hahnchen\\p{L}*|geflugel\\p{L}*|rundvlees|sigir[\\s-]+eti|hindi[\\s-]+eti|sausages|volaille|saucisse|tacchino|dana[\\s-]+eti|(?:و|ب|ل)?(?:ال)?ديك[\\s-]+رومي|chicken|venison|poultry|sausage|chorizo|rinder\\p{L}*|huhner\\p{L}*|fleisch|ternera|cordero|vitello|agnello|kippen\\p{L}*|kalkoen|kambing|mutton|turkey|salami|agneau|poulet|canard|viande|vacuno|bovino|daging|goose|meats|boeuf|dinde|kalb\\p{L}*|lamm\\p{L}*|pute\\p{L}*|pollo|carne|manzo|vlees|tavuk|beef|veal|lamb|duck|goat|meat|veau|huhn|pavo|kuzu|ayam|sapi|(?:و|ب|ل)?(?:ال)?لحوم|(?:و|ب|ل)?(?:ال)?دجاج|(?:و|ب|ل)?(?:ال)?بقري|(?:و|ب|ل)?(?:ال)?گوشت|(?:و|ب|ل)?(?:ال)?مرغي|kip|(?:و|ب|ل)?(?:ال)?لحم|(?:و|ب|ل)?(?:ال)?بقر|(?:و|ب|ل)?(?:ال)?غنم|(?:و|ب|ل)?(?:ال)?چكن|(?:و|ب|ل)?(?:ال)?بيف|(?:و|ب|ل)?(?:ال)?مٹن)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:vegetable[\\s-]+shortening|palm[\\s-]+shortening|vegetable[\\s-]+suet)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.animalFat",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:animal[\\s-]+shortening|graisse[\\s-]+de[\\s-]+boeuf|graisse[\\s-]+animale|tierisches[\\s-]+fett|grasso[\\s-]+animale|hayvansal[\\s-]+yag|grasa[\\s-]+animal|dierlijk[\\s-]+vet|lemak[\\s-]+hewani|(?:و|ب|ل)?(?:ال)?دهون[\\s-]+حيوانيه|animal[\\s-]+fats|(?:و|ب|ل)?(?:ال)?حيواني[\\s-]+چربي|animal[\\s-]+fat|shortening|lemak[\\s-]+sapi|(?:و|ب|ل)?(?:ال)?دهن[\\s-]+حيواني|dripping|tallow|suet|suif|talg|sebo|(?:و|ب|ل)?(?:ال)?چربي|(?:و|ب|ل)?(?:ال)?شحم)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:vegetable[\\s-]+mono[\\s-]+and[\\s-]+diglycerides|vegetable[\\s-]+magnesium[\\s-]+stearate|vegetable[\\s-]+monoglycerides)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.emulsifier",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:sodium[\\s-]+stearoyl[\\s-]+lactylate|mono-[\\s-]+and[\\s-]+diglycerides|mono[\\s-]+and[\\s-]+diglycerides|glyceryl[\\s-]+monostearate|mono-[\\s-]+und[\\s-]+diglyceride|mono[\\s-]+ve[\\s-]+digliseritler|mono[\\s-]+et[\\s-]+diglycerides|mono[\\s-]+und[\\s-]+diglyceride|mono[\\s-]+y[\\s-]+digliceridos|mono-[\\s-]+e[\\s-]+digliceridi|magnesium[\\s-]+stearate|mono[\\s-]+e[\\s-]+digliceridi|mono[\\s-]+diglycerides|glyceryl[\\s-]+stearate|calcium[\\s-]+stearate|monodigliserida|monoglycerides|polysorbate[\\s-]+80|polysorbate[\\s-]+60|monoglyceride|diglycerides|stearic[\\s-]+acid|diglyceride|polysorbate)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:vegetable[\\s-]+glycerine|vegetable[\\s-]+glycerin|vegetable[\\s-]+glycerol|glycerine[\\s-]+vegetale|glicerina[\\s-]+vegetale|glicerina[\\s-]+vegetal)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.glycerine",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:glycerine|glycerine|glicerina|glycerin|glycerol|glycerol|glyzerin|gliserin|(?:و|ب|ل)?(?:ال)?گليسرين|(?:و|ب|ل)?(?:ال)?جلسرين)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "doubtful",
+      "reasonKey" : "reason.carmine",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:carminic[\\s-]+acid|cochenille|cochinilla|cochineal|carminio|carmine|karmijn|(?:و|ب|ل)?(?:ال)?كارماين|carmin|karmin|(?:و|ب|ل)?(?:ال)?قرمزي)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "doubtful",
+      "reasonKey" : "reason.shellac",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:confectioner's[\\s-]+glaze|confectioners[\\s-]+glaze|gomme[\\s-]+laque|gommalacca|schellack|goma[\\s-]+laca|shellac)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:presure[\\s-]+microbienne|non[\\s-]+animal[\\s-]+rennet|vegetarian[\\s-]+rennet|vegetable[\\s-]+rennet|microbial[\\s-]+rennet|microbial[\\s-]+lipase|caglio[\\s-]+microbico|caglio[\\s-]+vegetale)(?![\\p{L}\\p{N}])",
+      "level" : "doubtful",
+      "reasonKey" : "reason.rennet",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:tierisches[\\s-]+lab|animal[\\s-]+rennet|kalberlab|stremsel|presure|rennet|pepsin|lipase|caglio|cuajo|(?:و|ب|ل)?(?:ال)?منفحه|(?:و|ب|ل)?(?:ال)?انفحه)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "doubtful",
+      "reasonKey" : "reason.cysteine",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:l-cysteine|cysteine|cysteine|cisteina|cystein)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "doubtful",
+      "reasonKey" : "reason.vanilla",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:extracto[\\s-]+de[\\s-]+vainilla|estratto[\\s-]+di[\\s-]+vaniglia|extrait[\\s-]+de[\\s-]+vanille|vanilla[\\s-]+extract|(?:و|ب|ل)?(?:ال)?خلاصه[\\s-]+الفانيليا|vanilleextrakt)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "exceptions" : "(?<![\\p{L}\\p{N}])(?:vegan[\\s-]+cheese)(?![\\p{L}\\p{N}])",
+      "level" : "note",
+      "reasonKey" : "reason.dairy",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:cheese[\\s-]+powder|whey[\\s-]+powder|lactoserum|formaggio|fromage|cheese|molke\\p{L}*|peynir|kase\\p{L}*|queso|whey|kaas|keju|(?:و|ب|ل)?(?:ال)?جبنه|(?:و|ب|ل)?(?:ال)?پنير|(?:و|ب|ل)?(?:ال)?جبن)(?![\\p{L}\\p{N}])"
+    },
+    {
+      "level" : "note",
+      "reasonKey" : "reason.flavouring",
+      "terms" : "(?<![\\p{L}\\p{N}])(?:natural[\\s-]+flavourings|natural[\\s-]+flavouring|natural[\\s-]+flavours|natural[\\s-]+flavour|natural[\\s-]+flavors|natural[\\s-]+flavor|flavourings|flavouring|aromes|aromen|aromas|perisa|(?:و|ب|ل)?(?:ال)?منكهات|arome|aroma|aromi|(?:و|ب|ل)?(?:ال)?نكهات)(?![\\p{L}\\p{N}])"
+    }
+  ]
+}

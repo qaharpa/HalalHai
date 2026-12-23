@@ -1,0 +1,449 @@
+import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS } from "./engine.js";
+import { settings, saveSettings, history, newId } from "./store.js";
+import { t, isRTL, LANGUAGES, formatDate, formatList, languageName } from "./i18n.js";
+import { isSupported, hasNearMiss } from "./language.js";
+import { lookUp, findAlternatives, LookupError, safeImage } from "./products.js";
+import { readCodes, readText, toCanvas, pixels, LABEL_LANGUAGES } from "./reader.js";
+import { h, icon, seal, shutterStar } from "./ui.js";
+
+const screen = document.getElementById("screen");
+const tabs = document.getElementById("tabs");
+const TABS = ["scan", "nearby", "history", "settings"];
+let tab = "scan";
+
+// ---------- Sheets and messages ----------
+
+/** Opens a full-height sheet. `build` returns its contents and runs again when `redraw` is called. */
+function openSheet(build, onClose) {
+  const sheet = h("dialog", { className: "sheet" });
+  const controls = { close: () => sheet.close(), redraw };
+  function redraw() {
+    const top = sheet.querySelector(".sheet-body")?.scrollTop ?? 0;
+    sheet.replaceChildren(...build(controls));
+    const body = sheet.querySelector(".sheet-body");
+    if (body) body.scrollTop = top;
+  }
+  sheet.addEventListener("close", () => { sheet.remove(); onClose?.(); updateCamera(); });
+  document.body.append(sheet);
+  redraw();
+  sheet.showModal();
+  updateCamera();
+  return controls;
+}
+
+const sheetBar = (title, start, end = []) => h("header", { className: "sheet-bar" }, h("div", {}, start), h("h2", {}, title), h("div", {}, end));
+
+function showMessage(key, { titleKey = "error.title", website, action } = {}) {
+  const dialog = h("dialog", { className: "message" },
+    h("h2", {}, t(titleKey)), h("p", {}, t(key)),
+    h("div", { className: "message-actions" },
+      website && h("a", { className: "button quiet", href: website, target: "_blank", rel: "noopener noreferrer" }, t("qr.open")),
+      action && h("button", { className: "button danger", onclick: () => { dialog.close(); action.run(); } }, t(action.key)),
+      h("button", { className: "button", autofocus: true, onclick: () => dialog.close() }, t(action ? "common.cancel" : "common.ok"))));
+  dialog.addEventListener("close", () => { dialog.remove(); lastSeen.at = Date.now(); updateCamera(); });
+  document.body.append(dialog);
+  dialog.showModal();
+  updateCamera();
+}
+
+/** Typed text sets its own direction, but an empty box follows the page. */
+const typed = { onkeyup: (e) => { if (e.target.value) e.target.dir = "auto"; else e.target.removeAttribute("dir"); } };
+
+// ---------- Checking ----------
+
+let job = 0;
+const busy = { on: false };
+
+/** Runs a check with the "Checking…" panel showing. Pressing Cancel ignores its result. */
+async function run(work) {
+  if (busy.on) return;
+  const mine = ++job;
+  setBusy(t("scan.checking"));
+  let finish = null;
+  try {
+    finish = await work((text, note) => { if (mine === job) setBusy(text, note); });
+  } catch (error) {
+    finish = () => showMessage(error instanceof LookupError ? error.key : "error.reader");
+  }
+  if (mine !== job) return;
+  setBusy(null);
+  finish?.();
+}
+
+function setBusy(text, note) {
+  busy.on = text !== null;
+  const panel = document.getElementById("busy");
+  panel.hidden = !busy.on;
+  if (busy.on) {
+    panel.replaceChildren(h("div", { className: "busy-card" }, h("div", { className: "spinner" }), h("p", {}, text), note && h("p", { className: "small" }, note),
+      h("button", { className: "button quiet-on-dark", onclick: () => { job++; setBusy(null); lastSeen.at = Date.now(); updateCamera(); } }, t("common.cancel"))));
+  }
+  updateCamera();
+}
+
+const showNew = (input) => () => openResult(history.add(input).id, () => { lastSeen.at = Date.now(); });
+
+async function checkCode(payload) {
+  const code = parseCode(payload);
+  if (code.product) {
+    const input = await lookUp(code.product);
+    return showNew(input);
+  }
+  return () => (code.website ? showMessage("qr.website", { website: code.website }) : showMessage("qr.unusable"));
+}
+
+/**
+ * The pack in hand is the best evidence, so a readable ingredient list comes first,
+ * then a barcode, then other words on the pack.
+ */
+async function checkPhoto(canvas, progress) {
+  const codes = await readCodes(pixels(toCanvas(canvas, canvas.width, canvas.height, undefined, 2000)), true).catch(() => []);
+  const parsed = codes.map(parseCode);
+  const product = parsed.find((c) => c.product)?.product;
+  const website = parsed.find((c) => c.website)?.website;
+
+  progress(t("scan.reading"), t("scan.firstTime"));
+  let label;
+  try {
+    label = await readText(canvas, settings.labelLanguage ?? settings.language, (m) => { if (m.status === "recognizing text") progress(t("scan.reading")); });
+  } catch (error) {
+    if (product) return checkCode(product);
+    throw error;
+  }
+
+  if (looksLikeIngredients(label.text)) {
+    let input = { source: "label", categories: [], additives: [], allergens: [], traces: [], certifiedHalal: false };
+    // Use the database for the name and picture when the barcode is in the photo too.
+    if (product) input = { ...(await lookUp(product).catch(() => input)), source: "label" };
+    input.ingredients = label.text;
+    input.readable = label.readable && !hasNearMiss(label.text);
+    input.languageSupported = isSupported(label.text);
+    return showNew(input);
+  }
+  if (product) return checkCode(product);
+  if (website) return () => showMessage("qr.website", { website });
+  if (label.confidence < 50 || letterCount(label.text) < 3) return () => showMessage("error.photo");
+  return showNew({ source: "photo", packText: label.text, categories: [], additives: [], allergens: [], traces: [], certifiedHalal: false });
+}
+
+async function openPhotoFile(file) {
+  let bitmap;
+  try { bitmap = await createImageBitmap(file); } catch { return showMessage("error.photo"); }
+  const canvas = toCanvas(bitmap, bitmap.width, bitmap.height, undefined, 3000);
+  bitmap.close();
+  run((progress) => checkPhoto(canvas, progress));
+}
+
+// ---------- Camera ----------
+
+const camera = { state: "off", stream: null, video: null };
+const lastSeen = { payload: null, at: 0, repeats: 0 };
+
+const cameraWanted = () => tab === "scan" && !document.hidden;
+const scanning = () => cameraWanted() && camera.state === "ready" && !busy.on && !document.querySelector("dialog[open]");
+
+async function startCamera() {
+  if (camera.state === "starting" || camera.state === "ready") return;
+  if (!navigator.mediaDevices?.getUserMedia) { camera.state = "unavailable"; return drawScan(); }
+  camera.state = "starting";
+  drawScan();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } } });
+    if (!cameraWanted()) { stream.getTracks().forEach((track) => track.stop()); camera.state = "off"; return; }
+    camera.stream = stream;
+    camera.state = "ready";
+    // Phones can take the camera away, for example during a call.
+    stream.getVideoTracks()[0].addEventListener("ended", () => { stopCamera(); updateCamera(); });
+    if (!settings.cameraAllowed) { settings.cameraAllowed = true; saveSettings(); }
+  } catch (error) {
+    camera.state = error.name === "NotAllowedError" ? "denied" : "unavailable";
+    if (settings.cameraAllowed) { settings.cameraAllowed = false; saveSettings(); }
+  }
+  drawScan();
+}
+
+function stopCamera() {
+  camera.stream?.getTracks().forEach((track) => track.stop());
+  camera.stream = null;
+  if (camera.state === "ready") camera.state = "off";
+}
+
+/** Starts or stops the camera to suit what's on screen. */
+function updateCamera() {
+  if (!cameraWanted()) stopCamera();
+  else if (camera.state === "off" && settings.cameraAllowed) startCamera();
+}
+
+/** The part of the camera picture the person can see. */
+function visibleFrame(longest) {
+  const { video } = camera, box = video.getBoundingClientRect();
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vw || !box.width) return null;
+  const scale = Math.max(box.width / vw, box.height / vh);
+  const w = Math.min(vw, box.width / scale), height = Math.min(vh, box.height / scale);
+  return toCanvas(video, vw, vh, [(vw - w) / 2, (vh - height) / 2, w, height], longest);
+}
+
+async function scanLoop() {
+  if (scanning() && camera.video?.readyState >= 2) {
+    try {
+      const frame = visibleFrame(1280);
+      const [payload] = frame ? await readCodes(pixels(frame)) : [];
+      if (payload && scanning()) {
+        // Two matching reads in a row, so one blurry frame can't look up the wrong product.
+        lastSeen.repeats = payload === lastSeen.payload ? lastSeen.repeats + 1 : 1;
+        const justClosed = payload === lastSeen.payload && Date.now() - lastSeen.at < 4000;
+        lastSeen.payload = payload;
+        if (lastSeen.repeats >= 2 && !justClosed) {
+          lastSeen.repeats = 0;
+          navigator.vibrate?.(40);
+          run(() => checkCode(payload));
+        }
+      }
+    } catch { /* Try again on the next frame. */ }
+  }
+  setTimeout(scanLoop, 180);
+}
+
+function takePhoto() {
+  const frame = camera.state === "ready" ? visibleFrame(3000) : null;
+  if (!frame) return showMessage("error.camera");
+  run((progress) => checkPhoto(frame, progress));
+}
+
+// ---------- Scan ----------
+
+function drawScan() {
+  if (tab !== "scan") return;
+  const fileInput = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e) => { const [file] = e.target.files; e.target.value = ""; if (file) openPhotoFile(file); } });
+  let view;
+  if (camera.state === "ready") {
+    camera.video = h("video", { muted: true, playsInline: true, autoplay: true, "aria-label": t("tab.scan") });
+    camera.video.srcObject = camera.stream;
+    camera.video.play().catch(() => {});
+    view = camera.video;
+  } else if (camera.state === "starting") {
+    view = h("div", { className: "notice" }, h("div", { className: "spinner" }));
+  } else {
+    const key = { denied: "scan.denied", unavailable: "scan.noCamera" }[camera.state] ?? "scan.hint";
+    view = h("div", { className: "notice" }, h("p", {}, t(key)),
+      h("button", { className: "button on-dark", onclick: () => { camera.state = "off"; startCamera(); } }, t(camera.state === "off" ? "scan.start" : "scan.retry")));
+  }
+  screen.className = "scan";
+  screen.replaceChildren(
+    h("h1", { className: "visually-hidden" }, t("app.name")),
+    h("div", { className: "viewfinder" }, view),
+    h("div", { className: "controls" },
+      camera.state === "ready" && h("p", {}, t("scan.hint")),
+      h("div", { className: "control-row" },
+        h("button", { className: "side", onclick: () => fileInput.click() }, icon("photos"), h("span", {}, t("scan.upload"))),
+        h("button", { className: "shutter", "aria-label": t("scan.takePhoto"), disabled: camera.state !== "ready", onclick: takePhoto }, shutterStar()),
+        h("button", { className: "side", onclick: typeIngredients }, icon("keyboard"), h("span", {}, t("scan.type")))),
+      fileInput));
+}
+
+function openEditor(text, onCheck) {
+  openSheet(({ close }) => {
+    const button = h("button", { className: "button wide", disabled: !text.trim(), onclick: () => { const value = area.value.trim(); close(); onCheck(value); } }, t("type.check"));
+    const area = h("textarea", { value: text, rows: 10, placeholder: t("type.hint"), "aria-label": t("type.title"), ...typed, spellcheck: false, autofocus: true, oninput: () => { button.disabled = !area.value.trim(); } });
+    return [sheetBar(t("type.title"), h("button", { className: "text-button", onclick: close }, t("common.cancel"))), h("div", { className: "sheet-body" }, area, button)];
+  });
+}
+
+function typeIngredients() {
+  openEditor("", (text) => showNew({ source: "typed", ingredients: text, readable: true, languageSupported: isSupported(text), categories: [], additives: [], allergens: [], traces: [], certifiedHalal: false })());
+}
+
+// ---------- Result ----------
+
+const section = (title, ...rows) => h("section", {}, title && h("h3", {}, title), h("div", { className: "card" }, rows));
+const picture = (url, className = "picture") => (safeImage(url) ? h("img", { className, src: url, alt: "", loading: "lazy", referrerPolicy: "no-referrer", onerror: (e) => e.target.remove() }) : null);
+const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const profileName = (p) => p.name || t("family.me");
+
+function openResult(id, onClose) {
+  let search = { state: "idle" };
+  openSheet(({ close, redraw }) => {
+    const record = history.get(id);
+    const { input } = record, verdict = analyze(input);
+    const main = verdict.findings.filter((f) => f.level !== "note"), notes = verdict.findings.filter((f) => f.level === "note");
+    const edit = () => openEditor(input.ingredients ?? "", (text) => {
+      history.update(id, (r) => Object.assign(r.input, { ingredients: text, readable: true, checked: true, languageSupported: isSupported(text) }));
+      redraw();
+    });
+    const finding = (f) => h("div", { className: "row top" }, h("span", { className: `dot dot-${f.level === "note" ? "unknown" : f.level}` }, icon(f.level === "note" ? "unknown" : f.level)),
+      h("div", {}, h("strong", {}, h("bdi", {}, capital(f.term))), h("p", { className: "small" }, t(f.reasonKey))));
+
+    async function share() {
+      const text = [input.productName, `${t(`status.${verdict.status}`)}: ${t(verdict.summaryKey)}`, ...main.map((f) => `• ${f.term}: ${t(f.reasonKey)}`), t("result.disclaimer")].filter(Boolean).join("\n");
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else { await navigator.clipboard.writeText(text); toast(t("result.copied")); }
+      } catch { /* The person closed the share menu. */ }
+    }
+
+    async function searchAlternatives() {
+      search = { state: "loading" };
+      redraw();
+      try { search = { state: "done", items: await findAlternatives(input) }; } catch (error) { search = { state: "failed", key: error.key === "error.offline" ? "error.offline" : "error.server" }; }
+      if (document.querySelector("dialog.sheet[open]")) redraw();
+    }
+    const findButton = () => h("button", { className: "row link", onclick: searchAlternatives }, t("alt.find"));
+    const alternatives = () => section(t("alt.title"),
+      search.state === "idle" ? findButton()
+        : search.state === "loading" ? h("div", { className: "row" }, h("div", { className: "spinner dark" }))
+        : search.state === "failed" ? [h("p", { className: "row" }, t(search.key)), findButton()]
+        : search.items.length === 0 ? h("p", { className: "row" }, t("alt.none"))
+        : search.items.map((item) => h("a", { className: "row", href: item.page, target: "_blank", rel: "noopener noreferrer" }, picture(item.imageURL),
+            h("div", {}, h("strong", {}, h("bdi", {}, item.name)), item.brand && h("p", { className: "small" }, h("bdi", {}, item.brand)), item.isLocal && h("p", { className: "small brand" }, t("alt.local"))))));
+
+    const alerts = settings.profiles.filter((p) => p.needs.length).map((p) => {
+      const found = dietAlerts(input, p.needs);
+      return section(settings.profiles.length > 1 ? profileName(p) : t("alerts.title"), found.length ? found.map((a) => {
+        const isDiet = a.need === "vegetarian" || a.need === "vegan";
+        const word = t(isDiet ? "alerts.notSuitable" : a.isTrace ? "alerts.traces" : "alerts.contains");
+        return h("div", { className: "row top" }, h("span", { className: a.isTrace ? "tone-doubtful" : "tone-haram" }, icon("warning")),
+          h("div", {}, h("strong", {}, t(`need.${a.need}`)), h("p", { className: "small" }, word, a.term && [": ", h("bdi", {}, a.term)])));
+      }) : h("p", { className: "row" }, t(input.ingredients ? "alerts.none" : "alerts.noData")));
+    });
+
+    return [
+      sheetBar(t("result.title"), h("button", { className: "text-button", onclick: close }, t("common.done")), [
+        h("button", { className: "icon-button", "aria-label": t("result.share"), onclick: share }, icon("share")),
+        h("button", { className: "icon-button", "aria-label": t(record.isFavourite ? "result.unfavourite" : "result.favourite"), "aria-pressed": String(record.isFavourite), onclick: () => { history.update(id, (r) => { r.isFavourite = !r.isFavourite; }); redraw(); } }, icon("heart", record.isFavourite)),
+      ]),
+      h("div", { className: "sheet-body" },
+        h("div", { className: "verdict" }, seal(verdict.status, "large"), h("p", { className: `verdict-title tone-${verdict.status}` }, t(`status.${verdict.status}`)), h("p", {}, t(verdict.summaryKey)),
+          input.source === "label" && !input.checked && verdict.status !== "haram" && h("p", { className: "small" }, t("result.checkWords"), " ", verdict.status === "halal" && t("result.wholeList"))),
+        (input.productName || safeImage(input.imageURL)) && section(null, h("div", { className: "row" }, picture(input.imageURL, "picture big"), h("div", {}, h("strong", {}, h("bdi", {}, input.productName ?? input.code)), input.brand && h("p", { className: "small" }, h("bdi", {}, input.brand))))),
+        alerts,
+        main.length > 0 && section(t("result.why"), main.map(finding)),
+        notes.length > 0 && section(t("result.notes"), notes.map(finding)),
+        verdict.status !== "halal" && input.categories?.length > 0 && alternatives(),
+        input.ingredients ? section(t("result.ingredients"), h("p", { className: "row label-text", dir: "auto" }, input.ingredients), h("button", { className: "row link", onclick: edit }, t("result.edit")))
+          : [input.packText && section(t("result.packText"), h("p", { className: "row label-text", dir: "auto" }, input.packText)), section(null, h("button", { className: "row link", onclick: edit }, t("type.title")))],
+        h("p", { className: "footnote" }, t("result.disclaimer"))),
+    ];
+  }, () => { onClose?.(); if (tab === "history") drawHistory(); });
+}
+
+function toast(text) {
+  const el = h("div", { className: "toast", role: "status", popover: "manual" }, text);
+  document.body.append(el);
+  el.showPopover?.();
+  setTimeout(() => el.remove(), 2000);
+}
+
+// ---------- Nearby ----------
+
+let nearby = { kind: "restaurants", place: "" };
+
+function drawNearby() {
+  const words = { restaurants: "halal restaurant", shops: "halal butcher" }[nearby.kind];
+  const query = () => encodeURIComponent(nearby.place.trim() ? `${words} ${nearby.place.trim()}` : words);
+  const apple = h("a", { className: "button wide", target: "_blank", rel: "noopener noreferrer" }, t("near.apple"));
+  const google = h("a", { className: "button wide quiet", target: "_blank", rel: "noopener noreferrer" }, t("near.google"));
+  const link = () => {
+    apple.href = `https://maps.apple.com/?q=${query()}`;
+    google.href = `https://www.google.com/maps/search/?api=1&query=${query()}`;
+  };
+  link();
+  screen.className = "page";
+  screen.replaceChildren(h("h1", {}, t("near.title")),
+    segmented([["restaurants", t("near.restaurants")], ["shops", t("near.shops")]], nearby.kind, (kind) => { nearby.kind = kind; drawNearby(); }),
+    h("input", { type: "search", className: "search", placeholder: t("near.search"), "aria-label": t("near.search"), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; link(); } }),
+    h("p", { className: "footnote" }, t("near.empty")),
+    h("div", { className: "stack" }, apple, google),
+    h("div", { className: "card" }, h("div", { className: "row top" }, h("span", { className: "tone-doubtful" }, icon("warning")), h("p", {}, t("near.note")))));
+}
+
+const segmented = (options, chosen, onPick) => h("div", { className: "segmented", role: "group" }, options.map(([value, label]) =>
+  h("button", { "aria-pressed": String(value === chosen), onclick: () => onPick(value) }, label)));
+
+// ---------- History ----------
+
+let historyView = { favourites: false, query: "" };
+
+function drawHistory() {
+  const title = (r) => r.input.productName ?? t(`history.untitled.${r.input.source}`);
+  const results = h("div", {});
+  const fill = () => {
+    const q = historyView.query.trim().toLowerCase();
+    const shown = history.all().filter((r) => (!historyView.favourites || r.isFavourite) && (!q || `${title(r)} ${r.input.brand ?? ""}`.toLowerCase().includes(q)));
+    results.replaceChildren(shown.length ? h("div", { className: "card" }, shown.map((r) => {
+      const { status } = analyze(r.input);
+      return h("div", { className: "row history-row" },
+        h("button", { className: "history-open", onclick: () => openResult(r.id) }, seal(status, "small"),
+          h("span", {}, h("span", { className: "history-title" }, h("bdi", {}, title(r))), h("span", { className: "small" }, h("span", { className: `tone-${status}` }, t(`status.${status}`)), " ", formatDate(r.date))),
+          r.isFavourite && h("span", { className: "brand", role: "img", "aria-label": t("history.favourites") }, icon("heart", true))),
+        h("button", { className: "icon-button muted", "aria-label": `${t("common.delete")}: ${title(r)}`, onclick: () => { history.delete(r.id); fill(); } }, icon("trash")));
+    })) : h("p", { className: "empty" }, t(q ? "history.none" : historyView.favourites ? "history.emptyFavourites" : "history.empty")));
+  };
+  fill();
+  screen.className = "page";
+  screen.replaceChildren(h("h1", {}, t("tab.history")),
+    h("input", { type: "search", className: "search", placeholder: t("history.search"), "aria-label": t("history.search"), value: historyView.query, ...typed, oninput: (e) => { historyView.query = e.target.value; fill(); } }),
+    segmented([[false, t("history.all")], [true, t("history.favourites")]], historyView.favourites, (v) => { historyView.favourites = v; drawHistory(); }),
+    results);
+}
+
+// ---------- Settings ----------
+
+const picker = (label, options, value, onPick) => h("label", { className: "row spread" }, h("span", {}, label),
+  h("select", { onchange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h("option", { value: v, selected: v === value }, text))));
+
+function drawSettings() {
+  const summary = (p) => (p.needs.length ? formatList(NEEDS.filter((n) => p.needs.includes(n)).map((n) => t(`need.${n}`))) : t("family.noAlerts"));
+  screen.className = "page";
+  screen.replaceChildren(h("h1", {}, t("tab.settings")),
+    section(null,
+      picker(t("settings.language"), Object.entries(LANGUAGES), settings.language, (v) => { settings.language = v; saveSettings(); drawAll(); }),
+      picker(t("settings.labels"), LABEL_LANGUAGES.map((l) => [l, languageName(l)]), settings.labelLanguage ?? settings.language, (v) => { settings.labelLanguage = v; saveSettings(); })),
+    h("p", { className: "footnote" }, t("settings.labelsNote")),
+    section(t("family.title"), settings.profiles.map((p) => h("button", { className: "row spread", onclick: () => openProfile(p.id) },
+      h("span", {}, h("bdi", {}, profileName(p)), h("span", { className: "small block" }, summary(p))), icon("next"))),
+      h("button", { className: "row link", onclick: () => { const p = { id: newId(), name: "", needs: [] }; openProfile(p.id, p); } }, t("family.add"))),
+    h("p", { className: "footnote" }, t("family.note")),
+    section(null, h("button", { className: "row link tone-haram", onclick: () => showMessage("settings.clearNote", { titleKey: "settings.clear", action: { key: "settings.clear", run: () => history.clear() } }) }, t("settings.clear"))),
+    h("p", { className: "footnote" }, t("settings.clearNote")),
+    !matchMedia("(display-mode: standalone)").matches && section(t("settings.install"), h("p", { className: "row" }, t("settings.installNote"))),
+    section(t("settings.about"), h("p", { className: "row" }, t("result.disclaimer")), h("p", { className: "row" }, t("settings.privacy")), h("p", { className: "row" }, t("settings.data")),
+      h("a", { className: "row link", href: "https://world.openfoodfacts.org", target: "_blank", rel: "noopener noreferrer" }, "Open Food Facts")));
+}
+
+/** `draft` is a new person, saved only once they have a name. */
+function openProfile(id, draft) {
+  openSheet(({ close }) => {
+    const profile = draft ?? settings.profiles.find((p) => p.id === id);
+    const save = () => { if (!draft) saveSettings(); };
+    const toggle = (need) => h("label", { className: "row spread" }, h("span", {}, t(`need.${need}`)),
+      h("input", { type: "checkbox", className: "switch", checked: profile.needs.includes(need), onchange: (e) => { profile.needs = e.target.checked ? [...profile.needs, need] : profile.needs.filter((n) => n !== need); save(); } }));
+    const done = h("button", { className: "text-button", disabled: Boolean(draft), onclick: () => { if (draft) { settings.profiles.push(draft); saveSettings(); } close(); } }, t("common.done"));
+    return [
+      sheetBar(draft ? t("family.add") : profileName(profile), draft ? h("button", { className: "text-button", onclick: close }, t("common.cancel")) : done, draft ? done : []),
+      h("div", { className: "sheet-body" },
+        section(null, h("label", { className: "row" }, h("span", { className: "visually-hidden" }, t("family.name")),
+          h("input", { type: "text", className: "plain", placeholder: t("family.name"), value: profile.name, maxLength: 40, ...typed, autocomplete: "off", oninput: (e) => { profile.name = e.target.value.trim(); if (draft) done.disabled = !profile.name; save(); } }))),
+        section(t("settings.diet"), ["vegetarian", "vegan"].map(toggle)),
+        section(t("settings.allergies"), NEEDS.filter((n) => n !== "vegetarian" && n !== "vegan").map(toggle)),
+        h("p", { className: "footnote" }, t("settings.alertsNote")),
+        !draft && settings.profiles.length > 1 && section(null, h("button", { className: "row link tone-haram", onclick: () => { settings.profiles = settings.profiles.filter((p) => p.id !== id); saveSettings(); close(); } }, t("family.delete")))),
+    ];
+  }, drawSettings);
+}
+
+// ---------- Start ----------
+
+function drawAll() {
+  document.documentElement.lang = settings.language;
+  document.documentElement.dir = isRTL() ? "rtl" : "ltr";
+  document.title = t("app.name");
+  tabs.replaceChildren(...TABS.map((name) => h("button", { "aria-current": name === tab ? "page" : null, onclick: () => { tab = name; drawAll(); window.scrollTo(0, 0); } }, icon(name), h("span", {}, t(`tab.${name}`)))));
+  ({ scan: drawScan, nearby: drawNearby, history: drawHistory, settings: drawSettings })[tab]();
+  updateCamera();
+}
+
+document.addEventListener("visibilitychange", () => { updateCamera(); if (!document.hidden && camera.state === "off") drawScan(); });
+drawAll();
+scanLoop();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

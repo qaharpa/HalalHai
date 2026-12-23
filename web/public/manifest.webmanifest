@@ -1,0 +1,17 @@
+{
+  "name": "Halal Hai?",
+  "short_name": "Halal Hai?",
+  "description": "Check whether food is halal from its barcode or ingredients.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b3f8b",
+  "theme_color": "#1b3f8b",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

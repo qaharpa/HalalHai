@@ -650,7 +650,7 @@
  "near.title": {
   "en": "Halal nearby",
   "ar": "حلال بالقرب منك",
-  "ur": "قریب حلال جگہیں",
+  "ur": "قریبی حلال جگہیں",
   "fr": "Halal à proximité"
  },
  "near.restaurants": {
@@ -698,7 +698,7 @@
  "near.note": {
   "en": "These are Apple Maps matches for “halal”, not places we’ve checked. Ask to see the halal certificate.",
   "ar": "هذه نتائج خرائط Apple لكلمة «حلال»، ولم نتحقق منها. اطلب رؤية شهادة الحلال.",
-  "ur": "یہ Apple Maps پر ”حلال“ کے نتائج ہیں، ہم نے ان کی جانچ نہیں کی۔ حلال سند دیکھنے کو کہیں۔",
+  "ur": "یہ Apple Maps پر ”حلال“ کے نتائج ہیں، ہم نے ان کی جانچ نہیں کی۔ حلال سند دکھانے کو کہیں۔",
   "fr": "Ce sont des résultats Apple Plans pour « halal », non vérifiés. Demandez à voir le certificat halal."
  },
  "near.directions": {

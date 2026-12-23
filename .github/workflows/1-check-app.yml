@@ -2,6 +2,7 @@ name: 1. Check the app and take screenshots
 on:
   push:
     branches: [main]
+    paths: ["HalalLens/**", "HalalLens.xcodeproj/**", "CoreTests/**", ".github/workflows/1-check-app.yml"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,122 @@
+{
+ "app.name": {
+  "en": "Halal Hai?",
+  "ar": "Halal Hai?",
+  "ur": "حلال ہے؟",
+  "fr": "Halal Hai?"
+ },
+ "scan.start": {
+  "en": "Turn on camera",
+  "ar": "تشغيل الكاميرا",
+  "ur": "کیمرہ آن کریں",
+  "fr": "Activer la caméra"
+ },
+ "scan.denied": {
+  "en": "The camera is blocked. Allow it for this site in your browser’s settings, or upload a photo instead.",
+  "ar": "الكاميرا محظورة. اسمح بها لهذا الموقع من إعدادات المتصفح، أو ارفع صورة.",
+  "ur": "کیمرہ بند ہے۔ براؤزر کی ترتیبات میں اس سائٹ کو اجازت دیں، یا تصویر اپ لوڈ کریں۔",
+  "fr": "La caméra est bloquée. Autorisez-la pour ce site dans les réglages du navigateur, ou importez une photo."
+ },
+ "scan.retry": {
+  "en": "Try again",
+  "ar": "حاول مجدداً",
+  "ur": "دوبارہ کوشش کریں",
+  "fr": "Réessayer"
+ },
+ "scan.reading": {
+  "en": "Reading the label…",
+  "ar": "جارٍ قراءة الملصق…",
+  "ur": "لیبل پڑھا جا رہا ہے…",
+  "fr": "Lecture de l’étiquette…"
+ },
+ "scan.firstTime": {
+  "en": "The first label takes longer, while the reader downloads.",
+  "ar": "يستغرق الملصق الأول وقتاً أطول أثناء تنزيل القارئ.",
+  "ur": "پہلا لیبل زیادہ وقت لیتا ہے کیونکہ ریڈر ڈاؤن لوڈ ہوتا ہے۔",
+  "fr": "La première étiquette prend plus de temps, le temps de télécharger le lecteur."
+ },
+ "error.reader": {
+  "en": "The label reader couldn’t be loaded. Check your connection and try again, or type the ingredients.",
+  "ar": "تعذّر تحميل قارئ الملصقات. تحقق من الاتصال وحاول مجدداً، أو اكتب المكونات.",
+  "ur": "لیبل ریڈر لوڈ نہ ہو سکا۔ کنکشن دیکھ کر دوبارہ کوشش کریں، یا اجزاء لکھیں۔",
+  "fr": "Le lecteur d’étiquettes n’a pas pu être chargé. Vérifiez votre connexion et réessayez, ou saisissez les ingrédients."
+ },
+ "error.photo": {
+  "en": "No text or barcode was found in this photo. Try a closer, brighter one of the ingredients.",
+  "ar": "لم نجد نصاً أو باركود في هذه الصورة. جرّب صورة أقرب وأوضح للمكونات.",
+  "ur": "اس تصویر میں متن یا بارکوڈ نہیں ملا۔ اجزاء کی قریب سے روشن تصویر لیں۔",
+  "fr": "Aucun texte ni code-barres trouvé. Essayez une photo plus proche et mieux éclairée des ingrédients."
+ },
+ "result.checkWords": {
+  "en": "The camera can misread words. Compare this list with the pack, and fix any mistakes.",
+  "ar": "قد تخطئ الكاميرا في قراءة الكلمات. قارن القائمة بالعبوة وصحّح أي خطأ.",
+  "ur": "کیمرہ الفاظ غلط پڑھ سکتا ہے۔ فہرست کو پیک سے ملائیں اور غلطی درست کریں۔",
+  "fr": "L’appareil peut mal lire certains mots. Comparez cette liste avec l’emballage et corrigez les erreurs."
+ },
+ "result.copied": {
+  "en": "Copied",
+  "ar": "تم النسخ",
+  "ur": "کاپی ہو گیا",
+  "fr": "Copié"
+ },
+ "near.note": {
+  "en": "Maps apps show places that match “halal”. Nobody has checked them, so ask to see the halal certificate.",
+  "ar": "تعرض تطبيقات الخرائط أماكن تطابق كلمة «حلال». لم يتحقق منها أحد، فاطلب رؤية شهادة الحلال.",
+  "ur": "نقشے کی ایپس ”حلال“ سے ملتی جگہیں دکھاتی ہیں۔ کسی نے ان کی جانچ نہیں کی، اس لیے حلال سند دکھانے کو کہیں۔",
+  "fr": "Les applis de cartes montrent les lieux correspondant à « halal ». Personne ne les a vérifiés : demandez à voir le certificat halal."
+ },
+ "near.empty": {
+  "en": "Leave this empty to search near you.",
+  "ar": "اتركه فارغاً للبحث بالقرب منك.",
+  "ur": "اپنے قریب تلاش کے لیے اسے خالی چھوڑیں۔",
+  "fr": "Laissez vide pour chercher près de vous."
+ },
+ "near.apple": {
+  "en": "Open in Apple Maps",
+  "ar": "فتح في خرائط Apple",
+  "ur": "Apple Maps میں کھولیں",
+  "fr": "Ouvrir dans Apple Plans"
+ },
+ "near.google": {
+  "en": "Open in Google Maps",
+  "ar": "فتح في خرائط Google",
+  "ur": "Google Maps میں کھولیں",
+  "fr": "Ouvrir dans Google Maps"
+ },
+ "settings.labels": {
+  "en": "Language on food labels",
+  "ar": "لغة ملصقات الطعام",
+  "ur": "کھانے کے لیبل کی زبان",
+  "fr": "Langue des étiquettes"
+ },
+ "settings.labelsNote": {
+  "en": "Labels are read in English and this language.",
+  "ar": "تُقرأ الملصقات بالإنجليزية وبهذه اللغة.",
+  "ur": "لیبل انگریزی اور اس زبان میں پڑھے جاتے ہیں۔",
+  "fr": "Les étiquettes sont lues en anglais et dans cette langue."
+ },
+ "settings.install": {
+  "en": "Add to your home screen",
+  "ar": "أضفه إلى شاشتك الرئيسية",
+  "ur": "ہوم اسکرین پر شامل کریں",
+  "fr": "Ajouter à l’écran d’accueil"
+ },
+ "settings.installNote": {
+  "en": "On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Install or Add to Home screen.",
+  "ar": "على iPhone، افتح الصفحة في Safari واضغط مشاركة ثم إضافة إلى الشاشة الرئيسية. على Android، افتح قائمة المتصفح واضغط تثبيت أو إضافة إلى الشاشة الرئيسية.",
+  "ur": "آئی فون پر یہ صفحہ Safari میں کھولیں، شیئر دبائیں، پھر Add to Home Screen۔ اینڈرائیڈ پر براؤزر کا مینو کھول کر Install یا Add to Home screen دبائیں۔",
+  "fr": "Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil. Sur Android, ouvrez le menu du navigateur et touchez Installer ou Ajouter à l’écran d’accueil."
+ },
+ "settings.privacy": {
+  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts.",
+  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts.",
+  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔",
+  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts."
+ },
+ "history.none": {
+  "en": "Nothing matches your search.",
+  "ar": "لا توجد نتائج لبحثك.",
+  "ur": "آپ کی تلاش سے کچھ نہیں ملا۔",
+  "fr": "Aucun résultat pour votre recherche."
+ }
+}
