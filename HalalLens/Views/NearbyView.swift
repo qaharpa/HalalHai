@@ -69,6 +69,9 @@ struct NearbyView: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
+                    // Shown before the places, so nobody mistakes them for checked ones.
+                    Label(settings.t("near.note"), systemImage: "exclamationmark.circle")
+                        .font(.subheadline)
                     if finder.isDenied {
                         Text(settings.t("near.denied")).font(.subheadline)
                         if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -86,10 +89,9 @@ struct NearbyView: View {
                             .id(place.id)
                             .listRowBackground(selected == place.id ? Theme.brand.opacity(0.15) : nil)
                     }
-                } footer: {
-                    Text(settings.t("near.note"))
                 }
             }
+            .contentMargins(.top, 12, for: .scrollContent)
             .onChange(of: selected) { _, id in
                 if let id { withAnimation { scroll.scrollTo(id, anchor: .top) } }
             }

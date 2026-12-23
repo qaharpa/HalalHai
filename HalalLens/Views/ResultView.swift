@@ -94,7 +94,9 @@ private struct ResultContent: View {
         if input.productName != nil || input.imageURL != nil {
             Section {
                 HStack(spacing: 12) {
-                    ProductImage(url: input.imageURL.flatMap(URL.init(string:)), size: 64)
+                    if let url = input.imageURL.flatMap(URL.init(string:)) {
+                        ProductImage(url: url, size: 64)
+                    }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(input.productName ?? input.code ?? "").font(.headline)
                         if let brand = input.brand { Text(brand).foregroundStyle(.secondary) }

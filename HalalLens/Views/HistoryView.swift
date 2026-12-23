@@ -18,14 +18,17 @@ struct HistoryView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("", selection: $showsFavourites) {
-                    Text(settings.t("history.all")).tag(false)
-                    Text(settings.t("history.favourites")).tag(true)
+                // In its own section, so the list below keeps its rounded corners.
+                Section {
+                    Picker("", selection: $showsFavourites) {
+                        Text(settings.t("history.all")).tag(false)
+                        Text(settings.t("history.favourites")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
 
                 if shown.isEmpty, query.isEmpty {
                     Text(settings.t(showsFavourites ? "history.emptyFavourites" : "history.empty"))
@@ -38,6 +41,7 @@ struct HistoryView: View {
                         }
                 }
             }
+            .listSectionSpacing(.compact)
             .navigationTitle(settings.t("tab.history"))
             .searchable(text: $query, prompt: settings.t("history.search"))
             .overlay { if shown.isEmpty, !query.isEmpty { ContentUnavailableView.search(text: query) } }

@@ -41,6 +41,12 @@ final class AppSettings: ObservableObject {
         profiles = stored.isEmpty ? [Profile()] : stored
     }
 
+    /// The chosen language with the phone's own region, so distances and dates follow local habits.
+    var locale: Locale {
+        guard let region = Locale.current.region?.identifier else { return Locale(identifier: language.rawValue) }
+        return Locale(identifier: language.rawValue + "_" + region)
+    }
+
     func name(of profile: Profile) -> String {
         profile.name.isEmpty ? t("family.me") : profile.name
     }
@@ -65,7 +71,7 @@ extension View {
     /// Applies the chosen language and reading direction. Sheets need this too.
     @MainActor
     func localized(_ settings: AppSettings) -> some View {
-        environment(\.locale, Locale(identifier: settings.language.rawValue))
+        environment(\.locale, settings.locale)
             .environment(\.layoutDirection, settings.language.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }

@@ -34,7 +34,7 @@ jobs:
           xcrun simctl location "$DEVICE" set -33.8688,151.2093 || true
           shot() {
             name=$1; shift
-            xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES "$@"
+            xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -AppleLocale en_AU "$@"
             sleep 12
             xcrun simctl io "$DEVICE" screenshot "screenshots/$name.png"
           }

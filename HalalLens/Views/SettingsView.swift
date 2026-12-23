@@ -38,12 +38,14 @@ struct SettingsView: View {
                     Text(settings.t("settings.clearNote"))
                 }
                 Section(settings.t("settings.about")) {
-                    Text(settings.t("result.disclaimer"))
-                    Text(settings.t("settings.privacy"))
-                    Text(settings.t("settings.data"))
-                    Link("Open Food Facts", destination: AppConfig.productDatabase)
+                    Group {
+                        Text(settings.t("result.disclaimer"))
+                        Text(settings.t("settings.privacy"))
+                        Text(settings.t("settings.data"))
+                        Link("Open Food Facts", destination: AppConfig.productDatabase)
+                    }
+                    .font(.subheadline)
                 }
-                .font(.subheadline)
             }
             .navigationTitle(settings.t("tab.settings"))
             .alert(settings.t("family.add"), isPresented: $isAdding) {
@@ -62,7 +64,7 @@ struct SettingsView: View {
 
     private func summary(_ profile: Profile) -> String {
         if profile.needs.isEmpty { return settings.t("family.noAlerts") }
-        return DietNeed.allCases.filter(profile.needs.contains).map { settings.t("need." + $0.rawValue) }.formatted(.list(type: .and).locale(Locale(identifier: settings.language.rawValue)))
+        return DietNeed.allCases.filter(profile.needs.contains).map { settings.t("need." + $0.rawValue) }.formatted(.list(type: .and).locale(settings.locale))
     }
 
     private func addPerson() {

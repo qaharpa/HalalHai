@@ -94,6 +94,7 @@ struct ScanView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black, ignoresSafeAreaEdges: [])
         .clipped()
     }
 
@@ -114,10 +115,12 @@ struct ScanView: View {
 
     private var controls: some View {
         VStack(spacing: 14) {
-            Text(settings.t("scan.hint"))
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.white)
+            if camera == .ready {
+                Text(settings.t("scan.hint"))
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.white)
+            }
             HStack {
                 PhotosPicker(selection: $pickedPhoto, matching: .images) {
                     sideLabel("scan.upload", symbol: "photo.on.rectangle")
@@ -132,7 +135,8 @@ struct ScanView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity)
-        .background(Theme.cobalt)
+        // Stops above the tab bar, so the tab names keep their contrast.
+        .background(Theme.cobalt, ignoresSafeAreaEdges: [])
     }
 
     private var shutter: some View {
