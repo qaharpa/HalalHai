@@ -1,0 +1,848 @@
+{
+ "tab.scan": {
+  "en": "Scan",
+  "ar": "مسح",
+  "ur": "اسکین",
+  "fr": "Scanner"
+ },
+ "tab.history": {
+  "en": "History",
+  "ar": "السجل",
+  "ur": "ریکارڈ",
+  "fr": "Historique"
+ },
+ "tab.settings": {
+  "en": "Settings",
+  "ar": "الإعدادات",
+  "ur": "ترتیبات",
+  "fr": "Réglages"
+ },
+ "status.halal": {
+  "en": "Halal",
+  "ar": "حلال",
+  "ur": "حلال",
+  "fr": "Halal"
+ },
+ "status.haram": {
+  "en": "Haram",
+  "ar": "حرام",
+  "ur": "حرام",
+  "fr": "Haram"
+ },
+ "status.doubtful": {
+  "en": "Doubtful",
+  "ar": "مشتبه به",
+  "ur": "مشکوک",
+  "fr": "Douteux"
+ },
+ "status.unknown": {
+  "en": "Can’t confirm",
+  "ar": "لا يمكن التأكد",
+  "ur": "تصدیق ممکن نہیں",
+  "fr": "Impossible à confirmer"
+ },
+ "summary.haram": {
+  "en": "This contains ingredients that aren’t halal.",
+  "ar": "يحتوي على مكونات غير حلال.",
+  "ur": "اس میں حرام اجزاء موجود ہیں۔",
+  "fr": "Ce produit contient des ingrédients non halal."
+ },
+ "summary.conflict": {
+  "en": "The pack says halal, but a haram ingredient is listed. Check with the maker.",
+  "ar": "العبوة تقول حلال، لكن يوجد مكوّن حرام. تحقق من الشركة المصنعة.",
+  "ur": "پیک پر حلال لکھا ہے مگر حرام جزو درج ہے۔ کمپنی سے تصدیق کریں۔",
+  "fr": "L’emballage indique halal, mais un ingrédient haram est listé. Vérifiez auprès du fabricant."
+ },
+ "summary.notHalal": {
+  "en": "The pack says this isn’t halal.",
+  "ar": "العبوة تذكر أنه غير حلال.",
+  "ur": "پیک پر لکھا ہے کہ یہ حلال نہیں۔",
+  "fr": "L’emballage indique que ce produit n’est pas halal."
+ },
+ "summary.certified": {
+  "en": "Listed as halal-certified in the product database. Look for the certifier’s logo on the pack.",
+  "ar": "مدرج كمنتج حاصل على شهادة حلال في قاعدة البيانات. ابحث عن شعار الجهة المانحة على العبوة.",
+  "ur": "ڈیٹا بیس میں حلال سند یافتہ درج ہے۔ پیک پر سند دینے والے ادارے کا نشان دیکھیں۔",
+  "fr": "Répertorié comme certifié halal dans la base de produits. Cherchez le logo du certificateur."
+ },
+ "summary.claim": {
+  "en": "The pack says halal. Check that you trust the certifier.",
+  "ar": "العبوة تقول حلال. تأكد من ثقتك بالجهة المانحة للشهادة.",
+  "ur": "پیک پر حلال لکھا ہے۔ یقین کریں کہ سند دینے والا ادارہ قابلِ اعتماد ہے۔",
+  "fr": "L’emballage indique halal. Vérifiez que vous faites confiance au certificateur."
+ },
+ "summary.doubtful": {
+  "en": "The source of some ingredients isn’t stated.",
+  "ar": "مصدر بعض المكونات غير مذكور.",
+  "ur": "کچھ اجزاء کا ماخذ درج نہیں۔",
+  "fr": "L’origine de certains ingrédients n’est pas précisée."
+ },
+ "summary.clean": {
+  "en": "No haram or doubtful ingredients found in this list.",
+  "ar": "لم نجد مكونات حرام أو مشتبه بها في هذه القائمة.",
+  "ur": "اس فہرست میں کوئی حرام یا مشکوک جزو نہیں ملا۔",
+  "fr": "Aucun ingrédient haram ou douteux trouvé dans cette liste."
+ },
+ "summary.unreadable": {
+  "en": "The text was hard to read. Take a closer, brighter photo.",
+  "ar": "كان النص صعب القراءة. التقط صورة أقرب وأوضح.",
+  "ur": "متن پڑھنا مشکل تھا۔ قریب سے روشن تصویر لیں۔",
+  "fr": "Le texte était difficile à lire. Prenez une photo plus proche et mieux éclairée."
+ },
+ "summary.language": {
+  "en": "This label is in a language the app can’t check yet.",
+  "ar": "هذا الملصق بلغة لا يدعمها التطبيق بعد.",
+  "ur": "یہ لیبل ایسی زبان میں ہے جسے ایپ ابھی نہیں جانچ سکتی۔",
+  "fr": "Cette étiquette est dans une langue que l’app ne vérifie pas encore."
+ },
+ "summary.noIngredients": {
+  "en": "The database has no ingredients for this product. Photograph the ingredients on the pack.",
+  "ar": "لا توجد مكونات لهذا المنتج في قاعدة البيانات. صوّر المكونات على العبوة.",
+  "ur": "ڈیٹا بیس میں اس کے اجزاء نہیں ہیں۔ پیک پر اجزاء کی تصویر لیں۔",
+  "fr": "La base ne contient pas les ingrédients de ce produit. Photographiez la liste sur l’emballage."
+ },
+ "summary.unknown": {
+  "en": "There isn’t enough information. Photograph the ingredients list.",
+  "ar": "لا توجد معلومات كافية. صوّر قائمة المكونات.",
+  "ur": "معلومات کافی نہیں۔ اجزاء کی فہرست کی تصویر لیں۔",
+  "fr": "Il n’y a pas assez d’informations. Photographiez la liste des ingrédients."
+ },
+ "summary.looksPork": {
+  "en": "This looks like a food usually made from pork. Check the label or ask.",
+  "ar": "يبدو كطعام يُصنع عادة من الخنزير. تحقق من الملصق أو اسأل.",
+  "ur": "یہ ایسا کھانا لگتا ہے جو عموماً خنزیر سے بنتا ہے۔ لیبل دیکھیں یا پوچھیں۔",
+  "fr": "Cela ressemble à un aliment souvent à base de porc. Vérifiez l’étiquette ou demandez."
+ },
+ "summary.looksAlcohol": {
+  "en": "This looks like an alcoholic drink. Check the label.",
+  "ar": "يبدو كمشروب كحولي. تحقق من الملصق.",
+  "ur": "یہ الکحل والا مشروب لگتا ہے۔ لیبل دیکھیں۔",
+  "fr": "Cela ressemble à une boisson alcoolisée. Vérifiez l’étiquette."
+ },
+ "summary.looksMeat": {
+  "en": "This looks like meat. A photo can’t show the animal or how it was slaughtered.",
+  "ar": "يبدو كلحم. الصورة لا تُظهر نوع الحيوان أو طريقة الذبح.",
+  "ur": "یہ گوشت لگتا ہے۔ تصویر سے جانور یا ذبح کا طریقہ معلوم نہیں ہو سکتا۔",
+  "fr": "Cela ressemble à de la viande. Une photo ne montre ni l’animal ni l’abattage."
+ },
+ "summary.looksPlant": {
+  "en": "This looks like a plain fruit or vegetable, which is halal.",
+  "ar": "يبدو كفاكهة أو خضار، وهي حلال.",
+  "ur": "یہ سادہ پھل یا سبزی لگتی ہے، جو حلال ہے۔",
+  "fr": "Cela ressemble à un fruit ou un légume nature, qui est halal."
+ },
+ "summary.looksSeafood": {
+  "en": "This looks like seafood. Schools of thought differ on some types, so check which it is.",
+  "ar": "يبدو كمأكولات بحرية. تختلف المذاهب في بعض الأنواع، فتحقق من النوع.",
+  "ur": "یہ سمندری غذا لگتی ہے۔ بعض اقسام میں فقہی اختلاف ہے، قسم معلوم کریں۔",
+  "fr": "Cela ressemble à un produit de la mer. Les écoles divergent sur certains types : vérifiez lequel."
+ },
+ "summary.looksOther": {
+  "en": "A photo of the food can’t show what’s in it. Photograph the ingredients or barcode.",
+  "ar": "صورة الطعام لا تُظهر مكوناته. صوّر المكونات أو الباركود.",
+  "ur": "کھانے کی تصویر سے اجزاء معلوم نہیں ہوتے۔ اجزاء یا بارکوڈ کی تصویر لیں۔",
+  "fr": "Une photo du plat ne montre pas ce qu’il contient. Photographiez les ingrédients ou le code-barres."
+ },
+ "reason.pork": {
+  "en": "Pork and anything made from it is haram.",
+  "ar": "لحم الخنزير وكل مشتقاته حرام.",
+  "ur": "خنزیر اور اس سے بنی ہر چیز حرام ہے۔",
+  "fr": "Le porc et tous ses dérivés sont haram."
+ },
+ "reason.alcohol": {
+  "en": "Alcoholic drinks and added alcohol are treated as haram.",
+  "ar": "المشروبات الكحولية والكحول المضاف تُعامل كحرام.",
+  "ur": "الکحل والے مشروبات اور شامل کردہ الکحل کو حرام مانا جاتا ہے۔",
+  "fr": "Les boissons alcoolisées et l’alcool ajouté sont considérés comme haram."
+ },
+ "reason.blood": {
+  "en": "Flowing blood is haram.",
+  "ar": "الدم المسفوح حرام.",
+  "ur": "بہتا ہوا خون حرام ہے۔",
+  "fr": "Le sang est haram."
+ },
+ "reason.forbiddenAnimal": {
+  "en": "Most scholars don’t permit this animal.",
+  "ar": "معظم العلماء لا يجيزون أكل هذا الحيوان.",
+  "ur": "اکثر علماء اس جانور کو جائز نہیں مانتے۔",
+  "fr": "La plupart des savants n’autorisent pas cet animal."
+ },
+ "reason.gelatine": {
+  "en": "Often made from pork, or from animals not slaughtered in a halal way. The source isn’t confirmed as halal.",
+  "ar": "غالباً من الخنزير أو من حيوانات لم تُذبح ذبحاً حلالاً. المصدر غير مؤكد.",
+  "ur": "اکثر خنزیر یا غیر حلال ذبیحہ سے بنتی ہے۔ حلال ماخذ کی تصدیق نہیں۔",
+  "fr": "Souvent issue du porc ou d’animaux non abattus selon le rite halal. Origine non confirmée."
+ },
+ "reason.meat": {
+  "en": "Meat needs halal slaughter, and none is stated here.",
+  "ar": "يجب أن يكون اللحم مذبوحاً ذبحاً حلالاً، ولم يُذكر ذلك هنا.",
+  "ur": "گوشت کا حلال ذبیحہ ہونا ضروری ہے، یہاں ایسا درج نہیں۔",
+  "fr": "La viande exige un abattage halal, qui n’est pas indiqué ici."
+ },
+ "reason.animalFat": {
+  "en": "Animal fat may come from pork or from non-halal meat.",
+  "ar": "قد تكون الدهون الحيوانية من الخنزير أو من لحم غير حلال.",
+  "ur": "حیوانی چربی خنزیر یا غیر حلال گوشت کی ہو سکتی ہے۔",
+  "fr": "La graisse animale peut venir du porc ou d’une viande non halal."
+ },
+ "reason.emulsifier": {
+  "en": "Can be made from plant or animal fat. The label doesn’t say which.",
+  "ar": "قد يُصنع من دهون نباتية أو حيوانية. الملصق لا يوضح.",
+  "ur": "یہ نباتاتی یا حیوانی چربی سے بن سکتا ہے۔ لیبل پر واضح نہیں۔",
+  "fr": "Peut provenir de graisse végétale ou animale. L’étiquette ne le précise pas."
+ },
+ "reason.glycerine": {
+  "en": "Can come from plants or animal fat. The label doesn’t say which.",
+  "ar": "قد يأتي من النباتات أو الدهون الحيوانية. الملصق لا يوضح.",
+  "ur": "یہ پودوں یا حیوانی چربی سے ہو سکتی ہے۔ لیبل پر واضح نہیں۔",
+  "fr": "Peut venir de plantes ou de graisse animale. L’étiquette ne le précise pas."
+ },
+ "reason.carmine": {
+  "en": "A red colour made from insects. Scholars differ on it.",
+  "ar": "لون أحمر مستخرج من الحشرات. اختلف العلماء فيه.",
+  "ur": "کیڑوں سے بننے والا سرخ رنگ۔ علماء کی آراء مختلف ہیں۔",
+  "fr": "Colorant rouge issu d’insectes. Les savants divergent."
+ },
+ "reason.shellac": {
+  "en": "A glaze made by insects. Scholars differ on it.",
+  "ar": "مادة تلميع تنتجها الحشرات. اختلف العلماء فيها.",
+  "ur": "کیڑوں سے بننے والی چمک۔ علماء کی آراء مختلف ہیں۔",
+  "fr": "Enrobage produit par des insectes. Les savants divergent."
+ },
+ "reason.rennet": {
+  "en": "This enzyme may come from animals not slaughtered in a halal way.",
+  "ar": "قد يأتي هذا الإنزيم من حيوانات لم تُذبح ذبحاً حلالاً.",
+  "ur": "یہ انزائم غیر حلال ذبیحہ جانور سے ہو سکتا ہے۔",
+  "fr": "Cette enzyme peut venir d’animaux non abattus selon le rite halal."
+ },
+ "reason.cysteine": {
+  "en": "Can be made from feathers, hair, animals or by fermentation. The source isn’t stated.",
+  "ar": "قد يُصنع من الريش أو الشعر أو الحيوانات أو بالتخمير. المصدر غير مذكور.",
+  "ur": "یہ پروں، بالوں، جانوروں یا خمیر سے بن سکتا ہے۔ ماخذ درج نہیں۔",
+  "fr": "Peut venir de plumes, de poils, d’animaux ou de fermentation. Origine non précisée."
+ },
+ "reason.vanilla": {
+  "en": "Vanilla extract is usually made with alcohol. Scholars differ on small amounts.",
+  "ar": "خلاصة الفانيليا تُحضّر عادة بالكحول. اختلف العلماء في الكميات القليلة.",
+  "ur": "ونیلا ایکسٹریکٹ عموماً الکحل سے بنتا ہے۔ کم مقدار پر علماء کی آراء مختلف ہیں۔",
+  "fr": "L’extrait de vanille contient souvent de l’alcool. Les savants divergent sur les petites quantités."
+ },
+ "reason.bone": {
+  "en": "Made from animal bones. The animal isn’t stated.",
+  "ar": "مصنوع من عظام الحيوانات. نوع الحيوان غير مذكور.",
+  "ur": "جانوروں کی ہڈیوں سے بنتا ہے۔ جانور کا نام درج نہیں۔",
+  "fr": "Issu d’os d’animaux. L’animal n’est pas précisé."
+ },
+ "reason.nucleotide": {
+  "en": "A flavour enhancer that can come from meat, fish or fermentation.",
+  "ar": "محسّن نكهة قد يأتي من اللحم أو السمك أو التخمير.",
+  "ur": "ذائقہ بڑھانے والا جزو جو گوشت، مچھلی یا خمیر سے ہو سکتا ہے۔",
+  "fr": "Exhausteur de goût pouvant venir de viande, de poisson ou de fermentation."
+ },
+ "reason.traces": {
+  "en": "A “may contain” warning mentions something haram.",
+  "ar": "تحذير «قد يحتوي» يذكر شيئاً حراماً.",
+  "ur": "”شامل ہو سکتا ہے“ کی تنبیہ میں حرام چیز کا ذکر ہے۔",
+  "fr": "Une mention « peut contenir » cite un élément haram."
+ },
+ "reason.dairy": {
+  "en": "Cheese and whey can be made with animal rennet. This didn’t change the result.",
+  "ar": "قد يُصنع الجبن ومصل اللبن بمنفحة حيوانية. لم يغيّر هذا النتيجة.",
+  "ur": "پنیر اور وہے میں حیوانی رینٹ ہو سکتا ہے۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Fromage et lactosérum peuvent utiliser de la présure animale. Cela n’a pas changé le résultat."
+ },
+ "reason.flavouring": {
+  "en": "Flavourings can use alcohol or animal products. This didn’t change the result.",
+  "ar": "قد تحتوي المنكهات على كحول أو منتجات حيوانية. لم يغيّر هذا النتيجة.",
+  "ur": "ذائقوں میں الکحل یا حیوانی اجزاء ہو سکتے ہیں۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Les arômes peuvent contenir de l’alcool ou des dérivés animaux. Cela n’a pas changé le résultat."
+ },
+ "scan.hint": {
+  "en": "Point at a barcode, or photograph the ingredients",
+  "ar": "وجّه الكاميرا نحو الباركود أو صوّر المكونات",
+  "ur": "کیمرہ بارکوڈ پر رکھیں یا اجزاء کی تصویر لیں",
+  "fr": "Visez un code-barres ou photographiez les ingrédients"
+ },
+ "scan.takePhoto": {
+  "en": "Take photo",
+  "ar": "التقاط صورة",
+  "ur": "تصویر لیں",
+  "fr": "Prendre une photo"
+ },
+ "scan.upload": {
+  "en": "Photos",
+  "ar": "الصور",
+  "ur": "تصاویر",
+  "fr": "Photos"
+ },
+ "scan.type": {
+  "en": "Type it",
+  "ar": "اكتب",
+  "ur": "لکھیں",
+  "fr": "Saisir"
+ },
+ "scan.checking": {
+  "en": "Checking…",
+  "ar": "جارٍ الفحص…",
+  "ur": "جانچ ہو رہی ہے…",
+  "fr": "Vérification…"
+ },
+ "scan.noCamera": {
+  "en": "The live camera isn’t available on this device. You can still upload a photo or type the ingredients.",
+  "ar": "الكاميرا المباشرة غير متاحة على هذا الجهاز. يمكنك رفع صورة أو كتابة المكونات.",
+  "ur": "اس آلے پر لائیو کیمرہ دستیاب نہیں۔ آپ تصویر اپ لوڈ کر سکتے ہیں یا اجزاء لکھ سکتے ہیں۔",
+  "fr": "La caméra en direct n’est pas disponible sur cet appareil. Vous pouvez importer une photo ou saisir les ingrédients."
+ },
+ "scan.denied": {
+  "en": "Allow camera access in Settings to scan, or upload a photo instead.",
+  "ar": "اسمح بالوصول إلى الكاميرا من الإعدادات للمسح، أو ارفع صورة.",
+  "ur": "اسکین کے لیے ترتیبات میں کیمرے کی اجازت دیں، یا تصویر اپ لوڈ کریں۔",
+  "fr": "Autorisez la caméra dans Réglages pour scanner, ou importez une photo."
+ },
+ "scan.openSettings": {
+  "en": "Open Settings",
+  "ar": "فتح الإعدادات",
+  "ur": "ترتیبات کھولیں",
+  "fr": "Ouvrir Réglages"
+ },
+ "type.title": {
+  "en": "Type ingredients",
+  "ar": "اكتب المكونات",
+  "ur": "اجزاء لکھیں",
+  "fr": "Saisir les ingrédients"
+ },
+ "type.hint": {
+  "en": "Type or paste the ingredients list",
+  "ar": "اكتب قائمة المكونات أو الصقها",
+  "ur": "اجزاء کی فہرست لکھیں یا چسپاں کریں",
+  "fr": "Saisissez ou collez la liste des ingrédients"
+ },
+ "type.check": {
+  "en": "Check ingredients",
+  "ar": "افحص المكونات",
+  "ur": "اجزاء جانچیں",
+  "fr": "Vérifier les ingrédients"
+ },
+ "common.cancel": {
+  "en": "Cancel",
+  "ar": "إلغاء",
+  "ur": "منسوخ",
+  "fr": "Annuler"
+ },
+ "common.done": {
+  "en": "Done",
+  "ar": "تم",
+  "ur": "ہو گیا",
+  "fr": "OK"
+ },
+ "common.ok": {
+  "en": "OK",
+  "ar": "حسناً",
+  "ur": "ٹھیک ہے",
+  "fr": "OK"
+ },
+ "common.delete": {
+  "en": "Delete",
+  "ar": "حذف",
+  "ur": "حذف کریں",
+  "fr": "Supprimer"
+ },
+ "error.title": {
+  "en": "Couldn’t check this",
+  "ar": "تعذّر الفحص",
+  "ur": "جانچ نہ ہو سکی",
+  "fr": "Vérification impossible"
+ },
+ "error.offline": {
+  "en": "There’s no internet connection. Barcodes need one, but photographing the ingredients works offline.",
+  "ar": "لا يوجد اتصال بالإنترنت. الباركود يحتاجه، لكن تصوير المكونات يعمل دون اتصال.",
+  "ur": "انٹرنیٹ نہیں ہے۔ بارکوڈ کے لیے ضروری ہے، مگر اجزاء کی تصویر بغیر انٹرنیٹ کام کرتی ہے۔",
+  "fr": "Pas de connexion internet. Les codes-barres en ont besoin, mais photographier les ingrédients marche hors ligne."
+ },
+ "error.notFound": {
+  "en": "This product isn’t in the database yet. Photograph the ingredients on the pack instead.",
+  "ar": "هذا المنتج غير موجود في قاعدة البيانات بعد. صوّر المكونات على العبوة.",
+  "ur": "یہ پروڈکٹ ابھی ڈیٹا بیس میں نہیں۔ پیک پر اجزاء کی تصویر لیں۔",
+  "fr": "Ce produit n’est pas encore dans la base. Photographiez les ingrédients sur l’emballage."
+ },
+ "error.server": {
+  "en": "The product database isn’t responding. Try again in a minute, or photograph the ingredients.",
+  "ar": "قاعدة البيانات لا تستجيب. حاول بعد دقيقة أو صوّر المكونات.",
+  "ur": "ڈیٹا بیس جواب نہیں دے رہا۔ ایک منٹ بعد کوشش کریں یا اجزاء کی تصویر لیں۔",
+  "fr": "La base de produits ne répond pas. Réessayez dans une minute ou photographiez les ingrédients."
+ },
+ "error.photo": {
+  "en": "No food, text or barcode was found in this photo. Try a closer one.",
+  "ar": "لم نجد طعاماً أو نصاً أو باركود في الصورة. جرّب صورة أقرب.",
+  "ur": "اس تصویر میں کھانا، متن یا بارکوڈ نہیں ملا۔ قریب سے تصویر لیں۔",
+  "fr": "Aucun aliment, texte ou code-barres trouvé. Essayez de plus près."
+ },
+ "error.camera": {
+  "en": "The photo couldn’t be taken. Try again.",
+  "ar": "تعذّر التقاط الصورة. حاول مجدداً.",
+  "ur": "تصویر نہ لی جا سکی۔ دوبارہ کوشش کریں۔",
+  "fr": "La photo n’a pas pu être prise. Réessayez."
+ },
+ "qr.website": {
+  "en": "This QR code opens a website and doesn’t contain product details. Scan the barcode or photograph the ingredients.",
+  "ar": "رمز QR هذا يفتح موقعاً ولا يحتوي على بيانات المنتج. امسح الباركود أو صوّر المكونات.",
+  "ur": "یہ QR کوڈ ویب سائٹ کھولتا ہے، اس میں پروڈکٹ کی تفصیل نہیں۔ بارکوڈ اسکین کریں یا اجزاء کی تصویر لیں۔",
+  "fr": "Ce QR code ouvre un site et ne contient pas les détails du produit. Scannez le code-barres ou photographiez les ingrédients."
+ },
+ "qr.open": {
+  "en": "Open website",
+  "ar": "فتح الموقع",
+  "ur": "ویب سائٹ کھولیں",
+  "fr": "Ouvrir le site"
+ },
+ "qr.unusable": {
+  "en": "This code doesn’t contain a product number. Try the barcode or photograph the ingredients.",
+  "ar": "لا يحتوي هذا الرمز على رقم منتج. جرّب الباركود أو صوّر المكونات.",
+  "ur": "اس کوڈ میں پروڈکٹ نمبر نہیں۔ بارکوڈ آزمائیں یا اجزاء کی تصویر لیں۔",
+  "fr": "Ce code ne contient pas de numéro de produit. Essayez le code-barres ou photographiez les ingrédients."
+ },
+ "result.title": {
+  "en": "Result",
+  "ar": "النتيجة",
+  "ur": "نتیجہ",
+  "fr": "Résultat"
+ },
+ "result.why": {
+  "en": "Why",
+  "ar": "السبب",
+  "ur": "وجہ",
+  "fr": "Pourquoi"
+ },
+ "result.notes": {
+  "en": "Good to know",
+  "ar": "معلومات مفيدة",
+  "ur": "جاننے کی بات",
+  "fr": "Bon à savoir"
+ },
+ "result.ingredients": {
+  "en": "Ingredients we checked",
+  "ar": "المكونات التي فحصناها",
+  "ur": "جانچے گئے اجزاء",
+  "fr": "Ingrédients vérifiés"
+ },
+ "result.edit": {
+  "en": "Fix a mistake",
+  "ar": "تصحيح خطأ",
+  "ur": "غلطی درست کریں",
+  "fr": "Corriger une erreur"
+ },
+ "result.wholeList": {
+  "en": "Make sure the whole list was in the photo.",
+  "ar": "تأكد من ظهور القائمة كاملة في الصورة.",
+  "ur": "یقین کریں کہ پوری فہرست تصویر میں تھی۔",
+  "fr": "Assurez-vous que toute la liste était sur la photo."
+ },
+ "result.packText": {
+  "en": "Words we read on the pack",
+  "ar": "الكلمات التي قرأناها على العبوة",
+  "ur": "پیک پر پڑھے گئے الفاظ",
+  "fr": "Texte lu sur l’emballage"
+ },
+ "result.looksLike": {
+  "en": "Looks like",
+  "ar": "يبدو مثل",
+  "ur": "ایسا لگتا ہے",
+  "fr": "Ressemble à"
+ },
+ "result.favourite": {
+  "en": "Add to favourites",
+  "ar": "إضافة إلى المفضلة",
+  "ur": "پسندیدہ میں شامل کریں",
+  "fr": "Ajouter aux favoris"
+ },
+ "result.unfavourite": {
+  "en": "Remove from favourites",
+  "ar": "إزالة من المفضلة",
+  "ur": "پسندیدہ سے ہٹائیں",
+  "fr": "Retirer des favoris"
+ },
+ "result.share": {
+  "en": "Share result",
+  "ar": "مشاركة النتيجة",
+  "ur": "نتیجہ شیئر کریں",
+  "fr": "Partager le résultat"
+ },
+ "result.disclaimer": {
+  "en": "This is a guide, not a religious ruling. Labels and databases can be wrong. If unsure, ask the maker or a scholar you trust.",
+  "ar": "هذا دليل إرشادي وليس فتوى. قد تكون الملصقات وقواعد البيانات خاطئة. عند الشك، اسأل الشركة أو عالماً تثق به.",
+  "ur": "یہ رہنمائی ہے، فتویٰ نہیں۔ لیبل اور ڈیٹا بیس میں غلطی ہو سکتی ہے۔ شک ہو تو کمپنی یا کسی معتبر عالم سے پوچھیں۔",
+  "fr": "Ceci est un guide, pas un avis religieux. Étiquettes et bases peuvent contenir des erreurs. En cas de doute, demandez au fabricant ou à un savant de confiance."
+ },
+ "alerts.title": {
+  "en": "Your alerts",
+  "ar": "تنبيهاتك",
+  "ur": "آپ کی تنبیہات",
+  "fr": "Vos alertes"
+ },
+ "alerts.contains": {
+  "en": "Contains",
+  "ar": "يحتوي على",
+  "ur": "شامل ہے",
+  "fr": "Contient"
+ },
+ "alerts.traces": {
+  "en": "May contain",
+  "ar": "قد يحتوي على",
+  "ur": "شامل ہو سکتا ہے",
+  "fr": "Peut contenir"
+ },
+ "alerts.notSuitable": {
+  "en": "Not suitable",
+  "ar": "غير مناسب",
+  "ur": "مناسب نہیں",
+  "fr": "Ne convient pas"
+ },
+ "alerts.none": {
+  "en": "None of your alerts were found. Always read the label if you have an allergy.",
+  "ar": "لم نجد أياً من تنبيهاتك. اقرأ الملصق دائماً إذا كانت لديك حساسية.",
+  "ur": "آپ کی کوئی تنبیہ نہیں ملی۔ الرجی ہو تو لیبل ہمیشہ پڑھیں۔",
+  "fr": "Aucune de vos alertes trouvée. Lisez toujours l’étiquette en cas d’allergie."
+ },
+ "alerts.noData": {
+  "en": "There’s no ingredients list, so your alerts couldn’t be checked.",
+  "ar": "لا توجد قائمة مكونات، لذا تعذّر فحص تنبيهاتك.",
+  "ur": "اجزاء کی فہرست نہیں، اس لیے تنبیہات نہیں جانچی جا سکیں۔",
+  "fr": "Pas de liste d’ingrédients : vos alertes n’ont pas pu être vérifiées."
+ },
+ "alt.title": {
+  "en": "Halal alternatives",
+  "ar": "بدائل حلال",
+  "ur": "حلال متبادل",
+  "fr": "Alternatives halal"
+ },
+ "alt.find": {
+  "en": "Find halal alternatives",
+  "ar": "ابحث عن بدائل حلال",
+  "ur": "حلال متبادل تلاش کریں",
+  "fr": "Trouver des alternatives halal"
+ },
+ "alt.none": {
+  "en": "No halal-certified products are listed in this category yet.",
+  "ar": "لا توجد منتجات حاصلة على شهادة حلال في هذه الفئة بعد.",
+  "ur": "اس زمرے میں ابھی کوئی حلال سند یافتہ پروڈکٹ درج نہیں۔",
+  "fr": "Aucun produit certifié halal dans cette catégorie pour l’instant."
+ },
+ "alt.local": {
+  "en": "Sold in your country",
+  "ar": "يُباع في بلدك",
+  "ur": "آپ کے ملک میں دستیاب",
+  "fr": "Vendu dans votre pays"
+ },
+ "history.all": {
+  "en": "All",
+  "ar": "الكل",
+  "ur": "سب",
+  "fr": "Tout"
+ },
+ "history.favourites": {
+  "en": "Favourites",
+  "ar": "المفضلة",
+  "ur": "پسندیدہ",
+  "fr": "Favoris"
+ },
+ "history.empty": {
+  "en": "Items you scan will appear here.",
+  "ar": "ستظهر العناصر الممسوحة هنا.",
+  "ur": "اسکین کی گئی چیزیں یہاں آئیں گی۔",
+  "fr": "Vos scans apparaîtront ici."
+ },
+ "history.emptyFavourites": {
+  "en": "Tap the heart on a result to keep it here.",
+  "ar": "اضغط على القلب في النتيجة لحفظها هنا.",
+  "ur": "نتیجے پر دل کو دبائیں تاکہ وہ یہاں محفوظ ہو۔",
+  "fr": "Touchez le cœur d’un résultat pour le garder ici."
+ },
+ "history.search": {
+  "en": "Search history",
+  "ar": "البحث في السجل",
+  "ur": "ریکارڈ میں تلاش",
+  "fr": "Rechercher"
+ },
+ "history.untitled.label": {
+  "en": "Ingredients label",
+  "ar": "ملصق المكونات",
+  "ur": "اجزاء کا لیبل",
+  "fr": "Étiquette d’ingrédients"
+ },
+ "history.untitled.photo": {
+  "en": "Food photo",
+  "ar": "صورة طعام",
+  "ur": "کھانے کی تصویر",
+  "fr": "Photo d’aliment"
+ },
+ "history.untitled.typed": {
+  "en": "Typed ingredients",
+  "ar": "مكونات مكتوبة",
+  "ur": "لکھے ہوئے اجزاء",
+  "fr": "Ingrédients saisis"
+ },
+ "history.untitled.barcode": {
+  "en": "Product",
+  "ar": "منتج",
+  "ur": "پروڈکٹ",
+  "fr": "Produit"
+ },
+ "settings.language": {
+  "en": "Language",
+  "ar": "اللغة",
+  "ur": "زبان",
+  "fr": "Langue"
+ },
+ "settings.allergies": {
+  "en": "Allergy alerts",
+  "ar": "تنبيهات الحساسية",
+  "ur": "الرجی کی تنبیہات",
+  "fr": "Alertes allergies"
+ },
+ "settings.diet": {
+  "en": "Diet alerts",
+  "ar": "تنبيهات النظام الغذائي",
+  "ur": "غذائی تنبیہات",
+  "fr": "Alertes régime"
+ },
+ "settings.alertsNote": {
+  "en": "Alerts help you spot ingredients. They can miss things, so always read the label.",
+  "ar": "تساعدك التنبيهات على ملاحظة المكونات، وقد تفوتها أشياء. اقرأ الملصق دائماً.",
+  "ur": "تنبیہات اجزاء پہچاننے میں مدد دیتی ہیں مگر کچھ رہ سکتا ہے۔ لیبل ہمیشہ پڑھیں۔",
+  "fr": "Les alertes aident à repérer les ingrédients, mais peuvent en manquer. Lisez toujours l’étiquette."
+ },
+ "settings.clear": {
+  "en": "Clear history",
+  "ar": "مسح السجل",
+  "ur": "ریکارڈ صاف کریں",
+  "fr": "Effacer l’historique"
+ },
+ "settings.clearNote": {
+  "en": "Favourites are kept.",
+  "ar": "سيتم الاحتفاظ بالمفضلة.",
+  "ur": "پسندیدہ محفوظ رہیں گے۔",
+  "fr": "Les favoris sont conservés."
+ },
+ "settings.about": {
+  "en": "About",
+  "ar": "حول",
+  "ur": "تعارف",
+  "fr": "À propos"
+ },
+ "settings.data": {
+  "en": "Product data comes from Open Food Facts, a free database made by volunteers, under the Open Database Licence.",
+  "ar": "بيانات المنتجات من Open Food Facts، وهي قاعدة بيانات مجانية يعدّها متطوعون، برخصة قاعدة البيانات المفتوحة.",
+  "ur": "پروڈکٹ کی معلومات Open Food Facts سے ہیں، جو رضاکاروں کا مفت ڈیٹا بیس ہے، اوپن ڈیٹا بیس لائسنس کے تحت۔",
+  "fr": "Les données viennent d’Open Food Facts, une base gratuite faite par des bénévoles, sous licence Open Database."
+ },
+ "settings.privacy": {
+  "en": "Photos are checked on your phone and never uploaded. Barcode numbers and product categories are sent to Open Food Facts. The Nearby tab sends the map area to Apple Maps.",
+  "ar": "تُفحص الصور على هاتفك ولا تُرفع أبداً. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts، وترسل صفحة «بالقرب» منطقة الخريطة إلى خرائط Apple.",
+  "ur": "تصاویر آپ کے فون پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو، اور ”قریب“ ٹیب نقشے کا علاقہ Apple Maps کو بھیجتا ہے۔",
+  "fr": "Les photos sont analysées sur votre téléphone et jamais envoyées. Les codes-barres et catégories sont envoyés à Open Food Facts. L’onglet À proximité envoie la zone de la carte à Apple Plans."
+ },
+ "tab.nearby": {
+  "en": "Nearby",
+  "ar": "بالقرب",
+  "ur": "قریب",
+  "fr": "À proximité"
+ },
+ "near.title": {
+  "en": "Halal nearby",
+  "ar": "حلال بالقرب منك",
+  "ur": "قریب حلال جگہیں",
+  "fr": "Halal à proximité"
+ },
+ "near.restaurants": {
+  "en": "Restaurants",
+  "ar": "مطاعم",
+  "ur": "ریستوران",
+  "fr": "Restaurants"
+ },
+ "near.shops": {
+  "en": "Butchers and shops",
+  "ar": "ملاحم ومتاجر",
+  "ur": "قصاب اور دکانیں",
+  "fr": "Boucheries et magasins"
+ },
+ "near.search": {
+  "en": "Suburb or city",
+  "ar": "الحي أو المدينة",
+  "ur": "علاقہ یا شہر",
+  "fr": "Quartier ou ville"
+ },
+ "near.searchArea": {
+  "en": "Search this area",
+  "ar": "ابحث في هذه المنطقة",
+  "ur": "اس علاقے میں تلاش کریں",
+  "fr": "Rechercher ici"
+ },
+ "near.none": {
+  "en": "No places found here. Move the map or search for a city.",
+  "ar": "لم نجد أماكن هنا. حرّك الخريطة أو ابحث عن مدينة.",
+  "ur": "یہاں کوئی جگہ نہیں ملی۔ نقشہ ہلائیں یا شہر تلاش کریں۔",
+  "fr": "Aucun lieu trouvé ici. Déplacez la carte ou cherchez une ville."
+ },
+ "near.error": {
+  "en": "Places couldn’t be loaded. Check your connection and try again.",
+  "ar": "تعذّر تحميل الأماكن. تحقق من الاتصال وحاول مجدداً.",
+  "ur": "جگہیں لوڈ نہ ہو سکیں۔ کنکشن دیکھ کر دوبارہ کوشش کریں۔",
+  "fr": "Impossible de charger les lieux. Vérifiez votre connexion et réessayez."
+ },
+ "near.denied": {
+  "en": "Location is off. Search for a suburb or city instead, or allow location in Settings.",
+  "ar": "الموقع متوقف. ابحث عن حي أو مدينة، أو اسمح بالموقع من الإعدادات.",
+  "ur": "لوکیشن بند ہے۔ علاقہ یا شہر تلاش کریں، یا ترتیبات میں اجازت دیں۔",
+  "fr": "La localisation est désactivée. Cherchez une ville, ou autorisez-la dans Réglages."
+ },
+ "near.note": {
+  "en": "These are Apple Maps matches for “halal”, not places we’ve checked. Ask to see the halal certificate.",
+  "ar": "هذه نتائج خرائط Apple لكلمة «حلال»، ولم نتحقق منها. اطلب رؤية شهادة الحلال.",
+  "ur": "یہ Apple Maps پر ”حلال“ کے نتائج ہیں، ہم نے ان کی جانچ نہیں کی۔ حلال سند دیکھنے کو کہیں۔",
+  "fr": "Ce sont des résultats Apple Plans pour « halal », non vérifiés. Demandez à voir le certificat halal."
+ },
+ "near.directions": {
+  "en": "Directions",
+  "ar": "الاتجاهات",
+  "ur": "راستہ",
+  "fr": "Itinéraire"
+ },
+ "near.call": {
+  "en": "Call",
+  "ar": "اتصال",
+  "ur": "کال کریں",
+  "fr": "Appeler"
+ },
+ "family.title": {
+  "en": "Family",
+  "ar": "العائلة",
+  "ur": "خاندان",
+  "fr": "Famille"
+ },
+ "family.me": {
+  "en": "Me",
+  "ar": "أنا",
+  "ur": "میں",
+  "fr": "Moi"
+ },
+ "family.add": {
+  "en": "Add a person",
+  "ar": "إضافة شخص",
+  "ur": "فرد شامل کریں",
+  "fr": "Ajouter une personne"
+ },
+ "family.name": {
+  "en": "Name",
+  "ar": "الاسم",
+  "ur": "نام",
+  "fr": "Nom"
+ },
+ "family.delete": {
+  "en": "Remove person",
+  "ar": "إزالة الشخص",
+  "ur": "فرد ہٹائیں",
+  "fr": "Retirer la personne"
+ },
+ "family.noAlerts": {
+  "en": "No alerts chosen",
+  "ar": "لم يتم اختيار تنبيهات",
+  "ur": "کوئی تنبیہ منتخب نہیں",
+  "fr": "Aucune alerte choisie"
+ },
+ "family.note": {
+  "en": "Each scan is checked against everyone’s alerts.",
+  "ar": "يُفحص كل مسح وفق تنبيهات الجميع.",
+  "ur": "ہر اسکین سب کی تنبیہات کے مطابق جانچا جاتا ہے۔",
+  "fr": "Chaque scan est vérifié selon les alertes de chacun."
+ },
+ "need.gluten": {
+  "en": "Gluten",
+  "ar": "الغلوتين",
+  "ur": "گلوٹن",
+  "fr": "Gluten"
+ },
+ "need.milk": {
+  "en": "Milk",
+  "ar": "الحليب",
+  "ur": "دودھ",
+  "fr": "Lait"
+ },
+ "need.eggs": {
+  "en": "Eggs",
+  "ar": "البيض",
+  "ur": "انڈے",
+  "fr": "Œufs"
+ },
+ "need.peanuts": {
+  "en": "Peanuts",
+  "ar": "الفول السوداني",
+  "ur": "مونگ پھلی",
+  "fr": "Arachides"
+ },
+ "need.nuts": {
+  "en": "Tree nuts",
+  "ar": "المكسرات",
+  "ur": "گری دار میوے",
+  "fr": "Fruits à coque"
+ },
+ "need.sesame": {
+  "en": "Sesame",
+  "ar": "السمسم",
+  "ur": "تل",
+  "fr": "Sésame"
+ },
+ "need.soy": {
+  "en": "Soy",
+  "ar": "الصويا",
+  "ur": "سویا",
+  "fr": "Soja"
+ },
+ "need.fish": {
+  "en": "Fish",
+  "ar": "السمك",
+  "ur": "مچھلی",
+  "fr": "Poisson"
+ },
+ "need.shellfish": {
+  "en": "Shellfish",
+  "ar": "المحار والقشريات",
+  "ur": "جھینگا اور سیپ",
+  "fr": "Crustacés et mollusques"
+ },
+ "need.mustard": {
+  "en": "Mustard",
+  "ar": "الخردل",
+  "ur": "سرسوں",
+  "fr": "Moutarde"
+ },
+ "need.celery": {
+  "en": "Celery",
+  "ar": "الكرفس",
+  "ur": "اجوائن",
+  "fr": "Céleri"
+ },
+ "need.lupin": {
+  "en": "Lupin",
+  "ar": "الترمس",
+  "ur": "لیوپن",
+  "fr": "Lupin"
+ },
+ "need.sulphites": {
+  "en": "Sulphites",
+  "ar": "الكبريتيت",
+  "ur": "سلفائٹس",
+  "fr": "Sulfites"
+ },
+ "need.vegetarian": {
+  "en": "Vegetarian",
+  "ar": "نباتي",
+  "ur": "سبزی خور",
+  "fr": "Végétarien"
+ },
+ "need.vegan": {
+  "en": "Vegan",
+  "ar": "نباتي صرف",
+  "ur": "ویگن",
+  "fr": "Végan"
+ }
+}

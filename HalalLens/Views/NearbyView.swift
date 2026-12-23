@@ -1,0 +1,126 @@
+import MapKit
+import SwiftUI
+
+struct NearbyView: View {
+    @EnvironmentObject private var settings: AppSettings
+    @Environment(\.openURL) private var openURL
+    @StateObject private var finder = PlaceFinder()
+    @State private var kind = PlaceFinder.Kind.restaurants
+    @State private var camera = MapCameraPosition.automatic
+    @State private var visibleRegion: MKCoordinateRegion?
+    @State private var placeName = ""
+    @State private var selected: UUID?
+    @State private var hasLocated = false
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                map
+                list
+            }
+            .navigationTitle(settings.t("near.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $placeName, prompt: settings.t("near.search"))
+            .onSubmit(of: .search) { search(named: placeName) }
+        }
+        .onAppear { finder.locate() }
+        .onChange(of: finder.location) { _, location in
+            guard let location, !hasLocated else { return }
+            hasLocated = true
+            let region = MKCoordinateRegion(center: location.coordinate, latitudinalMeters: 6000, longitudinalMeters: 6000)
+            camera = .region(region)
+            visibleRegion = region
+            finder.search(kind, region: region)
+        }
+        .onChange(of: kind) { _, _ in
+            if finder.state != .idle { search(named: placeName) }
+        }
+    }
+
+    private var map: some View {
+        Map(position: $camera, selection: $selected) {
+            UserAnnotation()
+            ForEach(finder.places) { place in
+                Marker(place.name, systemImage: kind.symbol, coordinate: place.coordinate)
+                    .tint(Theme.cobalt)
+                    .tag(place.id)
+            }
+        }
+        .onMapCameraChange(frequency: .onEnd) { visibleRegion = $0.region }
+        .overlay(alignment: .bottom) {
+            Button(settings.t("near.searchArea")) {
+                placeName = ""
+                finder.search(kind, region: visibleRegion)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Theme.cobalt)
+            .padding(.bottom, 28)
+            .disabled(finder.state == .loading)
+        }
+        .frame(height: 300)
+    }
+
+    private var list: some View {
+        ScrollViewReader { scroll in
+            List {
+                Section {
+                    Picker("", selection: $kind) {
+                        ForEach(PlaceFinder.Kind.allCases) { Text(settings.t($0.titleKey)).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    if finder.isDenied {
+                        Text(settings.t("near.denied")).font(.subheadline)
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            Button(settings.t("scan.openSettings")) { openURL(url) }
+                        }
+                    }
+                    switch finder.state {
+                    case .loading: ProgressView().frame(maxWidth: .infinity)
+                    case .failed: Text(settings.t("near.error"))
+                    case .loaded where finder.places.isEmpty: Text(settings.t("near.none"))
+                    default: EmptyView()
+                    }
+                    ForEach(finder.places) { place in
+                        row(place)
+                            .id(place.id)
+                            .listRowBackground(selected == place.id ? Theme.brand.opacity(0.15) : nil)
+                    }
+                } footer: {
+                    Text(settings.t("near.note"))
+                }
+            }
+            .onChange(of: selected) { _, id in
+                if let id { withAnimation { scroll.scrollTo(id, anchor: .top) } }
+            }
+        }
+    }
+
+    private func row(_ place: HalalPlace) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(place.name).font(.headline)
+            if let address = place.address { Text(address).font(.subheadline).foregroundStyle(.secondary) }
+            if let metres = finder.distance(to: place) {
+                Text(Measurement(value: metres, unit: UnitLength.meters), format: .measurement(width: .abbreviated, usage: .road))
+                    .font(.subheadline)
+            }
+            HStack(spacing: 24) {
+                Button(settings.t("near.directions")) { place.item.openInMaps(launchOptions: nil) }
+                if let phone = place.item.phoneNumber,
+                   let url = URL(string: "tel:" + phone.filter { $0.isNumber || $0 == "+" }) {
+                    Button(settings.t("near.call")) { openURL(url) }
+                }
+            }
+            // Without this style, tapping anywhere in a list row presses every button in it.
+            .buttonStyle(.borderless)
+            .padding(.top, 4)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func search(named name: String) {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty { camera = .automatic } // Lets the map frame the new results.
+        finder.search(kind, region: visibleRegion, placeName: name)
+    }
+}
