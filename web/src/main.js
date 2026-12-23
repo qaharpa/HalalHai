@@ -149,15 +149,14 @@ async function startCamera() {
   drawScan();
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } } });
+    await tuneCamera(stream.getVideoTracks()[0]);
     if (!cameraWanted()) { stream.getTracks().forEach((track) => track.stop()); camera.state = "off"; return; }
     camera.stream = stream;
     camera.state = "ready";
     // Phones can take the camera away, for example during a call.
     stream.getVideoTracks()[0].addEventListener("ended", () => { stopCamera(); updateCamera(); });
-    if (!settings.cameraAllowed) { settings.cameraAllowed = true; saveSettings(); }
   } catch (error) {
     camera.state = error.name === "NotAllowedError" ? "denied" : "unavailable";
-    if (settings.cameraAllowed) { settings.cameraAllowed = false; saveSettings(); }
   }
   drawScan();
 }
@@ -171,38 +170,61 @@ function stopCamera() {
 /** Starts or stops the camera to suit what's on screen. */
 function updateCamera() {
   if (!cameraWanted()) stopCamera();
-  else if (camera.state === "off" && settings.cameraAllowed) startCamera();
+  else if (camera.state === "off") startCamera();
 }
 
-/** The part of the camera picture the person can see. */
-function visibleFrame(longest) {
+/** The part of the camera picture the person can see, or just a band across its middle. */
+function visibleFrame(longest, middle = 1) {
   const { video } = camera, box = video.getBoundingClientRect();
   const vw = video.videoWidth, vh = video.videoHeight;
   if (!vw || !box.width) return null;
   const scale = Math.max(box.width / vw, box.height / vh);
-  const w = Math.min(vw, box.width / scale), height = Math.min(vh, box.height / scale);
+  const w = Math.min(vw, box.width / scale), height = Math.min(vh, box.height / scale) * middle;
   return toCanvas(video, vw, vh, [(vw - w) / 2, (vh - height) / 2, w, height], longest);
 }
 
+/**
+ * Phones can't focus on something held very close. Zooming in means the pack can be held
+ * further back, where it is sharp, and still fill the guide.
+ */
+async function tuneCamera(track) {
+  const can = track.getCapabilities?.() ?? {};
+  const wanted = [];
+  if (can.focusMode?.includes("continuous")) wanted.push({ focusMode: "continuous" });
+  if (can.zoom?.max >= 2 && can.zoom.min <= 1) wanted.push({ zoom: 2 });
+  // One at a time, so a phone that refuses one still gets the other.
+  for (const setting of wanted) await track.applyConstraints({ advanced: [setting] }).catch(() => {});
+}
+
+const watch = { closeUp: false, failures: 0 };
+
+/** Looks for a barcode several times a second. Nothing needs to be pressed. */
 async function scanLoop() {
   if (scanning() && camera.video?.readyState >= 2) {
     try {
-      const frame = visibleFrame(1280);
-      const [payload] = frame ? await readCodes(pixels(frame)) : [];
+      // Take turns: a quick look at the whole view, then a careful look at the guide in full detail.
+      watch.closeUp = !watch.closeUp;
+      const frame = watch.closeUp ? visibleFrame(1600, 0.55) : visibleFrame(1280);
+      const [payload] = frame ? await readCodes(pixels(frame), watch.closeUp) : [];
+      watch.failures = 0;
       if (payload && scanning()) {
-        // Two matching reads in a row, so one blurry frame can't look up the wrong product.
-        lastSeen.repeats = payload === lastSeen.payload ? lastSeen.repeats + 1 : 1;
         const justClosed = payload === lastSeen.payload && Date.now() - lastSeen.at < 4000;
+        lastSeen.repeats = payload === lastSeen.payload ? lastSeen.repeats + 1 : 1;
         lastSeen.payload = payload;
-        if (lastSeen.repeats >= 2 && !justClosed) {
+        // Full-length product numbers and web links check themselves. Shorter codes must be read twice.
+        const isCertain = /^\d{12,14}$/.test(payload) ? Boolean(parseCode(payload).product) : /^https?:/i.test(payload);
+        if ((isCertain || lastSeen.repeats >= 2) && !justClosed) {
           lastSeen.repeats = 0;
           navigator.vibrate?.(40);
           run(() => checkCode(payload));
         }
       }
-    } catch { /* Try again on the next frame. */ }
+    } catch {
+      // Say so if the barcode reader never loads, instead of looking as if it is still trying.
+      if (++watch.failures === 20) showMessage("error.scanner");
+    }
   }
-  setTimeout(scanLoop, 180);
+  setTimeout(scanLoop, 90);
 }
 
 function takePhoto() {
@@ -221,13 +243,12 @@ function drawScan() {
     camera.video = h("video", { muted: true, playsInline: true, autoplay: true, "aria-label": t("tab.scan") });
     camera.video.srcObject = camera.stream;
     camera.video.play().catch(() => {});
-    view = camera.video;
-  } else if (camera.state === "starting") {
+    view = [camera.video, h("div", { className: "guide" }), h("p", { className: "tip" }, t("scan.tip"))];
+  } else if (camera.state === "starting" || camera.state === "off") {
     view = h("div", { className: "notice" }, h("div", { className: "spinner" }));
   } else {
-    const key = { denied: "scan.denied", unavailable: "scan.noCamera" }[camera.state] ?? "scan.hint";
-    view = h("div", { className: "notice" }, h("p", {}, t(key)),
-      h("button", { className: "button on-dark", onclick: () => { camera.state = "off"; startCamera(); } }, t(camera.state === "off" ? "scan.start" : "scan.retry")));
+    view = h("div", { className: "notice" }, h("p", {}, t(camera.state === "denied" ? "scan.denied" : "scan.noCamera")),
+      h("button", { className: "button on-dark", onclick: () => { camera.state = "off"; startCamera(); } }, t("scan.retry")));
   }
   screen.className = "scan";
   screen.replaceChildren(
@@ -336,25 +357,54 @@ function toast(text) {
 
 // ---------- Nearby ----------
 
-let nearby = { kind: "restaurants", place: "" };
+const nearby = { kind: "restaurants", place: "", state: "idle", here: null };
+
+/** Finds where the person is, so the maps search around them and not in the middle of the nearest city. */
+function locate() {
+  if (nearby.state === "locating") return;
+  if (!navigator.geolocation) { nearby.state = "failed"; return; }
+  if (nearby.state !== "found") nearby.state = "locating";
+  const done = (state, here) => { nearby.state = state; nearby.here = here; if (tab === "nearby") nearby.refresh?.(); };
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => done("found", `${coords.latitude.toFixed(4)},${coords.longitude.toFixed(4)}`),
+    () => done("failed", null),
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
+
+function mapLinks() {
+  const words = { restaurants: "halal restaurant", shops: "halal butcher" }[nearby.kind], place = nearby.place.trim();
+  if (place) {
+    const query = encodeURIComponent(`${words} in ${place}`);
+    return { apple: `https://maps.apple.com/search?query=${query}`, google: `https://www.google.com/maps/search/?api=1&query=${query}` };
+  }
+  if (!nearby.here) return null;
+  const query = encodeURIComponent(words);
+  return { apple: `https://maps.apple.com/search?query=${query}&center=${nearby.here}&span=0.05,0.05`, google: `https://www.google.com/maps/search/${query}/@${nearby.here},14z` };
+}
 
 function drawNearby() {
-  const words = { restaurants: "halal restaurant", shops: "halal butcher" }[nearby.kind];
-  const query = () => encodeURIComponent(nearby.place.trim() ? `${words} ${nearby.place.trim()}` : words);
-  const apple = h("a", { className: "button wide", target: "_blank", rel: "noopener noreferrer" }, t("near.apple"));
-  const google = h("a", { className: "button wide quiet", target: "_blank", rel: "noopener noreferrer" }, t("near.google"));
-  const link = () => {
-    apple.href = `https://maps.apple.com/?q=${query()}`;
-    google.href = `https://www.google.com/maps/search/?api=1&query=${query()}`;
+  const link = (key, quiet) => h("a", { className: `button wide${quiet ? " quiet" : ""}`, target: "_blank", rel: "noopener noreferrer" }, t(key));
+  const onApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  const apple = link("near.apple", !onApple), google = link("near.google", onApple);
+  const status = h("div", { className: "footnote", role: "status" });
+  // Until there is somewhere to search, the buttons stay off rather than opening the wrong city.
+  nearby.refresh = () => {
+    const links = mapLinks();
+    for (const [el, name] of [[apple, "apple"], [google, "google"]]) {
+      if (links) { el.href = links[name]; el.removeAttribute("aria-disabled"); } else { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); }
+    }
+    const key = { found: "near.here", failed: "near.denied" }[nearby.state] ?? "near.locating";
+    status.replaceChildren(...(nearby.place.trim() ? [] : [h("p", {}, t(key)), nearby.state === "failed" ? h("button", { className: "text-button flush", onclick: () => { nearby.state = "idle"; locate(); nearby.refresh(); } }, t("scan.retry")) : ""]));
   };
-  link();
   screen.className = "page";
   screen.replaceChildren(h("h1", {}, t("near.title")),
     segmented([["restaurants", t("near.restaurants")], ["shops", t("near.shops")]], nearby.kind, (kind) => { nearby.kind = kind; drawNearby(); }),
-    h("input", { type: "search", className: "search", placeholder: t("near.search"), "aria-label": t("near.search"), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; link(); } }),
-    h("p", { className: "footnote" }, t("near.empty")),
-    h("div", { className: "stack" }, apple, google),
+    h("input", { type: "search", className: "search", placeholder: t("near.search"), "aria-label": t("near.search"), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; nearby.refresh(); } }),
+    status,
+    h("div", { className: "stack" }, onApple ? [apple, google] : [google, apple]),
     h("div", { className: "card" }, h("div", { className: "row top" }, h("span", { className: "tone-doubtful" }, icon("warning")), h("p", {}, t("near.note")))));
+  locate();
+  nearby.refresh();
 }
 
 const segmented = (options, chosen, onPick) => h("div", { className: "segmented", role: "group" }, options.map(([value, label]) =>
@@ -446,4 +496,9 @@ function drawAll() {
 document.addEventListener("visibilitychange", () => { updateCamera(); if (!document.hidden && camera.state === "off") drawScan(); });
 drawAll();
 scanLoop();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  // When a new version arrives, switch to it straight away unless the person is in the middle of something.
+  const hadVersion = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadVersion && !busy.on && !document.querySelector("dialog[open]")) location.reload(); });
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

@@ -12,7 +12,6 @@ export const settings = {
   language: ["en", "ar", "ur", "fr"].includes(saved.language) ? saved.language : preferred ?? "en",
   /** Read on labels as well as English. Null means "same as the app". */
   labelLanguage: saved.labelLanguage ?? null,
-  cameraAllowed: saved.cameraAllowed === true,
   /** There is always at least one profile. An empty name is shown as "Me". */
   profiles: (Array.isArray(saved.profiles) && saved.profiles.length ? saved.profiles : [{ id: newId(), name: "", needs: [] }])
     .map((p) => ({ id: p.id, name: String(p.name ?? ""), needs: (p.needs ?? []).filter((n) => NEEDS.includes(n)) })),

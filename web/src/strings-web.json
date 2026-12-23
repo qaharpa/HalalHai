@@ -5,12 +5,6 @@
   "ur": "حلال ہے؟",
   "fr": "Halal Hai?"
  },
- "scan.start": {
-  "en": "Turn on camera",
-  "ar": "تشغيل الكاميرا",
-  "ur": "کیمرہ آن کریں",
-  "fr": "Activer la caméra"
- },
  "scan.denied": {
   "en": "The camera is blocked. Allow it for this site in your browser’s settings, or upload a photo instead.",
   "ar": "الكاميرا محظورة. اسمح بها لهذا الموقع من إعدادات المتصفح، أو ارفع صورة.",
@@ -65,12 +59,6 @@
   "ur": "نقشے کی ایپس ”حلال“ سے ملتی جگہیں دکھاتی ہیں۔ کسی نے ان کی جانچ نہیں کی، اس لیے حلال سند دکھانے کو کہیں۔",
   "fr": "Les applis de cartes montrent les lieux correspondant à « halal ». Personne ne les a vérifiés : demandez à voir le certificat halal."
  },
- "near.empty": {
-  "en": "Leave this empty to search near you.",
-  "ar": "اتركه فارغاً للبحث بالقرب منك.",
-  "ur": "اپنے قریب تلاش کے لیے اسے خالی چھوڑیں۔",
-  "fr": "Laissez vide pour chercher près de vous."
- },
  "near.apple": {
   "en": "Open in Apple Maps",
   "ar": "فتح في خرائط Apple",
@@ -108,15 +96,51 @@
   "fr": "Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil. Sur Android, ouvrez le menu du navigateur et touchez Installer ou Ajouter à l’écran d’accueil."
  },
  "settings.privacy": {
-  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts.",
-  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts.",
-  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔",
-  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts."
+  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts. Your location is only used in Nearby, and goes to the maps app you open.",
+  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts. يُستخدم موقعك فقط في صفحة «بالقرب»، ويُرسل إلى تطبيق الخرائط الذي تفتحه.",
+  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔ آپ کی لوکیشن صرف ”قریب“ میں استعمال ہوتی ہے اور اسی نقشہ ایپ کو جاتی ہے جو آپ کھولیں۔",
+  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts. Votre position sert uniquement dans À proximité et n’est transmise qu’à l’appli de cartes que vous ouvrez."
  },
  "history.none": {
   "en": "Nothing matches your search.",
   "ar": "لا توجد نتائج لبحثك.",
   "ur": "آپ کی تلاش سے کچھ نہیں ملا۔",
   "fr": "Aucun résultat pour votre recherche."
+ },
+ "scan.hint": {
+  "en": "Barcodes scan by themselves. Tap the star only to photograph ingredients.",
+  "ar": "يُمسح الباركود تلقائياً. اضغط النجمة فقط لتصوير المكونات.",
+  "ur": "بارکوڈ خود بخود اسکین ہوتا ہے۔ ستارہ صرف اجزاء کی تصویر کے لیے دبائیں۔",
+  "fr": "Les codes-barres se scannent tout seuls. Touchez l’étoile seulement pour photographier les ingrédients."
+ },
+ "scan.tip": {
+  "en": "Hold the barcode in the frame. If it’s blurry, move back.",
+  "ar": "ضع الباركود داخل الإطار. إن كان غير واضح، ابتعد قليلاً.",
+  "ur": "بارکوڈ کو فریم میں رکھیں۔ دھندلا ہو تو تھوڑا پیچھے کریں۔",
+  "fr": "Placez le code-barres dans le cadre. S’il est flou, reculez."
+ },
+ "error.scanner": {
+  "en": "The barcode scanner couldn’t start. Check your connection and reload the page, or photograph the ingredients.",
+  "ar": "تعذّر تشغيل ماسح الباركود. تحقق من الاتصال وأعد تحميل الصفحة، أو صوّر المكونات.",
+  "ur": "بارکوڈ اسکینر شروع نہ ہو سکا۔ کنکشن دیکھ کر صفحہ دوبارہ لوڈ کریں، یا اجزاء کی تصویر لیں۔",
+  "fr": "Le lecteur de codes-barres n’a pas pu démarrer. Vérifiez votre connexion et rechargez la page, ou photographiez les ingrédients."
+ },
+ "near.locating": {
+  "en": "Finding your location…",
+  "ar": "جارٍ تحديد موقعك…",
+  "ur": "آپ کی لوکیشن معلوم کی جا رہی ہے…",
+  "fr": "Recherche de votre position…"
+ },
+ "near.here": {
+  "en": "The map will open near your location. Type a suburb or city to look somewhere else.",
+  "ar": "ستفتح الخريطة بالقرب من موقعك. اكتب اسم حي أو مدينة للبحث في مكان آخر.",
+  "ur": "نقشہ آپ کی لوکیشن کے قریب کھلے گا۔ کہیں اور تلاش کے لیے علاقہ یا شہر لکھیں۔",
+  "fr": "La carte s’ouvrira près de vous. Saisissez un quartier ou une ville pour chercher ailleurs."
+ },
+ "near.denied": {
+  "en": "Your location couldn’t be found. Type your suburb or city, or allow location for this site in your browser’s settings.",
+  "ar": "تعذّر تحديد موقعك. اكتب اسم الحي أو المدينة، أو اسمح بالموقع لهذا الموقع الإلكتروني من إعدادات المتصفح.",
+  "ur": "آپ کی لوکیشن معلوم نہ ہو سکی۔ اپنا علاقہ یا شہر لکھیں، یا براؤزر کی ترتیبات میں اس سائٹ کو لوکیشن کی اجازت دیں۔",
+  "fr": "Votre position est introuvable. Saisissez votre quartier ou ville, ou autorisez la localisation pour ce site dans les réglages du navigateur."
  }
 }
