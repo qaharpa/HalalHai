@@ -113,6 +113,7 @@ check(diet("Rice. May contain fish.", [.vegetarian]).isEmpty, "veg trace")
 check(diet("preservative (220), 220 ml", [.sulphites]).count == 1, "sulphite")
 check(diet("eggplant, salt", [.eggs]).isEmpty, "eggplant")
 check(diet("ثوم، حليب", [.milk]).count == 1, "arabic milk")
+check(diet("نمک، سیلری", [.celery]).count == 1, "urdu celery")
 // Codes
 check(CodeParser.parse("9300675024235") == .product("9300675024235"), "ean13")
 check(CodeParser.parse("9300675024236") != .product("9300675024236"), "bad check digit")

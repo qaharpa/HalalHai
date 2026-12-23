@@ -8,6 +8,6 @@ enum AppConfig {
 
     static var userAgent: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-        return "HalalLens/\(version) (\(contactEmail))"
+        return "HalalHai/\(version) (\(contactEmail))"
     }
 }

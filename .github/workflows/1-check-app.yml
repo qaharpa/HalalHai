@@ -44,6 +44,14 @@ jobs:
           shot 4-result -startTab 2 -demoOpen YES
           shot 5-settings -startTab 3
           shot 6-result-arabic -startTab 2 -demoOpen YES -language ar
+          shot 7-scan-urdu -startTab 0 -language ur
+          shot 8-nearby-urdu -startTab 1 -language ur
+          shot 9-result-urdu -startTab 2 -demoOpen YES -language ur
+          shot 10-settings-urdu -startTab 3 -language ur
+          # The home screen shows the app's icon and name.
+          xcrun simctl terminate "$DEVICE" "$BUNDLE" || true
+          sleep 4
+          xcrun simctl io "$DEVICE" screenshot screenshots/11-home-screen.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:

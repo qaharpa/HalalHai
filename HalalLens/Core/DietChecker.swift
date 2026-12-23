@@ -90,7 +90,7 @@ enum DietChecker {
         .soy: Rule(["soy", "soya", "soybean", "soybeans", "soya bean", "soya beans", "tofu", "edamame", "soja*", "kedelai", "صويا", "سویا"]),
         .fish: Rule(fish), .shellfish: Rule(shellfish, except: ["oyster mushroom", "oyster mushrooms"]),
         .mustard: Rule(["mustard", "moutarde", "senf*", "mostaza", "senape", "mosterd*", "hardal", "خردل", "سرسوں"]),
-        .celery: Rule(["celery", "celeriac", "céleri", "sellerie*", "apio", "sedano", "selderij", "kereviz", "seledri", "كرفس"]),
+        .celery: Rule(["celery", "celeriac", "céleri", "sellerie*", "apio", "sedano", "selderij", "kereviz", "seledri", "كرفس", "سیلری"]),
         .lupin: Rule(["lupin", "lupine", "lupins", "lupinen*", "altramuz", "altramuces", "lupini", "ترمس"]),
         .sulphites: Rule(["sulphite", "sulphites", "sulfite", "sulfites", "sulphur dioxide", "sulfur dioxide", "metabisulphite", "metabisulfite", "sulfit*", "schwefeldioxid", "sulfitos", "solfiti",
                           "e220", "e221", "e222", "e223", "e224", "e225", "e226", "e227", "e228", "220", "221", "222", "223", "224", "228", "كبريتيت"], except: ["220 g", "220 mg", "220 ml", "220 kj", "220 kcal", "221 kcal", "222 kcal", "223 kcal", "224 kcal", "228 kcal"]),

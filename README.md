@@ -1,4 +1,6 @@
-# Halal Lens
+# Halal Hai?
+
+The project files keep their original name, `HalalLens`. People who use the app never see it.
 
 An iPhone app (iOS 17 or later) that checks whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
 
@@ -15,7 +17,7 @@ GitHub lends you a Mac in the cloud. Do this on any computer, in a web browser.
 ## Part 2: put it on your iPhone (needs a paid Apple Developer account)
 
 1. Join the Apple Developer Program at developer.apple.com, or in the Apple Developer app on your iPhone.
-2. At developer.apple.com/account, note your **Team ID** under Membership details. Under **Identifiers**, add an App ID with a bundle ID such as `com.yourname.halallens`.
+2. At developer.apple.com/account, note your **Team ID** under Membership details. Under **Identifiers**, add an App ID with a bundle ID such as `com.yourname.halalhai`.
 3. At appstoreconnect.apple.com, open **Apps**, press **+**, and create an app with that bundle ID.
 4. In App Store Connect, open **Users and Access > Integrations > App Store Connect API**. Create a key with **Admin** access, download the `.p8` file, and note the Key ID and Issuer ID. The file can be downloaded only once. Never put it in the repository or share it in a chat.
 5. In your GitHub repository, open **Settings > Secrets and variables > Actions** and add five repository secrets:
@@ -29,7 +31,7 @@ GitHub lends you a Mac in the cloud. Do this on any computer, in a web browser.
 | `ASC_KEY` | All the text inside the `.p8` file |
 
 6. In the **Actions** tab, choose "2. Send to TestFlight" and press **Run workflow**.
-7. When Apple has processed the build, add yourself as an internal tester under **TestFlight** in App Store Connect. Then install Apple's TestFlight app on your iPhone and open Halal Lens from there.
+7. When Apple has processed the build, add yourself as an internal tester under **TestFlight** in App Store Connect. Then install Apple's TestFlight app on your iPhone and open Halal Hai? from there.
 
 If you get a Mac later, open `HalalLens.xcodeproj` in Xcode 26 or later instead.
 
@@ -37,7 +39,7 @@ If you get a Mac later, open `HalalLens.xcodeproj` in Xcode 26 or later instead.
 
 - **Have the rules reviewed.** Ask a halal authority or qualified scholar to check `HalalLens/Core/IngredientRules.swift`, and have fluent speakers check the Arabic, Urdu and French in `HalalLens/Resources/Strings.json`.
 - **Add your contact email** in `HalalLens/App/AppConfig.swift`. Open Food Facts asks for it.
-- **Check the name.** App Store names must be unique, so "Halal Lens" may be taken.
+- **Check the name.** App Store names must be unique, so "Halal Hai?" may be taken. Keep the question mark: without it, the name says "it is halal".
 - **Prepare the listing:** screenshots, description, a support web page and a privacy policy web page.
 - **Test with TestFlight** on real packs, then choose that build on the app's page in App Store Connect and press **Add for Review**.
 - Keep the Open Food Facts credit in Settings. Its licence requires it.
