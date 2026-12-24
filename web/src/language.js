@@ -9,7 +9,7 @@ const list = (s) => new Set(s.trim().split(/\s+/).map(normalize));
 
 // Everyday label words in the covered languages.
 const KNOWN = list(`
-  ingredients contains water sugar salt flour wheat oil milk butter cream cheese egg eggs corn maize starch syrup glucose fructose dextrose maltodextrin acid citric lactic ascorbic yeast extract
+  glyceryl ingredients contains water sugar salt flour wheat oil milk butter cream cheese egg eggs corn maize starch syrup glucose fructose dextrose maltodextrin acid citric lactic ascorbic yeast extract
   flavour flavours flavor flavors flavouring flavourings colour colours color natural vegetable sunflower palm canola rapeseed soybean soy soya lecithin emulsifier emulsifiers thickener stabiliser stabilizer
   preservative antioxidant sweetener cocoa chocolate vanilla rice oats oat barley potato potatoes tomato tomatoes onion garlic pepper spice spices herbs cumin turmeric paprika chilli chili ginger cinnamon
   vinegar mustard nuts almond almonds peanut peanuts cashew cashews hazelnuts sesame seeds fruit juice apple orange lemon grape raisins dates honey beans peas lentils chickpeas carrot spinach

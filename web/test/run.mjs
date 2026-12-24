@@ -54,3 +54,51 @@ test("misread words", () => {
   for (const text of ["sugar, gelat1ne, salt", "sugar, gelatme, bacan", "water, p0rk"]) assert.equal(language.hasNearMiss(text), true, text);
   for (const text of ["Water, sugar, gelatine, bacon", "Glucose syrup, natural flavours, colours (120, 133)", "Potatoes, sunflower oil, sea salt", "Wheat flour, yeast, vegetable oil"]) assert.equal(language.hasNearMiss(text), false, text);
 });
+
+test("skin care", async () => {
+  await build({ entryPoints: { beauty: join(here, "../src/beauty.js") }, bundle: true, format: "esm", outdir: out, outExtension: { ".js": ".mjs" } });
+  const { analyzeBeauty, looksLikeBeauty } = await import(join(out, "beauty.mjs"));
+  const run = (ingredients, more = {}) => analyzeBeauty({ source: "label", ingredients, readable: true, ...more });
+  const base = "Aqua, Butylene Glycol, Dimethicone, Carbomer, Phenoxyethanol, Panthenol";
+  const expect = (text, status, key, more) => {
+    const v = run(text, more);
+    assert.equal(v.status, status, `${text} ${JSON.stringify(v)}`);
+    if (key) assert.ok(v.findings.some((f) => f.reasonKey === key), `${text} ${JSON.stringify(v)}`);
+  };
+  expect(base, "halal");
+  expect(`${base}, Cetyl Alcohol, Cetearyl Alcohol, Benzyl Alcohol, Stearyl Alcohol, Phenethyl Alcohol, Behenyl Alcohol, Lanolin Alcohol, Polyvinyl Alcohol`, "halal", "beauty.wool");
+  for (const a of ["Alcohol Denat.", "Alcohol", "SD Alcohol 40-B", "Ethanol", "Denatured Alcohol", "Ethyl Alcohol"]) expect(`${base}, ${a}, Parfum`, "doubtful", "beauty.alcohol");
+  expect(`${base}, alcohol-free`, "halal");
+  expect(`${base}, Glycerin`, "doubtful", "beauty.fat");
+  expect(`${base}, Glyceryl Stearate, Stearic Acid`, "doubtful", "beauty.fat");
+  expect(`${base}, Vegetable Glycerin`, "halal");
+  expect(`${base}, Glycerin, Stearic Acid`, "halal", "beauty.vegan", { vegan: true });
+  expect(`${base}, Glycerin`, "halal", "beauty.vegan", { productName: "Vegan day cream" });
+  expect(`${base}, Glycerin`, "doubtful", "beauty.fat", { productName: "Not vegan cream" });
+  expect(`${base}, Glycerin, Alcohol Denat.`, "doubtful", "beauty.alcohol", { vegan: true });
+  expect(`${base}, Hydrolyzed Collagen`, "doubtful", "beauty.gelatine");
+  expect(`${base}, Hydrolyzed Keratin`, "doubtful", "beauty.gelatine");
+  expect(`${base}, CI 75470`, "doubtful", "reason.carmine");
+  expect(`${base}, Snail Secretion Filtrate`, "doubtful", "beauty.snail");
+  expect("Sodium Tallowate, Aqua, Sodium Chloride, Parfum", "doubtful", "reason.animalFat");
+  expect(`${base}, Adeps Suillus`, "haram", "reason.pork", { vegan: true });
+  expect(`${base}, Porcine Collagen`, "haram", "reason.pork");
+  expect(`${base}, Glycerin\nHALAL CERTIFIED`, "halal");
+  expect("Вода, глицерин, свиной жир, отдушка", "unknown");
+  expect("woda, wyciąg z łoju, zapach, barwnik", "unknown");
+  expect(base, "unknown", null, { readable: false });
+  for (const text of [base, "Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Parfum", "Petrolatum, Paraffinum Liquidum"]) assert.equal(looksLikeBeauty(text), true, text);
+  expect(`${base}, Hedera Helix Leaf Extract, Pigment, Isopropyl Alcohol`, "halal");
+  expect(`${base}, Polysorbate 60`, "doubtful", "beauty.fat");
+  // Perfume
+  for (const text of ["Alcohol, Fragrance, Water", "Alcohol Denat., Parfum (Fragrance), Aqua, Limonene, Linalool, Coumarin, Geraniol", "SD Alcohol 40-B, Water, Perfume"]) {
+    assert.equal(looksLikeBeauty(text), true, text);
+    expect(text, "doubtful", "beauty.alcohol");
+  }
+  expect("Parfum, Isopropyl Myristate, Limonene, Linalool", "halal", "beauty.perfume");
+  expect("Alcohol Denat., Parfum, Civet", "doubtful", "beauty.secretion");
+  assert.equal(looksLikeBeauty("Sugar, wine, alcohol, natural flavour"), false);
+  // Food must never slip into the gentler skin care rules.
+  for (const c of JSON.parse(await readFile(join(here, "iphone-answers.json"))).slice(0, 81)) assert.equal(looksLikeBeauty(c.input.ingredients), false, c.input.ingredients);
+  for (const text of ["Water, wine, glycerol, citric acid, xanthan gum, niacinamide, colour (E120), flavour", "Water, sugar, alcohol, glycerin, propylene glycol, titanium dioxide, vanilla extract", "Hydrolysed bovine collagen, hyaluronic acid, sodium hyaluronate, vitamin C, zinc oxide", "Sugar, glucose, gelatine, CI 14720, CI 42090, CI 19140", "Potatoes, oil, dimethylpolysiloxane, zinc oxide", "Vitamin C, gelatin, glycerin, magnesium stearate, silica, tocopherol"]) assert.equal(looksLikeBeauty(text), false, text);
+});

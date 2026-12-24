@@ -1,17 +1,23 @@
 import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS } from "./engine.js";
-import { settings, saveSettings, history, newId } from "./store.js";
+import { analyzeBeauty, looksLikeBeauty } from "./beauty.js";
+import { settings, saveSettings, THEMES, MODES, history, newId } from "./store.js";
 import { t, isRTL, LANGUAGES, formatDate, formatNumber, formatList, languageName } from "./i18n.js";
 import { isSupported, hasNearMiss } from "./language.js";
 import { lookUp, findAlternatives, LookupError, safeImage } from "./products.js";
 import { readCodes, readText, toCanvas, pixels, LABEL_LANGUAGES } from "./reader.js";
 import { canSendFeedback, sendFeedback } from "./feedback.js";
 import { countVisit, countsVisitors, peopleCount } from "./visitors.js";
-import { h, icon, seal, shutterStar } from "./ui.js";
+import { h, icon, seal, logo, shutterStar } from "./ui.js";
 
 const screen = document.getElementById("screen");
 const tabs = document.getElementById("tabs");
 const TABS = ["scan", "nearby", "history", "settings"];
-let tab = "scan";
+// Every opening starts on the welcome screen, except when the app reloads itself to update.
+let tab = "welcome";
+try { if (sessionStorage.getItem("halalhai.updating")) { sessionStorage.removeItem("halalhai.updating"); tab = "scan"; } } catch { /* Storage can be turned off. */ }
+
+/** Skin care has its own rules. Scans saved before it was added have no kind, and are food. */
+const check = (input) => (input.kind === "beauty" ? analyzeBeauty(input) : analyze(input));
 
 // ---------- Sheets and messages ----------
 
@@ -119,6 +125,7 @@ async function checkPhoto(canvas, progress) {
     if (product) input = { ...(await lookUp(product).catch(() => input)), source: "label" };
     input.ingredients = label.text;
     input.readable = label.readable && !hasNearMiss(label.text);
+    if (input.kind !== "beauty" && looksLikeBeauty(label.text)) input.kind = "beauty";
     input.languageSupported = isSupported(label.text);
     return showNew(input);
   }
@@ -235,6 +242,19 @@ function takePhoto() {
   run((progress) => checkPhoto(frame, progress));
 }
 
+// ---------- Welcome ----------
+
+function drawWelcome() {
+  screen.className = "welcome";
+  screen.replaceChildren(
+    h("div", { className: "welcome-body" },
+      logo(),
+      h("h1", {}, t("app.name")),
+      h("p", {}, t("welcome.text")),
+      h("button", { className: "button on-dark", onclick: () => { tab = "scan"; drawAll(); } }, t("welcome.scan"))),
+    h("p", { className: "welcome-by" }, t("welcome.by")));
+}
+
 // ---------- Scan ----------
 
 function drawScan() {
@@ -274,7 +294,7 @@ function openEditor(text, onCheck) {
 }
 
 function typeIngredients() {
-  openEditor("", (text) => showNew({ source: "typed", ingredients: text, readable: true, languageSupported: isSupported(text), categories: [], additives: [], allergens: [], traces: [], certifiedHalal: false })());
+  openEditor("", (text) => showNew({ source: "typed", kind: looksLikeBeauty(text) ? "beauty" : "food", ingredients: text, readable: true, languageSupported: isSupported(text), categories: [], additives: [], allergens: [], traces: [], certifiedHalal: false })());
 }
 
 // ---------- Result ----------
@@ -288,7 +308,7 @@ function openResult(id, onClose) {
   let search = { state: "idle" };
   openSheet(({ close, redraw }) => {
     const record = history.get(id);
-    const { input } = record, verdict = analyze(input);
+    const { input } = record, verdict = check(input), isBeauty = input.kind === "beauty";
     const main = verdict.findings.filter((f) => f.level !== "note"), notes = verdict.findings.filter((f) => f.level === "note");
     const edit = () => openEditor(input.ingredients ?? "", (text) => {
       history.update(id, (r) => Object.assign(r.input, { ingredients: text, readable: true, checked: true, languageSupported: isSupported(text) }));
@@ -298,7 +318,7 @@ function openResult(id, onClose) {
       h("div", {}, h("strong", {}, h("bdi", {}, capital(f.term))), h("p", { className: "small" }, t(f.reasonKey))));
 
     async function share() {
-      const text = [input.productName, `${t(`status.${verdict.status}`)}: ${t(verdict.summaryKey)}`, ...main.map((f) => `• ${f.term}: ${t(f.reasonKey)}`), t("result.disclaimer")].filter(Boolean).join("\n");
+      const text = [input.productName, `${t(`status.${verdict.status}`)}: ${t(verdict.summaryKey)}`, ...main.map((f) => `• ${f.term}: ${t(f.reasonKey)}`), isBeauty && t("beauty.unreviewed"), t("result.disclaimer")].filter(Boolean).join("\n");
       try {
         if (navigator.share) await navigator.share({ text });
         else { await navigator.clipboard.writeText(text); toast(t("result.copied")); }
@@ -321,6 +341,8 @@ function openResult(id, onClose) {
             h("div", {}, h("strong", {}, h("bdi", {}, item.name)), item.brand && h("p", { className: "small" }, h("bdi", {}, item.brand)), item.isLocal && h("p", { className: "small brand" }, t("alt.local"))))));
 
     const alerts = settings.profiles.filter((p) => p.needs.length).map((p) => {
+      // Allergens have Latin names on cosmetics, so saying "none found" there would be unsafe.
+      if (isBeauty) return null;
       const found = dietAlerts(input, p.needs);
       return section(settings.profiles.length > 1 ? profileName(p) : t("alerts.title"), found.length ? found.map((a) => {
         const isDiet = a.need === "vegetarian" || a.need === "vegan";
@@ -339,13 +361,17 @@ function openResult(id, onClose) {
         h("div", { className: "verdict" }, seal(verdict.status, "large"), h("p", { className: `verdict-title tone-${verdict.status}` }, t(`status.${verdict.status}`)), h("p", {}, t(verdict.summaryKey)),
           input.source === "label" && !input.checked && verdict.status !== "haram" && h("p", { className: "small" }, t("result.checkWords"), " ", verdict.status === "halal" && t("result.wholeList"))),
         (input.productName || safeImage(input.imageURL)) && section(null, h("div", { className: "row" }, picture(input.imageURL, "picture big"), h("div", {}, h("strong", {}, h("bdi", {}, input.productName ?? input.code)), input.brand && h("p", { className: "small" }, h("bdi", {}, input.brand))))),
+        isBeauty && settings.profiles.some((p) => p.needs.length) && section(t("alerts.title"), h("p", { className: "row" }, t("beauty.noAlerts"))),
         alerts,
         main.length > 0 && section(t("result.why"), main.map(finding)),
         notes.length > 0 && section(t("result.notes"), notes.map(finding)),
-        verdict.status !== "halal" && input.categories?.length > 0 && alternatives(),
+        !isBeauty && verdict.status !== "halal" && input.categories?.length > 0 && alternatives(),
         input.ingredients ? section(t("result.ingredients"), h("p", { className: "row label-text", dir: "auto" }, input.ingredients), h("button", { className: "row link", onclick: edit }, t("result.edit")))
           : [input.packText && section(t("result.packText"), h("p", { className: "row label-text", dir: "auto" }, input.packText)), section(null, h("button", { className: "row link", onclick: edit }, t("type.title")))],
         canSendFeedback && section(null, h("button", { className: "row link", onclick: () => openFeedback(record) }, t("feedback.wrong"))),
+        // A label or typed list could be either, so the person can correct the app's guess.
+        input.source !== "barcode" && h("div", { className: "kind" }, h("h3", {}, t("beauty.checkedAs")), segmented([["food", t("beauty.food")], ["beauty", t("beauty.beauty")]], isBeauty ? "beauty" : "food", (kind) => { history.update(id, (r) => { r.input.kind = kind; }); redraw(); })),
+        isBeauty && h("p", { className: "footnote" }, h("strong", {}, t("beauty.unreviewed"))),
         h("p", { className: "footnote" }, t("result.disclaimer"))),
     ];
   }, () => { onClose?.(); if (tab === "history") drawHistory(); });
@@ -451,7 +477,7 @@ function drawHistory() {
     const q = historyView.query.trim().toLowerCase();
     const shown = history.all().filter((r) => (!historyView.favourites || r.isFavourite) && (!q || `${title(r)} ${r.input.brand ?? ""}`.toLowerCase().includes(q)));
     results.replaceChildren(shown.length ? h("div", { className: "card" }, shown.map((r) => {
-      const { status } = analyze(r.input);
+      const { status } = check(r.input);
       return h("div", { className: "row history-row" },
         h("button", { className: "history-open", onclick: () => openResult(r.id) }, seal(status, "small"),
           h("span", {}, h("span", { className: "history-title" }, h("bdi", {}, title(r))), h("span", { className: "small" }, h("span", { className: `tone-${status}` }, t(`status.${status}`)), " ", formatDate(r.date))),
@@ -483,6 +509,7 @@ function drawSettings() {
       picker(t("settings.language"), Object.entries(LANGUAGES), settings.language, (v) => { settings.language = v; saveSettings(); drawAll(); }),
       picker(t("settings.labels"), LABEL_LANGUAGES.map((l) => [l, languageName(l)]), settings.labelLanguage ?? settings.language, (v) => { settings.labelLanguage = v; saveSettings(); })),
     h("p", { className: "footnote" }, t("settings.labelsNote")),
+    drawTheme(),
     section(t("family.title"), settings.profiles.map((p) => h("button", { className: "row spread", onclick: () => openProfile(p.id) },
       h("span", {}, h("bdi", {}, profileName(p)), h("span", { className: "small block" }, summary(p))), icon("next"))),
       h("button", { className: "row link", onclick: () => { const p = { id: newId(), name: "", needs: [] }; openProfile(p.id, p); } }, t("family.add"))),
@@ -527,9 +554,9 @@ function openFeedback(record) {
   const draft = drafts.get(id) ?? { kind: record ? "result" : "idea", message: "", email: "", include: true };
   drafts.set(id, draft);
   // Written in English, whatever the app's language, because the app's owner reads it.
-  const verdict = record && analyze(record.input);
+  const verdict = record && check(record.input);
   const details = record && [
-    ["Product", record.input.productName], ["Brand", record.input.brand], ["Barcode", record.input.code], ["Checked by", record.input.source],
+    ["Checked as", record.input.kind === "beauty" ? "cosmetics" : "food"], ["Product", record.input.productName], ["Brand", record.input.brand], ["Barcode", record.input.code], ["Checked by", record.input.source],
     ["Result", verdict.status], ["Flagged", verdict.findings.filter((f) => f.level !== "note").map((f) => f.term).join(", ")],
     ["Ingredients", record.input.ingredients ?? record.input.packText],
   ].filter(([, value]) => value).map(([name, value]) => `${name}: ${value}`).join("\n").slice(0, 4000);
@@ -570,6 +597,25 @@ function openFeedback(record) {
   });
 }
 
+/** Colours come from app.css. "auto" follows the phone's own light or dark setting. */
+function applyTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = settings.theme;
+  if (settings.mode === "auto") delete root.dataset.mode; else root.dataset.mode = settings.mode;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--deep").trim();
+}
+
+function drawTheme() {
+  const choose = (key, value) => { settings[key] = value; saveSettings(); applyTheme(); const y = window.scrollY; drawSettings(); window.scrollTo(0, y); };
+  return section(t("theme.title"),
+    h("div", { className: "swatches", role: "group", "aria-label": t("theme.colour") }, THEMES.map((name) => {
+      const button = h("button", { className: "swatch", "aria-pressed": String(name === settings.theme), onclick: () => choose("theme", name) }, t(`theme.${name}`));
+      button.dataset.theme = name;
+      return button;
+    })),
+    segmented(MODES.map((mode) => [mode, t(`theme.${mode}`)]), settings.mode, (mode) => choose("mode", mode)));
+}
+
 // ---------- Start ----------
 
 function drawAll() {
@@ -577,17 +623,23 @@ function drawAll() {
   document.documentElement.dir = isRTL() ? "rtl" : "ltr";
   document.title = t("app.name");
   tabs.replaceChildren(...TABS.map((name) => h("button", { "aria-current": name === tab ? "page" : null, onclick: () => { tab = name; drawAll(); window.scrollTo(0, 0); } }, icon(name), h("span", {}, t(`tab.${name}`)))));
-  ({ scan: drawScan, nearby: drawNearby, history: drawHistory, settings: drawSettings })[tab]();
+  tabs.hidden = tab === "welcome";
+  ({ welcome: drawWelcome, scan: drawScan, nearby: drawNearby, history: drawHistory, settings: drawSettings })[tab]();
   updateCamera();
 }
 
 document.addEventListener("visibilitychange", () => { updateCamera(); if (!document.hidden && camera.state === "off") drawScan(); });
+applyTheme();
 drawAll();
 scanLoop();
 countVisit();
 if ("serviceWorker" in navigator) {
   // When a new version arrives, switch to it straight away unless the person is in the middle of something.
   const hadVersion = Boolean(navigator.serviceWorker.controller);
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadVersion && !busy.on && !document.querySelector("dialog[open]")) location.reload(); });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { 
+    if (!hadVersion || busy.on || document.querySelector("dialog[open]")) return;
+    try { if (tab !== "welcome") sessionStorage.setItem("halalhai.updating", "yes"); } catch { /* It opens on the welcome screen instead. */ }
+    location.reload();
+  });
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }

@@ -96,10 +96,10 @@
   "fr": "Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil. Sur Android, ouvrez le menu du navigateur et touchez Installer ou Ajouter à l’écran d’accueil."
  },
  "settings.privacy": {
-  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts. Your location is only used in Nearby, and goes to the maps app you open. If you search for a place by name, your rough position (to about 1 km) goes to BigDataCloud to find your suburb.",
-  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts. يُستخدم موقعك فقط في صفحة «بالقرب»، ويُرسل إلى تطبيق الخرائط الذي تفتحه. إذا بحثت عن مكان باسمه، يُرسل موقعك التقريبي (بدقة نحو 1 كم) إلى BigDataCloud لمعرفة الحي.",
-  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔ آپ کی لوکیشن صرف ”قریب“ میں استعمال ہوتی ہے اور اسی نقشہ ایپ کو جاتی ہے جو آپ کھولیں۔ نام سے جگہ تلاش کرنے پر آپ کی تقریباً لوکیشن (لگ بھگ 1 کلومیٹر تک) علاقہ معلوم کرنے کے لیے BigDataCloud کو جاتی ہے۔",
-  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts. Votre position sert uniquement dans À proximité et n’est transmise qu’à l’appli de cartes que vous ouvrez. Si vous cherchez un lieu par son nom, votre position approximative (à environ 1 km) est envoyée à BigDataCloud pour trouver votre quartier."
+  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts and Open Beauty Facts. Your location is only used in Nearby, and goes to the maps app you open. If you search for a place by name, your rough position (to about 1 km) goes to BigDataCloud to find your suburb.",
+  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts وOpen Beauty Facts. يُستخدم موقعك فقط في صفحة «بالقرب»، ويُرسل إلى تطبيق الخرائط الذي تفتحه. إذا بحثت عن مكان باسمه، يُرسل موقعك التقريبي (بدقة نحو 1 كم) إلى BigDataCloud لمعرفة الحي.",
+  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts اور Open Beauty Facts کو بھیجے جاتے ہیں۔ آپ کی لوکیشن صرف ”قریب“ میں استعمال ہوتی ہے اور اسی نقشہ ایپ کو جاتی ہے جو آپ کھولیں۔ نام سے جگہ تلاش کرنے پر آپ کی تقریباً لوکیشن (لگ بھگ 1 کلومیٹر تک) علاقہ معلوم کرنے کے لیے BigDataCloud کو جاتی ہے۔",
+  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts et Open Beauty Facts. Votre position sert uniquement dans À proximité et n’est transmise qu’à l’appli de cartes que vous ouvrez. Si vous cherchez un lieu par son nom, votre position approximative (à environ 1 km) est envoyée à BigDataCloud pour trouver votre quartier."
  },
  "history.none": {
   "en": "Nothing matches your search.",
@@ -298,5 +298,197 @@
   "ar": "اسم المتجر أو الحي",
   "ur": "دکان کا نام یا علاقہ",
   "fr": "Nom du magasin ou quartier"
+ },
+ "beauty.checkedAs": {
+  "en": "Checked as",
+  "ar": "تم الفحص على أنه",
+  "ur": "کس طور پر جانچا گیا",
+  "fr": "Vérifié comme"
+ },
+ "beauty.food": {
+  "en": "Food",
+  "ar": "طعام",
+  "ur": "کھانا",
+  "fr": "Aliment"
+ },
+ "beauty.beauty": {
+  "en": "Cosmetics",
+  "ar": "مستحضرات تجميل",
+  "ur": "کاسمیٹکس",
+  "fr": "Cosmétique"
+ },
+ "beauty.doubtful": {
+  "en": "Some ingredients need care. Their source isn’t stated, or scholars differ on them.",
+  "ar": "بعض المكونات تحتاج إلى انتباه. مصدرها غير مذكور، أو اختلف العلماء فيها.",
+  "ur": "کچھ اجزاء میں احتیاط چاہیے۔ ان کا ماخذ درج نہیں، یا علماء کی آراء مختلف ہیں۔",
+  "fr": "Certains ingrédients demandent de la prudence : origine non précisée, ou avis divergents des savants."
+ },
+ "beauty.unrecognised": {
+  "en": "We couldn’t recognise enough of this list to check it as cosmetics.",
+  "ar": "لم نتعرف على ما يكفي من هذه القائمة لفحصها كمستحضر تجميل.",
+  "ur": "اس فہرست کے اتنے اجزاء پہچانے نہیں گئے کہ اسے کاسمیٹکس کے طور پر جانچا جا سکے۔",
+  "fr": "Nous n’avons pas reconnu assez d’ingrédients pour vérifier cette liste comme cosmétique."
+ },
+ "beauty.unreviewed": {
+  "en": "Our cosmetics rules are new, and a scholar hasn’t reviewed them yet.",
+  "ar": "قواعد مستحضرات التجميل لدينا جديدة، ولم يراجعها عالم بعد.",
+  "ur": "کاسمیٹکس کے ہمارے اصول نئے ہیں، اور ابھی کسی عالم نے ان کا جائزہ نہیں لیا۔",
+  "fr": "Nos règles pour les cosmétiques sont récentes et n’ont pas encore été vérifiées par un savant."
+ },
+ "beauty.noAlerts": {
+  "en": "Allergy and diet alerts only work for food. Read the label if your skin is sensitive or you have an allergy.",
+  "ar": "تنبيهات الحساسية والنظام الغذائي تعمل للطعام فقط. اقرأ الملصق إذا كانت بشرتك حساسة أو لديك حساسية.",
+  "ur": "الرجی اور غذائی تنبیہات صرف کھانے کے لیے ہیں۔ جلد حساس ہو یا الرجی ہو تو لیبل پڑھیں۔",
+  "fr": "Les alertes allergies et régime ne marchent que pour les aliments. Lisez l’étiquette si votre peau est sensible ou en cas d’allergie."
+ },
+ "beauty.alcohol": {
+  "en": "This is ethanol. Many scholars allow it in products that aren’t eaten or drunk, and others avoid it. Be more careful with anything used on the lips or in the mouth.",
+  "ar": "هذا إيثانول. يجيزه كثير من العلماء في المنتجات التي لا تؤكل ولا تُشرب، ويتجنبه آخرون. احذر أكثر مما يوضع على الشفاه أو في الفم.",
+  "ur": "یہ ایتھانول ہے۔ بہت سے علماء کھائی یا پی نہ جانے والی مصنوعات میں اسے جائز کہتے ہیں، جبکہ کچھ اس سے بچتے ہیں۔ ہونٹوں یا منہ میں استعمال ہونے والی چیزوں میں زیادہ احتیاط کریں۔",
+  "fr": "C’est de l’éthanol. Beaucoup de savants l’autorisent dans les produits qui ne sont ni mangés ni bus, d’autres l’évitent. Soyez plus prudent pour les lèvres et la bouche."
+ },
+ "beauty.gelatine": {
+  "en": "This animal protein can come from pigs, cattle or fish. The label doesn’t say which.",
+  "ar": "بروتين حيواني قد يأتي من الخنزير أو البقر أو السمك. الملصق لا يوضح.",
+  "ur": "یہ حیوانی پروٹین خنزیر، گائے یا مچھلی سے ہو سکتا ہے۔ لیبل پر واضح نہیں۔",
+  "fr": "Cette protéine animale peut venir du porc, du bœuf ou du poisson. L’étiquette ne le précise pas."
+ },
+ "beauty.placenta": {
+  "en": "This comes from animal or human tissue or blood. The source isn’t stated.",
+  "ar": "يأتي من أنسجة أو دم حيواني أو بشري. المصدر غير مذكور.",
+  "ur": "یہ جانور یا انسان کے ٹشو یا خون سے ہوتا ہے۔ ماخذ درج نہیں۔",
+  "fr": "Provient de tissus ou de sang, animal ou humain. Origine non précisée."
+ },
+ "beauty.snail": {
+  "en": "Made from snails. Scholars differ on it.",
+  "ar": "مصنوع من الحلزون. اختلف العلماء فيه.",
+  "ur": "گھونگے سے بنتا ہے۔ علماء کی آراء مختلف ہیں۔",
+  "fr": "Issu d’escargots. Les savants divergent."
+ },
+ "beauty.secretion": {
+  "en": "This scent can come from an animal, though most are now made in a lab. The source isn’t stated.",
+  "ar": "قد يأتي هذا العطر من حيوان، لكن معظمه يُصنع الآن في المختبر. المصدر غير مذكور.",
+  "ur": "یہ خوشبو جانور سے ہو سکتی ہے، اگرچہ اب زیادہ تر لیبارٹری میں بنتی ہے۔ ماخذ درج نہیں۔",
+  "fr": "Ce parfum peut venir d’un animal, même si la plupart sont aujourd’hui synthétiques. Origine non précisée."
+ },
+ "beauty.fat": {
+  "en": "Usually made from plants in cosmetics, but it can come from animal fat. A vegan label settles this.",
+  "ar": "يُصنع عادة من النباتات في مستحضرات التجميل، لكنه قد يأتي من دهون حيوانية. علامة «نباتي صرف» تحسم الأمر.",
+  "ur": "کاسمیٹکس میں عموماً پودوں سے بنتا ہے، مگر حیوانی چربی سے بھی ہو سکتا ہے۔ ویگن لیبل ہو تو شک نہیں رہتا۔",
+  "fr": "Généralement d’origine végétale dans les cosmétiques, mais peut venir de graisse animale. Un label vegan lève le doute."
+ },
+ "beauty.wool": {
+  "en": "Usually made from sheep’s wool without slaughter, which most scholars allow. This didn’t change the result.",
+  "ar": "يُصنع عادة من صوف الغنم دون ذبح، ويجيزه معظم العلماء. لم يغيّر هذا النتيجة.",
+  "ur": "عموماً بھیڑ کی اون سے بغیر ذبح کے بنتا ہے، جسے اکثر علماء جائز کہتے ہیں۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Généralement tiré de la laine de mouton, sans abattage, ce que la plupart des savants autorisent. Cela n’a pas changé le résultat."
+ },
+ "beauty.bee": {
+  "en": "Made by bees, and generally accepted as halal. This didn’t change the result.",
+  "ar": "من إنتاج النحل، ويُعد حلالاً عموماً. لم يغيّر هذا النتيجة.",
+  "ur": "شہد کی مکھیوں سے بنتا ہے اور عموماً حلال مانا جاتا ہے۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Produit par les abeilles, généralement accepté comme halal. Cela n’a pas changé le résultat."
+ },
+ "beauty.perfume": {
+  "en": "A mix of scents that doesn’t have to be listed in full. It can include animal scents. This didn’t change the result.",
+  "ar": "خليط من الروائح لا يلزم ذكر مكوناته كاملة، وقد يحتوي على روائح حيوانية. لم يغيّر هذا النتيجة.",
+  "ur": "خوشبوؤں کا مرکب جس کے تمام اجزاء درج کرنا لازم نہیں۔ اس میں حیوانی خوشبو ہو سکتی ہے۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Un mélange de senteurs dont le détail n’est pas obligatoire. Il peut inclure des notes animales. Cela n’a pas changé le résultat."
+ },
+ "beauty.vegan": {
+  "en": "This can come from animals, but the product is listed as vegan. This didn’t change the result.",
+  "ar": "قد يأتي من الحيوانات، لكن المنتج مدرج على أنه نباتي صرف. لم يغيّر هذا النتيجة.",
+  "ur": "یہ جانوروں سے ہو سکتا ہے، مگر پروڈکٹ ویگن درج ہے۔ اس سے نتیجہ نہیں بدلا۔",
+  "fr": "Peut venir d’animaux, mais le produit est indiqué vegan. Cela n’a pas changé le résultat."
+ },
+ "settings.data": {
+  "en": "Product data comes from Open Food Facts and Open Beauty Facts, free databases made by volunteers, under the Open Database Licence.",
+  "ar": "بيانات المنتجات من Open Food Facts وOpen Beauty Facts، وهما قاعدتا بيانات مجانيتان يعدّهما متطوعون، برخصة قاعدة البيانات المفتوحة.",
+  "ur": "پروڈکٹ کی معلومات Open Food Facts اور Open Beauty Facts سے ہیں، جو رضاکاروں کے مفت ڈیٹا بیس ہیں، اوپن ڈیٹا بیس لائسنس کے تحت۔",
+  "fr": "Les données viennent d’Open Food Facts et d’Open Beauty Facts, des bases gratuites faites par des bénévoles, sous licence Open Database."
+ },
+ "welcome.text": {
+  "en": "Is it halal? Scan a barcode or photograph the ingredients of food, cosmetics and perfume, and see the reason for every result.",
+  "ar": "هل هو حلال؟ امسح الباركود أو صوّر مكونات الطعام ومستحضرات التجميل والعطور، واعرف سبب كل نتيجة.",
+  "ur": "کیا یہ حلال ہے؟ کھانے، کاسمیٹکس اور پرفیوم کا بارکوڈ اسکین کریں یا اجزاء کی تصویر لیں، اور ہر نتیجے کی وجہ جانیں۔",
+  "fr": "Est-ce halal ? Scannez le code-barres ou photographiez les ingrédients d’aliments, de cosmétiques et de parfums, et découvrez la raison de chaque résultat."
+ },
+ "welcome.scan": {
+  "en": "Scan now",
+  "ar": "امسح الآن",
+  "ur": "ابھی اسکین کریں",
+  "fr": "Scanner"
+ },
+ "welcome.by": {
+  "en": "Developed by Muhammad Qasim",
+  "ar": "تطوير: محمد قاسم",
+  "ur": "تیار کردہ: محمد قاسم",
+  "fr": "Développé par Muhammad Qasim"
+ },
+ "theme.title": {
+  "en": "Theme",
+  "ar": "المظهر",
+  "ur": "تھیم",
+  "fr": "Thème"
+ },
+ "theme.colour": {
+  "en": "Colour",
+  "ar": "اللون",
+  "ur": "رنگ",
+  "fr": "Couleur"
+ },
+ "theme.blue": {
+  "en": "Blue",
+  "ar": "أزرق",
+  "ur": "نیلا",
+  "fr": "Bleu"
+ },
+ "theme.teal": {
+  "en": "Teal",
+  "ar": "فيروزي",
+  "ur": "فیروزی",
+  "fr": "Bleu canard"
+ },
+ "theme.violet": {
+  "en": "Violet",
+  "ar": "بنفسجي",
+  "ur": "بنفشی",
+  "fr": "Violet"
+ },
+ "theme.rose": {
+  "en": "Rose",
+  "ar": "وردي",
+  "ur": "گلابی",
+  "fr": "Rose"
+ },
+ "theme.coffee": {
+  "en": "Coffee",
+  "ar": "بني",
+  "ur": "بھورا",
+  "fr": "Café"
+ },
+ "theme.charcoal": {
+  "en": "Charcoal",
+  "ar": "رمادي داكن",
+  "ur": "گہرا سرمئی",
+  "fr": "Anthracite"
+ },
+ "theme.auto": {
+  "en": "Automatic",
+  "ar": "تلقائي",
+  "ur": "خودکار",
+  "fr": "Auto"
+ },
+ "theme.light": {
+  "en": "Light",
+  "ar": "فاتح",
+  "ur": "روشن",
+  "fr": "Clair"
+ },
+ "theme.dark": {
+  "en": "Dark",
+  "ar": "داكن",
+  "ur": "گہرا",
+  "fr": "Sombre"
  }
 }

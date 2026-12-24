@@ -27,13 +27,13 @@ export function normalize(text) {
   return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ");
 }
 
-const ranges = (regex, text) => [...text.matchAll(regex)].map((m) => [m.index, m.index + m[0].length]);
-const mask = (regex, text) => (regex ? text.replace(regex, (m) => "_".repeat(m.length)) : text);
+export const ranges = (regex, text) => [...text.matchAll(regex)].map((m) => [m.index, m.index + m[0].length]);
+export const mask = (regex, text) => (regex ? text.replace(regex, (m) => "_".repeat(m.length)) : text);
 const overlaps = (list, [a, b]) => list.some(([c, d]) => Math.max(a, c) < Math.min(b, d));
 const count = (text, regex) => (text.match(regex) ?? []).length;
 export const letterCount = (text) => count(text, /\p{L}/gu);
 
-function isNegated([start, end], text) {
+export function isNegated([start, end], text) {
   const before = text.slice(Math.max(0, start - 28), start);
   if (/(?:^|[^\p{L}])(?:no|non|not|without|free from|free of|0%|zero|sans|sans d'|pas de|ohne|sin|senza|zonder|tanpa|does not contain|contains no|contains no added|no added|خالي من|بدون|بغير)[\s-]*$/u.test(before)) return true;
   return /^(?:[\s-]+free(?!\p{L})|frei(?!\p{L})|[\s-]+frei(?!\p{L}))/u.test(text.slice(end, end + 8));
@@ -77,15 +77,15 @@ function scan(raw) {
   return found.concat(scanAdditives(text));
 }
 
-const saysNotHalal = (raw) => ranges(P.denial, normalize(raw)).length > 0;
+export const saysNotHalal = (raw) => ranges(P.denial, normalize(raw)).length > 0;
 
-function claimsHalal(raw) {
+export function claimsHalal(raw) {
   const text = mask(P.denial, normalize(raw));
   return ranges(P.claim, text).some((r) => !isNegated(r, text));
 }
 
 /** In ingredient text, only a short line of its own counts, such as a logo reading "HALAL CERTIFIED". */
-const lineClaimsHalal = (raw) => raw.split(/\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]/).some((line) =>
+export const lineClaimsHalal = (raw) => raw.split(/\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]/).some((line) =>
   line.split(" ").filter(Boolean).length <= 5 && !/[,،()[\]]/.test(line) && claimsHalal(mask(P.partial, normalize(line))));
 
 const filled = (s) => (s && s.trim() ? s.trim() : null);

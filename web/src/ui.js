@@ -64,6 +64,13 @@ export const seal = (status, size) => {
   return el;
 };
 
+/** The app's logo: the star with a tick, inside scanning corners. It has no background, so it suits every theme. */
+export const logo = () => svg({ viewBox: "0 0 100 100", class: "logo", fill: "none" }, [
+  ["path", { d: "M12.200 28.300V12.200H28.300M71.700 12.200H87.800V28.300M87.800 71.700V87.800H71.700M28.300 87.800H12.200V71.700", stroke: "#fff", "stroke-width": "3.200", "stroke-linecap": "round", "stroke-linejoin": "round" }],
+  ["polygon", { points: starPoints(30.3), fill: "#fff" }],
+  ["path", { d: "M37.600 50.800 46.400 59.600 63 41.500", stroke: "#1c7143", "stroke-width": "6.400", "stroke-linecap": "round", "stroke-linejoin": "round" }],
+]);
+
 export const shutterStar = () => svg({ viewBox: "0 0 100 100", class: "shutter-star" }, [
   ["polygon", { points: starPoints(48), fill: "none", stroke: "currentColor", "stroke-width": "3.5" }],
   ["polygon", { points: starPoints(38), fill: "currentColor" }],

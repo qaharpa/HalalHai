@@ -8,8 +8,13 @@ export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(
 const saved = read("halalhai.settings") ?? {};
 const preferred = navigator.languages?.map((l) => l.slice(0, 2)).find((l) => ["en", "ar", "ur", "fr"].includes(l));
 
+export const THEMES = ["blue", "teal", "violet", "rose", "coffee", "charcoal"];
+export const MODES = ["auto", "light", "dark"];
+
 export const settings = {
   language: ["en", "ar", "ur", "fr"].includes(saved.language) ? saved.language : preferred ?? "en",
+  theme: THEMES.includes(saved.theme) ? saved.theme : "blue",
+  mode: MODES.includes(saved.mode) ? saved.mode : "auto",
   /** Read on labels as well as English. Null means "same as the app". */
   labelLanguage: saved.labelLanguage ?? null,
   /** There is always at least one profile. An empty name is shown as "Me". */

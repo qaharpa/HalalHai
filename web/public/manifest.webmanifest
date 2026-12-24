@@ -1,7 +1,7 @@
 {
   "name": "Halal Hai?",
   "short_name": "Halal Hai?",
-  "description": "Check whether food is halal from its barcode or ingredients.",
+  "description": "Check whether food, cosmetics and perfume are halal from the barcode or ingredients.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

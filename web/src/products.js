@@ -1,17 +1,18 @@
-// Product details from Open Food Facts.
+// Product details from Open Food Facts, and from its sister database for skin care, Open Beauty Facts.
 import { analyze } from "./engine.js";
+import { looksLikeBeauty } from "./beauty.js";
 import { COVERED, isSupported } from "./language.js";
 import { region } from "./i18n.js";
 
-const HOST = "https://world.openfoodfacts.org";
+const HOST = "https://world.openfoodfacts.org", BEAUTY_HOST = "https://world.openbeautyfacts.org";
 const FIELDS = "code,lang,product_name,product_name_en,brands,image_front_small_url,ingredients_text,ingredients_text_en,categories_tags,labels_tags,additives_tags,allergens_tags,traces_tags,countries_tags";
 
 export class LookupError extends Error {
   constructor(key) { super(key); this.key = key; }
 }
 
-async function get(path, params) {
-  const url = new URL(path, HOST);
+async function get(path, params, host = HOST) {
+  const url = new URL(path, host);
   // Browsers can't set a User-Agent, so the app names itself this way instead.
   for (const [k, v] of Object.entries({ ...params, fields: FIELDS, app_name: "HalalHai-Web", app_version: "1.0" })) url.searchParams.set(k, v);
   const abort = new AbortController();
@@ -31,7 +32,7 @@ async function get(path, params) {
 
 const first = (...values) => values.map((v) => (typeof v === "string" ? v.trim() : "")).find(Boolean) ?? null;
 const tags = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
-export const safeImage = (url) => (/^https:\/\/[a-z0-9.-]+\.openfoodfacts\.org\//.test(url ?? "") ? url : null);
+export const safeImage = (url) => (/^https:\/\/[a-z0-9.-]+\.open(?:food|beauty)facts\.org\//.test(url ?? "") ? url : null);
 
 export function toInput(product, code) {
   const english = first(product.ingredients_text_en);
@@ -50,10 +51,25 @@ export function toInput(product, code) {
   };
 }
 
+const asBeauty = (input, product) => ({ ...input, kind: "beauty", vegan: tags(product.labels_tags).includes("en:vegan") });
+
 export async function lookUp(code) {
-  const reply = await get(`/api/v2/product/${code}.json`, {});
+  const path = `/api/v2/product/${code}.json`;
+  try {
+    const reply = await get(path, {});
+    if (!reply.product) throw new LookupError("error.notFound");
+    const input = toInput(reply.product, code);
+    // Now and then a cosmetic is filed under food by mistake.
+    return looksLikeBeauty(input.ingredients) ? asBeauty(input, reply.product) : input;
+  } catch (error) {
+    if (error.key !== "error.notFound") throw error;
+  }
+  const reply = await get(path, {}, BEAUTY_HOST).catch((error) => {
+    // The food database has already answered, so "not found" is the useful thing to say.
+    throw error.key === "error.server" ? new LookupError("error.notFound") : error;
+  });
   if (!reply.product) throw new LookupError("error.notFound");
-  return toInput(reply.product, code);
+  return asBeauty(toInput(reply.product, code), reply.product);
 }
 
 const country = () => {
