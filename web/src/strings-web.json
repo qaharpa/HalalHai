@@ -490,5 +490,11 @@
   "ar": "داكن",
   "ur": "گہرا",
   "fr": "Sombre"
+ },
+ "result.unreviewed": {
+  "en": "A scholar hasn’t reviewed our food rules yet.",
+  "ar": "لم يراجع عالم قواعد الطعام لدينا بعد.",
+  "ur": "ابھی کسی عالم نے کھانے کے ہمارے اصولوں کا جائزہ نہیں لیا۔",
+  "fr": "Nos règles pour les aliments n’ont pas encore été vérifiées par un savant."
  }
 }

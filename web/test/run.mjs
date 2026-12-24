@@ -98,6 +98,19 @@ test("skin care", async () => {
   expect("Parfum, Isopropyl Myristate, Limonene, Linalool", "halal", "beauty.perfume");
   expect("Alcohol Denat., Parfum, Civet", "doubtful", "beauty.secretion");
   assert.equal(looksLikeBeauty("Sugar, wine, alcohol, natural flavour"), false);
+  // Toothpaste and mouthwash
+  for (const [text, status] of [
+    ["Aqua, Hydrated Silica, Sorbitol, Glycerin, Sodium Lauryl Sulfate, Aroma, Cellulose Gum, Sodium Saccharin, Sodium Fluoride, CI 77891", "doubtful"],
+    ["Sorbitol, Aqua, Hydrated Silica, Sodium Lauryl Sulfate, PEG-32, Aroma, Cellulose Gum, Sodium Fluoride, Sodium Saccharin", "halal"],
+    ["Calcium Carbonate, Water, Sorbitol, Hydrated Silica, Sodium Lauryl Sulphate, Flavour, Clove Oil, Mint, Xanthan Gum", "halal"],
+    ["Active: Sodium Monofluorophosphate 0.76%. Calcium Carbonate, Water, Glycerin, Sodium Lauryl Sulfate, Flavour, Tetrasodium Pyrophosphate", "doubtful"],
+    ["Calcium Carbonate, Sorbitol, Water, Hydrated Silica, Glycerin, Salvadora Persica Extract, Flavour, Sodium Silicate", "doubtful"],
+    ["Water, Alcohol, Sorbitol, Poloxamer 407, Benzoic Acid, Sodium Saccharin, Flavour, Eucalyptol, Menthol, Thymol", "doubtful"],
+    ["Aqua, Glycerin, Propylene Glycol, Sorbitol, Poloxamer 407, Aroma, Cetylpyridinium Chloride, Sodium Fluoride, Sodium Saccharin", "doubtful"],
+    ["Toothpaste ingredients: calcium carbonate, water, pork gelatine", "haram"],
+  ]) { assert.equal(looksLikeBeauty(text), true, text); assert.equal(analyzeBeauty({ source: "label", ingredients: text, readable: true }).status, status, text); }
+  for (const text of ["معجون أسنان: ماء، جلسرين", "غسول الفم: ماء، كحول", "ٹوتھ پیسٹ: پانی، گلیسرین", "ماؤتھ واش: پانی، الکحل"]) assert.equal(looksLikeBeauty(text), true, text);
+  for (const text of ["Sugar, glucose syrup, menthol, eucalyptol, thymol, alcohol", "Egg white powder, sodium lauryl sulfate, wine", "Water, sodium fluoride", "Vitamin C, hydrated silica, gelatine, stearic acid"]) assert.equal(looksLikeBeauty(text), false, text);
   // Food must never slip into the gentler skin care rules.
   for (const c of JSON.parse(await readFile(join(here, "iphone-answers.json"))).slice(0, 81)) assert.equal(looksLikeBeauty(c.input.ingredients), false, c.input.ingredients);
   for (const text of ["Water, wine, glycerol, citric acid, xanthan gum, niacinamide, colour (E120), flavour", "Water, sugar, alcohol, glycerin, propylene glycol, titanium dioxide, vanilla extract", "Hydrolysed bovine collagen, hyaluronic acid, sodium hyaluronate, vitamin C, zinc oxide", "Sugar, glucose, gelatine, CI 14720, CI 42090, CI 19140", "Potatoes, oil, dimethylpolysiloxane, zinc oxide", "Vitamin C, gelatin, glycerin, magnesium stearate, silica, tocopherol"]) assert.equal(looksLikeBeauty(text), false, text);

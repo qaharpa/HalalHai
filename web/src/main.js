@@ -318,7 +318,7 @@ function openResult(id, onClose) {
       h("div", {}, h("strong", {}, h("bdi", {}, capital(f.term))), h("p", { className: "small" }, t(f.reasonKey))));
 
     async function share() {
-      const text = [input.productName, `${t(`status.${verdict.status}`)}: ${t(verdict.summaryKey)}`, ...main.map((f) => `• ${f.term}: ${t(f.reasonKey)}`), isBeauty && t("beauty.unreviewed"), t("result.disclaimer")].filter(Boolean).join("\n");
+      const text = [input.productName, `${t(`status.${verdict.status}`)}: ${t(verdict.summaryKey)}`, ...main.map((f) => `• ${f.term}: ${t(f.reasonKey)}`), t(isBeauty ? "beauty.unreviewed" : "result.unreviewed"), t("result.disclaimer")].filter(Boolean).join("\n");
       try {
         if (navigator.share) await navigator.share({ text });
         else { await navigator.clipboard.writeText(text); toast(t("result.copied")); }
@@ -371,7 +371,7 @@ function openResult(id, onClose) {
         canSendFeedback && section(null, h("button", { className: "row link", onclick: () => openFeedback(record) }, t("feedback.wrong"))),
         // A label or typed list could be either, so the person can correct the app's guess.
         input.source !== "barcode" && h("div", { className: "kind" }, h("h3", {}, t("beauty.checkedAs")), segmented([["food", t("beauty.food")], ["beauty", t("beauty.beauty")]], isBeauty ? "beauty" : "food", (kind) => { history.update(id, (r) => { r.input.kind = kind; }); redraw(); })),
-        isBeauty && h("p", { className: "footnote" }, h("strong", {}, t("beauty.unreviewed"))),
+        h("p", { className: "footnote" }, h("strong", {}, t(isBeauty ? "beauty.unreviewed" : "result.unreviewed"))),
         h("p", { className: "footnote" }, t("result.disclaimer"))),
     ];
   }, () => { onClose?.(); if (tab === "history") drawHistory(); });

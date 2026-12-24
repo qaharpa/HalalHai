@@ -32,18 +32,24 @@ const ONLY_BEAUTY = /(?<!\p{L})(?:parfum|petrolatum|paraffinum liquidum|dimethic
 const ALSO_COMMON = /(?<!\p{L})(?:aqua|water|eau|mica|glycerin|glyceryl|propylene glycol|citric acid|sodium|potassium|xanthan gum|tocopherol|extract|oil|seed|fruit|leaf|butter|niacinamide|betaine|titanium dioxide|allantoin|urea|kaolin|silica|talc|squalane|lecithin|sodium hyaluronate|hyaluronic acid|zinc oxide|ci \d{5}|acid|chloride|hydroxide|fragrance|perfume|lanolin|beeswax|keratin|collagen|alcohol)(?!\p{L})/gu;
 const kinds = (regex, text) => new Set(text.match(regex) ?? []).size;
 
+// Toothpaste and mouthwash. The first kind is enough alone. The others also turn up in vitamins or sweets, so two different ones are needed.
+const ORAL = /(?<!\p{L})(?:tooth[\s-]?paste|mouth[\s-]?wash|mouth rinse|dentifrice|dentifricio|zahnpasta|mundspulung|(?:sodium )?monofluorophosphate|stannous fluoride|cetylpyridinium chloride|chlorhexidine(?: digluconate| gluconate)?)(?!\p{L})/u;
+const ORAL_ARABIC_URDU = ["معجون أسنان", "معجون الأسنان", "غسول الفم", "غسول فم", "ٹوتھ پیسٹ", "ماؤتھ واش"].map(normalize);
+const ORAL_HINTS = [/hydrated silica/u, /sodium fluoride/u, /sodium (?:lauryl|laureth|coco)[\s-]?sul(?:ph|f)ate/u, /poloxamer/u, /eucalyptol|thymol|methyl salicylate/u, /salvadora persica/u, /calcium sodium phosphosilicate/u];
+const isOral = (text) => ORAL.test(text) || ORAL_ARABIC_URDU.some((w) => text.includes(w)) || ORAL_HINTS.filter((r) => r.test(text)).length >= 2;
+
 /** Two names only found on cosmetics is enough. Food is the default, because its rules are stricter. */
 export function looksLikeBeauty(raw) {
   const text = normalize(raw ?? "");
   // Perfume labels can be very short, such as "Alcohol, Fragrance, Water".
-  return kinds(ONLY_BEAUTY, text) >= 2 || (PERFUME.test(text) && /(?<!\p{L})(?:alcohol|ethanol|alcool)(?!\p{L})/u.test(text));
+  return kinds(ONLY_BEAUTY, text) >= 2 || isOral(text) || (PERFUME.test(text) && /(?<!\p{L})(?:alcohol|ethanol|alcool)(?!\p{L})/u.test(text));
 }
 const PERFUME = /(?<!\p{L})(?:parfum|perfume|fragrance|eau de (?:toilette|parfum|cologne))(?!\p{L})/u;
 
 /** Can the names on this list be recognised at all? If not, nothing can be said about it. */
 export function isBeautyList(raw) {
   const text = normalize(raw ?? "");
-  const only = kinds(ONLY_BEAUTY, text) + (PERFUME.test(text) && !/(?<!\p{L})parfum(?!\p{L})/u.test(text) ? 1 : 0), common = kinds(ALSO_COMMON, text);
+  const only = kinds(ONLY_BEAUTY, text) + (PERFUME.test(text) && !/(?<!\p{L})parfum(?!\p{L})/u.test(text) ? 1 : 0) + (isOral(text) ? 1 : 0), common = kinds(ALSO_COMMON, text);
   const parts = text.split(/[,،;•·]/).filter((p) => /\p{L}{2}/u.test(p)).length;
   return only >= 1 && only + common >= Math.max(1, parts / 4) || common >= 2 && common >= parts / 3;
 }
