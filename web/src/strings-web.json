@@ -54,10 +54,10 @@
   "fr": "Copié"
  },
  "near.note": {
-  "en": "Maps apps show places that match “halal”. Nobody has checked them, so ask to see the halal certificate.",
-  "ar": "تعرض تطبيقات الخرائط أماكن تطابق كلمة «حلال». لم يتحقق منها أحد، فاطلب رؤية شهادة الحلال.",
-  "ur": "نقشے کی ایپس ”حلال“ سے ملتی جگہیں دکھاتی ہیں۔ کسی نے ان کی جانچ نہیں کی، اس لیے حلال سند دکھانے کو کہیں۔",
-  "fr": "Les applis de cartes montrent les lieux correspondant à « halal ». Personne ne les a vérifiés : demandez à voir le certificat halal."
+  "en": "Maps apps show places that match “halal”, but can miss some and put adverts first. Nobody has checked them, so ask to see the halal certificate.",
+  "ar": "تعرض تطبيقات الخرائط أماكن تطابق كلمة «حلال»، لكنها قد تُغفل بعضها وتضع الإعلانات أولاً. لم يتحقق منها أحد، فاطلب رؤية شهادة الحلال.",
+  "ur": "نقشے کی ایپس ”حلال“ سے ملتی جگہیں دکھاتی ہیں، مگر کچھ رہ سکتی ہیں اور اشتہار پہلے آ سکتے ہیں۔ کسی نے ان کی جانچ نہیں کی، اس لیے حلال سند دکھانے کو کہیں۔",
+  "fr": "Les applis de cartes montrent les lieux correspondant à « halal », mais peuvent en oublier et affichent des publicités en premier. Personne ne les a vérifiés : demandez à voir le certificat halal."
  },
  "near.apple": {
   "en": "Open in Apple Maps",
@@ -132,10 +132,10 @@
   "fr": "Recherche de votre position…"
  },
  "near.here": {
-  "en": "The map will open near your location. Type a suburb or city to look somewhere else.",
-  "ar": "ستفتح الخريطة بالقرب من موقعك. اكتب اسم حي أو مدينة للبحث في مكان آخر.",
-  "ur": "نقشہ آپ کی لوکیشن کے قریب کھلے گا۔ کہیں اور تلاش کے لیے علاقہ یا شہر لکھیں۔",
-  "fr": "La carte s’ouvrira près de vous. Saisissez un quartier ou une ville pour chercher ailleurs."
+  "en": "The map will open near your location. To find a particular place, type its name first.",
+  "ar": "ستفتح الخريطة بالقرب من موقعك. للعثور على مكان معيّن، اكتب اسمه أولاً.",
+  "ur": "نقشہ آپ کی لوکیشن کے قریب کھلے گا۔ کوئی خاص جگہ ڈھونڈنے کے لیے پہلے اس کا نام لکھیں۔",
+  "fr": "La carte s’ouvrira près de vous. Pour trouver un lieu précis, saisissez d’abord son nom."
  },
  "near.denied": {
   "en": "Your location couldn’t be found. Type your suburb or city, or allow location for this site in your browser’s settings.",
@@ -286,5 +286,17 @@
   "ar": "تُحسب الزيارات عبر خدمة GoatCounter دون ملفات تعريف الارتباط، ولا تُرسل إليها معلومات عما تمسحه.",
   "ur": "وزٹس کی گنتی GoatCounter نامی سروس کوکیز کے بغیر کرتی ہے۔ اسے یہ نہیں بتایا جاتا کہ آپ کیا اسکین کرتے ہیں۔",
   "fr": "Les visites sont comptées par le service GoatCounter, sans cookies. Il ne sait pas ce que vous scannez."
+ },
+ "near.search": {
+  "en": "Restaurant name or suburb",
+  "ar": "اسم المطعم أو الحي",
+  "ur": "ریستوران کا نام یا علاقہ",
+  "fr": "Nom du restaurant ou quartier"
+ },
+ "near.searchShops": {
+  "en": "Shop name or suburb",
+  "ar": "اسم المتجر أو الحي",
+  "ur": "دکان کا نام یا علاقہ",
+  "fr": "Nom du magasin ou quartier"
  }
 }

@@ -376,19 +376,20 @@ function locate() {
 
 function mapLinks() {
   const words = { restaurants: "halal restaurant", shops: "halal butcher" }[nearby.kind], place = nearby.place.trim();
-  if (place) {
-    const query = encodeURIComponent(`${words} in ${place}`);
-    return { apple: `https://maps.apple.com/search?query=${query}`, google: `https://www.google.com/maps/search/?api=1&query=${query}` };
-  }
-  if (!nearby.here) return null;
-  const query = encodeURIComponent(words);
-  return { apple: `https://maps.apple.com/search?query=${query}&center=${nearby.here}&span=0.05,0.05`, google: `https://www.google.com/maps/search/${query}/@${nearby.here},14z` };
+  if (!place && !nearby.here) return null;
+  // What's typed can be a place's name or a suburb, so it is added to the search as it is.
+  const query = encodeURIComponent(place ? `${words} ${place}` : words);
+  if (!nearby.here) return { apple: `https://maps.apple.com/search?query=${query}`, google: `https://www.google.com/maps/search/?api=1&query=${query}` };
+  // A wide screen fits the same area when zoomed in further, which spreads the pins out.
+  const zoom = innerWidth > 800 ? 15 : 14;
+  return { apple: `https://maps.apple.com/search?query=${query}&center=${nearby.here}&span=0.03,0.03`, google: `https://www.google.com/maps/search/${query}/@${nearby.here},${zoom}z` };
 }
 
 function drawNearby() {
   const link = (key, quiet) => h("a", { className: `button wide${quiet ? " quiet" : ""}`, target: "_blank", rel: "noopener noreferrer" }, t(key));
-  const onApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
-  const apple = link("near.apple", !onApple), google = link("near.google", onApple);
+  const searchKey = nearby.kind === "shops" ? "near.searchShops" : "near.search";
+  // Google Maps leads because Apple Maps left out nearby branches when this was tried on a real iPhone.
+  const google = link("near.google"), apple = link("near.apple", true);
   const status = h("div", { className: "footnote", role: "status" });
   // Until there is somewhere to search, the buttons stay off rather than opening the wrong city.
   nearby.refresh = () => {
@@ -402,9 +403,9 @@ function drawNearby() {
   screen.className = "page";
   screen.replaceChildren(h("h1", {}, t("near.title")),
     segmented([["restaurants", t("near.restaurants")], ["shops", t("near.shops")]], nearby.kind, (kind) => { nearby.kind = kind; drawNearby(); }),
-    h("input", { type: "search", className: "search", placeholder: t("near.search"), "aria-label": t("near.search"), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; nearby.refresh(); } }),
+    h("input", { type: "search", className: "search", placeholder: t(searchKey), "aria-label": t(searchKey), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; nearby.refresh(); } }),
     status,
-    h("div", { className: "stack" }, onApple ? [apple, google] : [google, apple]),
+    h("div", { className: "stack" }, google, apple),
     h("div", { className: "card" }, h("div", { className: "row top" }, h("span", { className: "tone-doubtful" }, icon("warning")), h("p", {}, t("near.note")))));
   locate();
   nearby.refresh();
