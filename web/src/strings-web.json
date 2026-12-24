@@ -142,5 +142,149 @@
   "ar": "تعذّر تحديد موقعك. اكتب اسم الحي أو المدينة، أو اسمح بالموقع لهذا الموقع الإلكتروني من إعدادات المتصفح.",
   "ur": "آپ کی لوکیشن معلوم نہ ہو سکی۔ اپنا علاقہ یا شہر لکھیں، یا براؤزر کی ترتیبات میں اس سائٹ کو لوکیشن کی اجازت دیں۔",
   "fr": "Votre position est introuvable. Saisissez votre quartier ou ville, ou autorisez la localisation pour ce site dans les réglages du navigateur."
+ },
+ "feedback.title": {
+  "en": "Feedback",
+  "ar": "الملاحظات",
+  "ur": "آپ کی رائے",
+  "fr": "Vos retours"
+ },
+ "feedback.open": {
+  "en": "Send feedback",
+  "ar": "إرسال ملاحظة",
+  "ur": "رائے بھیجیں",
+  "fr": "Envoyer un retour"
+ },
+ "feedback.wrong": {
+  "en": "Is this result wrong? Tell us",
+  "ar": "هل هذه النتيجة خاطئة؟ أخبرنا",
+  "ur": "کیا یہ نتیجہ غلط ہے؟ ہمیں بتائیں",
+  "fr": "Ce résultat est faux ? Dites-le-nous"
+ },
+ "feedback.kind": {
+  "en": "About",
+  "ar": "الموضوع",
+  "ur": "موضوع",
+  "fr": "Sujet"
+ },
+ "feedback.result": {
+  "en": "A wrong result",
+  "ar": "نتيجة خاطئة",
+  "ur": "غلط نتیجہ",
+  "fr": "Un résultat faux"
+ },
+ "feedback.problem": {
+  "en": "Something isn’t working",
+  "ar": "شيء لا يعمل",
+  "ur": "کوئی چیز کام نہیں کر رہی",
+  "fr": "Un problème"
+ },
+ "feedback.idea": {
+  "en": "An idea",
+  "ar": "فكرة",
+  "ur": "تجویز",
+  "fr": "Une idée"
+ },
+ "feedback.other": {
+  "en": "Something else",
+  "ar": "شيء آخر",
+  "ur": "کچھ اور",
+  "fr": "Autre chose"
+ },
+ "feedback.message": {
+  "en": "Your message",
+  "ar": "رسالتك",
+  "ur": "آپ کا پیغام",
+  "fr": "Votre message"
+ },
+ "feedback.hint": {
+  "en": "What would make the app better?",
+  "ar": "ما الذي يجعل التطبيق أفضل؟",
+  "ur": "ایپ کو بہتر کیسے بنایا جا سکتا ہے؟",
+  "fr": "Qu’est-ce qui améliorerait l’app ?"
+ },
+ "feedback.hintResult": {
+  "en": "What should the result be, and why?",
+  "ar": "ما النتيجة الصحيحة، ولماذا؟",
+  "ur": "صحیح نتیجہ کیا ہونا چاہیے، اور کیوں؟",
+  "fr": "Quel devrait être le résultat, et pourquoi ?"
+ },
+ "feedback.email": {
+  "en": "Your email (optional)",
+  "ar": "بريدك الإلكتروني (اختياري)",
+  "ur": "آپ کا ای میل (اختیاری)",
+  "fr": "Votre e-mail (facultatif)"
+ },
+ "feedback.emailNote": {
+  "en": "Add it only if you’d like a reply.",
+  "ar": "أضفه فقط إذا كنت تريد رداً.",
+  "ur": "صرف اس صورت میں لکھیں جب آپ جواب چاہتے ہوں۔",
+  "fr": "À indiquer seulement si vous souhaitez une réponse."
+ },
+ "feedback.include": {
+  "en": "Include these product details",
+  "ar": "إرفاق تفاصيل المنتج هذه",
+  "ur": "پروڈکٹ کی یہ تفصیل شامل کریں",
+  "fr": "Joindre ces détails du produit"
+ },
+ "feedback.send": {
+  "en": "Send feedback",
+  "ar": "إرسال",
+  "ur": "بھیجیں",
+  "fr": "Envoyer"
+ },
+ "feedback.sending": {
+  "en": "Sending…",
+  "ar": "جارٍ الإرسال…",
+  "ur": "بھیجا جا رہا ہے…",
+  "fr": "Envoi…"
+ },
+ "feedback.privacy": {
+  "en": "Feedback is sent by email through a service called Web3Forms, with your app language and browser type.",
+  "ar": "تُرسل الملاحظات بالبريد الإلكتروني عبر خدمة Web3Forms، مع لغة التطبيق ونوع المتصفح.",
+  "ur": "رائے Web3Forms نامی سروس کے ذریعے ای میل ہوتی ہے، ساتھ ایپ کی زبان اور براؤزر کی قسم بھی جاتی ہے۔",
+  "fr": "Les retours sont envoyés par e-mail via le service Web3Forms, avec la langue de l’app et le type de navigateur."
+ },
+ "feedback.sent": {
+  "en": "Feedback sent",
+  "ar": "تم الإرسال",
+  "ur": "رائے بھیج دی گئی",
+  "fr": "Retour envoyé"
+ },
+ "feedback.thanks": {
+  "en": "Thank you. It helps make the app better for everyone.",
+  "ar": "شكراً لك. هذا يساعد على تحسين التطبيق للجميع.",
+  "ur": "شکریہ۔ اس سے ایپ سب کے لیے بہتر ہوتی ہے۔",
+  "fr": "Merci. Cela aide à améliorer l’app pour tout le monde."
+ },
+ "feedback.failedTitle": {
+  "en": "Feedback not sent",
+  "ar": "لم يتم الإرسال",
+  "ur": "رائے نہیں بھیجی جا سکی",
+  "fr": "Retour non envoyé"
+ },
+ "feedback.failed": {
+  "en": "The feedback service isn’t accepting messages right now. Your message is still here, so try again later.",
+  "ar": "خدمة الملاحظات لا تستقبل الرسائل الآن. رسالتك ما زالت هنا، فحاول لاحقاً.",
+  "ur": "رائے کی سروس ابھی پیغام قبول نہیں کر رہی۔ آپ کا پیغام یہیں موجود ہے، بعد میں دوبارہ کوشش کریں۔",
+  "fr": "Le service n’accepte pas de messages pour l’instant. Votre message est toujours là : réessayez plus tard."
+ },
+ "feedback.offline": {
+  "en": "There’s no internet connection. Your message is still here, so try again when you’re online.",
+  "ar": "لا يوجد اتصال بالإنترنت. رسالتك ما زالت هنا، فحاول عند الاتصال.",
+  "ur": "انٹرنیٹ نہیں ہے۔ آپ کا پیغام یہیں موجود ہے، آن لائن ہونے پر دوبارہ کوشش کریں۔",
+  "fr": "Pas de connexion internet. Votre message est toujours là : réessayez une fois en ligne."
+ },
+ "about.people": {
+  "en": "People who have used this app",
+  "ar": "عدد من استخدموا التطبيق",
+  "ur": "ایپ استعمال کرنے والے افراد",
+  "fr": "Personnes ayant utilisé l’app"
+ },
+ "about.counting": {
+  "en": "Visits are counted by a service called GoatCounter, without cookies. It isn’t told what you scan.",
+  "ar": "تُحسب الزيارات عبر خدمة GoatCounter دون ملفات تعريف الارتباط، ولا تُرسل إليها معلومات عما تمسحه.",
+  "ur": "وزٹس کی گنتی GoatCounter نامی سروس کوکیز کے بغیر کرتی ہے۔ اسے یہ نہیں بتایا جاتا کہ آپ کیا اسکین کرتے ہیں۔",
+  "fr": "Les visites sont comptées par le service GoatCounter, sans cookies. Il ne sait pas ce que vous scannez."
  }
 }

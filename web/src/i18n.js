@@ -13,5 +13,6 @@ export const region = (() => {
 /** The chosen language with the person's own region, so dates follow local habits. */
 const locale = () => `${settings.language}${region ? "-" + region : ""}-u-nu-latn`;
 export const formatDate = (ms) => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(ms);
+export const formatNumber = (n) => new Intl.NumberFormat(locale()).format(n);
 export const formatList = (items) => new Intl.ListFormat(locale(), { type: "conjunction" }).format(items);
 export const languageName = (code) => new Intl.DisplayNames([settings.language], { type: "language" }).of(code);

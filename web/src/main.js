@@ -1,9 +1,11 @@
 import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS } from "./engine.js";
 import { settings, saveSettings, history, newId } from "./store.js";
-import { t, isRTL, LANGUAGES, formatDate, formatList, languageName } from "./i18n.js";
+import { t, isRTL, LANGUAGES, formatDate, formatNumber, formatList, languageName } from "./i18n.js";
 import { isSupported, hasNearMiss } from "./language.js";
 import { lookUp, findAlternatives, LookupError, safeImage } from "./products.js";
 import { readCodes, readText, toCanvas, pixels, LABEL_LANGUAGES } from "./reader.js";
+import { canSendFeedback, sendFeedback } from "./feedback.js";
+import { countVisit, countsVisitors, peopleCount } from "./visitors.js";
 import { h, icon, seal, shutterStar } from "./ui.js";
 
 const screen = document.getElementById("screen");
@@ -343,6 +345,7 @@ function openResult(id, onClose) {
         verdict.status !== "halal" && input.categories?.length > 0 && alternatives(),
         input.ingredients ? section(t("result.ingredients"), h("p", { className: "row label-text", dir: "auto" }, input.ingredients), h("button", { className: "row link", onclick: edit }, t("result.edit")))
           : [input.packText && section(t("result.packText"), h("p", { className: "row label-text", dir: "auto" }, input.packText)), section(null, h("button", { className: "row link", onclick: edit }, t("type.title")))],
+        canSendFeedback && section(null, h("button", { className: "row link", onclick: () => openFeedback(record) }, t("feedback.wrong"))),
         h("p", { className: "footnote" }, t("result.disclaimer"))),
     ];
   }, () => { onClose?.(); if (tab === "history") drawHistory(); });
@@ -443,6 +446,9 @@ const picker = (label, options, value, onPick) => h("label", { className: "row s
   h("select", { onchange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h("option", { value: v, selected: v === value }, text))));
 
 function drawSettings() {
+  // Appears once the number arrives, and stays hidden if it can't be loaded.
+  const people = h("div", { className: "row spread", hidden: true });
+  peopleCount().then((n) => { if (n) { people.replaceChildren(h("span", {}, t("about.people")), h("strong", { className: "people brand" }, formatNumber(n))); people.hidden = false; } });
   const summary = (p) => (p.needs.length ? formatList(NEEDS.filter((n) => p.needs.includes(n)).map((n) => t(`need.${n}`))) : t("family.noAlerts"));
   screen.className = "page";
   screen.replaceChildren(h("h1", {}, t("tab.settings")),
@@ -457,7 +463,8 @@ function drawSettings() {
     section(null, h("button", { className: "row link tone-haram", onclick: () => showMessage("settings.clearNote", { titleKey: "settings.clear", action: { key: "settings.clear", run: () => history.clear() } }) }, t("settings.clear"))),
     h("p", { className: "footnote" }, t("settings.clearNote")),
     !matchMedia("(display-mode: standalone)").matches && section(t("settings.install"), h("p", { className: "row" }, t("settings.installNote"))),
-    section(t("settings.about"), h("p", { className: "row" }, t("result.disclaimer")), h("p", { className: "row" }, t("settings.privacy")), h("p", { className: "row" }, t("settings.data")),
+    canSendFeedback && section(t("feedback.title"), h("button", { className: "row link", onclick: () => openFeedback() }, t("feedback.open"))),
+    section(t("settings.about"), people, h("p", { className: "row" }, t("result.disclaimer")), h("p", { className: "row" }, t("settings.privacy"), canSendFeedback && ` ${t("feedback.privacy")}`, countsVisitors && ` ${t("about.counting")}`), h("p", { className: "row" }, t("settings.data")),
       h("a", { className: "row link", href: "https://world.openfoodfacts.org", target: "_blank", rel: "noopener noreferrer" }, "Open Food Facts")));
 }
 
@@ -482,6 +489,60 @@ function openProfile(id, draft) {
   }, drawSettings);
 }
 
+// ---------- Feedback ----------
+
+/** Unsent feedback is kept until the app closes, so leaving the form by accident loses nothing. */
+const drafts = new Map();
+
+/** `record` is the scan the feedback is about, if any. */
+function openFeedback(record) {
+  const id = record?.id ?? "general";
+  const draft = drafts.get(id) ?? { kind: record ? "result" : "idea", message: "", email: "", include: true };
+  drafts.set(id, draft);
+  // Written in English, whatever the app's language, because the app's owner reads it.
+  const verdict = record && analyze(record.input);
+  const details = record && [
+    ["Product", record.input.productName], ["Brand", record.input.brand], ["Barcode", record.input.code], ["Checked by", record.input.source],
+    ["Result", verdict.status], ["Flagged", verdict.findings.filter((f) => f.level !== "note").map((f) => f.term).join(", ")],
+    ["Ingredients", record.input.ingredients ?? record.input.packText],
+  ].filter(([, value]) => value).map(([name, value]) => `${name}: ${value}`).join("\n").slice(0, 4000);
+  let sending = false;
+
+  openSheet(({ close }) => {
+    const button = h("button", { className: "button wide", type: "submit" }, t("feedback.send"));
+    const update = () => { button.disabled = sending || draft.message.trim().length < 3; button.textContent = t(sending ? "feedback.sending" : "feedback.send"); };
+    const trap = h("input", { type: "checkbox", tabIndex: -1, autocomplete: "off" }); // Only spam robots tick this.
+    const email = h("input", { type: "email", className: "search", placeholder: t("feedback.email"), "aria-label": t("feedback.email"), value: draft.email, maxLength: 200, autocomplete: "email", ...typed, oninput: (e) => { draft.email = e.target.value; } });
+
+    async function submit(event) {
+      event.preventDefault();
+      if (sending || button.disabled || !email.reportValidity()) return;
+      sending = true;
+      update();
+      const sent = await sendFeedback({ kind: draft.kind, message: draft.message.trim(), email: draft.email.trim(), details: draft.include ? details : null, language: settings.language, trap: trap.checked });
+      sending = false;
+      update();
+      if (!sent) return showMessage(navigator.onLine ? "feedback.failed" : "feedback.offline", { titleKey: "feedback.failedTitle" });
+      drafts.delete(id);
+      close();
+      showMessage("feedback.thanks", { titleKey: "feedback.sent" });
+    }
+
+    const form = h("form", { noValidate: true, onsubmit: submit },
+      section(null, picker(t("feedback.kind"), ["result", "problem", "idea", "other"].map((k) => [k, t(`feedback.${k}`)]), draft.kind, (v) => { draft.kind = v; })),
+      h("textarea", { value: draft.message, rows: 6, maxLength: 3000, placeholder: t(record ? "feedback.hintResult" : "feedback.hint"), "aria-label": t("feedback.message"), ...typed, oninput: (e) => { draft.message = e.target.value; update(); } }),
+      email, h("p", { className: "footnote" }, t("feedback.emailNote")),
+      details && section(null, h("label", { className: "row spread" }, h("span", {}, t("feedback.include")),
+        h("input", { type: "checkbox", className: "switch", checked: draft.include, onchange: (e) => { draft.include = e.target.checked; shown.hidden = !draft.include; } }))),
+      h("div", { className: "visually-hidden", "aria-hidden": "true" }, trap),
+      button, h("p", { className: "footnote" }, t("feedback.privacy")));
+    const shown = h("p", { className: "row label-text small", dir: "auto", hidden: !draft.include }, details ?? "");
+    if (details) form.querySelector(".switch").closest(".card").append(shown);
+    update();
+    return [sheetBar(t("feedback.title"), h("button", { className: "text-button", onclick: close }, t("common.cancel"))), h("div", { className: "sheet-body feedback" }, form)];
+  });
+}
+
 // ---------- Start ----------
 
 function drawAll() {
@@ -496,6 +557,7 @@ function drawAll() {
 document.addEventListener("visibilitychange", () => { updateCamera(); if (!document.hidden && camera.state === "off") drawScan(); });
 drawAll();
 scanLoop();
+countVisit();
 if ("serviceWorker" in navigator) {
   // When a new version arrives, switch to it straight away unless the person is in the middle of something.
   const hadVersion = Boolean(navigator.serviceWorker.controller);
