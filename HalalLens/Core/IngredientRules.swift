@@ -23,13 +23,14 @@ enum IngredientRules {
             "prosciutto", "pancetta", "guanciale", "pepperoni", "mortadella", "speck", "pork gelatine", "pork gelatin",
             "porc", "porcs", "jambon", "saindoux", "cochon", "schwein*", "schinken*", "schmalz", "cerdo", "jamón", "tocino",
             "maiale", "suino", "strutto", "lardo", "varken*", "spek", "domuz", "babi",
+            "boar", "boars", "sanglier", "wildschwein*", "jabalí", "cinghiale",
             "خنزير", "خنزیر", "سور کا گوشت", "بيكون"
         ], except: [
             "turkey bacon", "beef bacon", "lamb bacon", "chicken bacon", "vegan bacon", "veggie bacon", "vegetarian bacon",
             "turkey ham", "chicken ham", "beef ham", "vegan ham", "beef pepperoni", "turkey pepperoni", "vegan pepperoni",
             "beef mortadella", "chicken mortadella", "turkey mortadella", "bacon flavour", "bacon flavor", "bacon flavouring",
             "bacon flavoring", "ham flavour", "ham flavor", "ham madde", "ham şeker", "jambon de dinde", "jambon de poulet",
-            "guinea pig"
+            "guinea pig", "boar's head", "boars head"
         ]),
         IngredientRule(.haram, "alcohol", [
             "alcohol", "ethanol", "ethyl alcohol", "wine", "wines", "beer", "beers", "rum", "brandy", "whisky", "whiskey", "bourbon",
@@ -47,7 +48,8 @@ enum IngredientRules {
         ]),
         IngredientRule(.haram, "blood", ["blood", "blood plasma", "blood sausage", "black pudding", "boudin noir", "blutwurst", "morcilla", "sanguinaccio", "دم"],
                        except: ["blood orange", "blood oranges", "blood sugar", "blood glucose", "blood pressure", "blood cholesterol"]),
-        IngredientRule(.haram, "forbiddenAnimal", ["horse meat", "horsemeat", "donkey", "frog", "frog legs", "snail", "snails", "escargot", "escargots", "alligator", "crocodile", "snake"]),
+        IngredientRule(.haram, "forbiddenAnimal", ["horse meat", "horsemeat", "horse", "viande de cheval", "pferdefleisch*", "carne de caballo", "carne di cavallo", "donkey", "frog", "frog legs", "snail", "snails", "escargot", "escargots", "alligator", "crocodile", "snake"],
+                       except: ["horse mackerel", "horse chestnut", "horse gram", "horse bean", "horse beans", "horse radish"]),
 
         IngredientRule(.doubtful, "gelatine", [
             "gelatine", "gelatin", "gélatine", "*gelatine", "gelatina", "jelatin", "gelatines", "collagen", "hydrolysed collagen", "collagène", "kollagen", "جيلاتين", "جلاتين", "جیلیٹن", "جیلاٹن"
@@ -60,12 +62,22 @@ enum IngredientRules {
             "huhn", "hühner*", "hähnchen*", "pute*", "fleisch", "geflügel*", "ternera", "vacuno", "cordero", "pollo", "pavo", "carne",
             "manzo", "vitello", "bovino", "agnello", "tacchino", "kip", "kippen*", "rundvlees", "kalkoen", "vlees", "tavuk", "sığır eti", "dana eti",
             "hindi eti", "kuzu", "ayam", "sapi", "daging", "kambing",
+            "kangaroo", "wallaby", "rabbit", "hare", "deer", "elk", "moose", "emu", "ostrich", "camel", "buffalo", "bison", "quail", "pheasant", "partridge",
+            "pigeon", "squab", "guinea fowl", "liver", "livers", "kidney", "kidneys", "offal", "giblets", "gizzard", "gizzards", "tripe", "oxtail", "ox tongue",
+            "brisket", "bresaola", "biltong", "pastrami", "jerky", "broth", "foie", "foie gras", "lapin", "cerf", "kaninchen*", "hirsch*", "leber*",
+            "conejo", "ciervo", "hígado", "coniglio", "cervo", "fegato",
+            "أرنب", "كبدة", "خرگوش", "کلیجی", "اونٹ",
             "لحم", "لحوم", "دجاج", "بقر", "بقري", "غنم", "ديك رومي", "گوشت", "مرغی", "چکن", "بیف", "مٹن"
         ], except: [
             "coconut meat", "crab meat", "lobster meat", "meat free", "plant based meat", "meat substitute", "meat alternative", "vegan sausage", "vegan sausages",
             "vegetarian sausage", "vegetarian sausages", "vegetable sausage", "goat milk", "goat's milk", "goats milk", "goat cheese", "goat's cheese",
             "duck egg", "duck eggs", "chicken egg", "chicken eggs", "hühnerei*", "lamb's lettuce", "made in turkey", "product of turkey", "produced in turkey",
-            "origin turkey", "from turkey", "susu kambing"
+            "origin turkey", "from turkey", "susu kambing",
+            "kangaroo island", "white rabbit", "emu plains", "camel milk", "buffalo milk", "buffalo mozzarella", "buffalo cheese", "buffalo sauce",
+            "buffalo flavour", "buffalo flavor", "quail egg", "quail eggs", "ostrich egg", "emu egg", "pigeon pea", "pigeon peas", "kidney bean", "kidney beans",
+            "cod liver", "cod liver oil", "fish liver oil", "foie de morue", "liver function", "liver health", "liver disease", "kidney function",
+            "kidney health", "kidney disease", "vegetable broth", "mushroom broth", "fish broth", "seafood broth", "vegan broth", "vegan jerky",
+            "mushroom jerky", "soy jerky", "vegan pastrami"
         ]),
         IngredientRule(.doubtful, "animalFat", [
             "animal fat", "animal fats", "tallow", "suet", "dripping", "shortening", "animal shortening", "graisse animale", "graisse de boeuf", "suif", "tierisches fett", "talg",

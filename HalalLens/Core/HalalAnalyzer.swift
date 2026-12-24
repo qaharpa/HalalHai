@@ -122,7 +122,7 @@ enum HalalAnalyzer {
     private static let claim = TextTools.pattern(for: ["halal", "helal", "حلال"])
     private static let denial = TextTools.pattern(for: ["not halal", "non halal", "haram", "غير حلال", "tidak halal", "non-halal", "pas halal", "nicht halal"])
     /// "Halal gelatine" is about one ingredient, not the whole product.
-    private static let partial = try! NSRegularExpression(pattern: "(?:halal|helal)[\\s-]+(?:certified[\\s-]+)?(?:beef|lamb|chicken|gelatine?|meat|turkey|mutton|veal|goat|sausages?|bacon)")
+    private static let partial = try! NSRegularExpression(pattern: "(?:halal|helal)[\\s-]+(?:certified[\\s-]+)?(?:beef|lamb|chicken|gelatine?|meat|turkey|mutton|veal|goat|duck|venison|kangaroo|rabbit|camel|buffalo|quail|ostrich|liver|broth|sausages?|bacon)")
 
     static func claimsHalal(_ raw: String) -> Bool {
         let text = TextTools.mask(denial, in: TextTools.normalize(raw))
