@@ -1,12 +1,14 @@
 # Halal Hai?
 
-The project files keep their original name, `HalalLens`. People who use the app never see it.
+The iPhone files keep their original name, `HalalLens`. People who use the app never see it.
+
+This project moved here from `qaharpa/HalalLens`. Keep that project: it sends people from the old address to the new one.
 
 A web app and an iPhone app (iOS 17 or later) that check whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
 
 ## The web app (free)
 
-The `web` folder holds a version that runs in a phone's browser: **https://qaharpa.github.io/HalalLens/**
+The `web` folder holds a version that runs in a phone's browser: **https://qaharpa.github.io/HalalHai/**
 
 - **To publish it the first time:** open **Settings > Pages** in this repository and set **Source** to **GitHub Actions**. Then open **Actions**, choose "3. Publish the web app" and press **Run workflow**. After that, it publishes itself whenever the web app changes.
 - **To put it on a phone:** open the link in Safari on iPhone, tap **Share**, then **Add to Home Screen**. On Android, use the browser menu.

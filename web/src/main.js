@@ -483,7 +483,7 @@ function openGame() {
     const bar = sheetBar(t("game.title"), h("button", { className: "text-button", onclick: close }, t("common.done")));
 
     if (at === ROUND) {
-      const text = `${t("game.shareText").replace("{score}", `${score}/${ROUND}`)}\nhttps://qaharpa.github.io/HalalLens/`;
+      const text = `${t("game.shareText").replace("{score}", `${score}/${ROUND}`)}\n${new URL("./", document.baseURI).href}`;
       const share = async () => {
         try {
           if (navigator.share) await navigator.share({ text });
