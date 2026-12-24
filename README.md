@@ -11,6 +11,7 @@ The `web` folder holds a version that runs in a phone's browser: **https://qahar
 - **To publish it the first time:** open **Settings > Pages** in this repository and set **Source** to **GitHub Actions**. Then open **Actions**, choose "3. Publish the web app" and press **Run workflow**. After that, it publishes itself whenever the web app changes.
 - **To put it on a phone:** open the link in Safari on iPhone, tap **Share**, then **Add to Home Screen**. On Android, use the browser menu.
 - **Differences from the iPhone app:** it doesn't guess what a food is from its appearance, Nearby opens a maps app, and Urdu labels usually need to be typed.
+- **Halal Hai? The Game** is in `web/src/game.js`. Its answers come from the scanner's rules, so they change when the rules do. The iPhone app does not have it yet.
 - **Cosmetics, perfume, toothpaste and mouthwash** are checked with separate rules in `web/src/beauty.js`, using openbeautyfacts.org for barcodes. The iPhone app does not have this yet. A scholar has not reviewed these rules.
 - **Feedback** goes to your email through web3forms.com. Put your access key in `web/src/config.json`. Without a key, the feedback buttons are hidden.
 - **The number of people** in Settings comes from goatcounter.com. Put your site code in `web/src/config.json`. It counts browsers, so it is approximate.

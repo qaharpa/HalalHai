@@ -1,10 +1,11 @@
 import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS } from "./engine.js";
 import { analyzeBeauty, looksLikeBeauty } from "./beauty.js";
-import { settings, saveSettings, THEMES, MODES, history, newId } from "./store.js";
+import { settings, saveSettings, THEMES, MODES, history, newId, best } from "./store.js";
 import { t, isRTL, LANGUAGES, formatDate, formatNumber, formatList, languageName } from "./i18n.js";
 import { isSupported, hasNearMiss } from "./language.js";
 import { lookUp, findAlternatives, LookupError, safeImage } from "./products.js";
 import { readCodes, readText, toCanvas, pixels, LABEL_LANGUAGES } from "./reader.js";
+import { newRound, ROUND } from "./game.js";
 import { canSendFeedback, sendFeedback } from "./feedback.js";
 import { countVisit, countsVisitors, peopleCount } from "./visitors.js";
 import { h, icon, seal, logo, shutterStar } from "./ui.js";
@@ -249,9 +250,10 @@ function drawWelcome() {
   screen.replaceChildren(
     h("div", { className: "welcome-body" },
       logo(),
-      h("h1", {}, t("app.name")),
+      h("h1", {}, h("bdi", {}, t("app.name"))),
       h("p", {}, t("welcome.text")),
-      h("button", { className: "button on-dark", onclick: () => { tab = "scan"; drawAll(); } }, t("welcome.scan"))),
+      h("button", { className: "button on-dark", onclick: () => { tab = "scan"; drawAll(); } }, t("welcome.scan")),
+      h("button", { className: "button quiet-on-dark", onclick: openGame }, t("game.play"))),
     h("p", { className: "welcome-by" }, t("welcome.by")));
 }
 
@@ -466,6 +468,64 @@ function drawNearby() {
 const segmented = (options, chosen, onPick) => h("div", { className: "segmented", role: "group" }, options.map(([value, label]) =>
   h("button", { "aria-pressed": String(value === chosen), onclick: () => onPick(value) }, label)));
 
+// ---------- Game ----------
+
+let lastRound = [];
+
+function openGame() {
+  const words = (row) => row[settings.language] ?? row.en;
+  let round, at, score, picked, isBest;
+  const start = () => { round = newRound(lastRound); lastRound = round; at = 0; score = 0; picked = null; isBest = false; };
+  start();
+
+  openSheet(({ close, redraw }) => {
+    const show = () => { redraw(); const sheet = document.querySelector("dialog.sheet[open]"); sheet.querySelector(".sheet-body").scrollTop = 0; };
+    const bar = sheetBar(t("game.title"), h("button", { className: "text-button", onclick: close }, t("common.done")));
+
+    if (at === ROUND) {
+      const text = `${t("game.shareText").replace("{score}", `${score}/${ROUND}`)}\nhttps://qaharpa.github.io/HalalLens/`;
+      const share = async () => {
+        try {
+          if (navigator.share) await navigator.share({ text });
+          else { await navigator.clipboard.writeText(text); toast(t("result.copied")); }
+        } catch { /* The person closed the share menu. */ }
+      };
+      return [bar, h("div", { className: "sheet-body game" },
+        h("p", { className: "game-picture", "aria-hidden": "true" }, score >= 8 ? "🏆" : score >= 5 ? "🌟" : "📖"),
+        h("p", { className: "game-score", dir: "ltr" }, `${score}/${ROUND}`),
+        h("h3", { className: "game-name" }, t(score >= 8 ? "game.great" : score >= 5 ? "game.good" : "game.learn")),
+        h("p", { className: "small" }, isBest ? t("game.newBest") : [t("game.best"), " ", h("bdi", {}, `${best.get()}/${ROUND}`)]),
+        h("div", { className: "stack" },
+          h("button", { className: "button wide", autofocus: true, onclick: () => { start(); show(); } }, t("game.again")),
+          h("button", { className: "button wide quiet", onclick: share }, t("game.share"))),
+        h("p", { className: "footnote" }, t("game.note"), " ", t("result.unreviewed")))];
+    }
+
+    const q = round[at], right = picked === q.answer;
+    const answer = (status) => {
+      picked = status;
+      if (status === q.answer) score++;
+      if (at === ROUND - 1 && score > best.get()) { isBest = best.get() > 0; best.set(score); }
+      redraw();
+      document.querySelector(".game-next").focus({ preventScroll: true });
+      document.querySelector(".game-result").scrollIntoView({ block: "start" }); // Only moves on small screens.
+    };
+    return [bar, h("div", { className: "sheet-body game" },
+      h("div", { className: "game-top small" }, h("span", {}, t("game.question"), " ", h("bdi", {}, `${at + 1}/${ROUND}`)), h("span", {}, t("game.score"), " ", h("bdi", {}, String(score)))),
+      h("div", { className: "game-track", "aria-hidden": "true" }, h("div", { style: `width:${((at + (picked ? 1 : 0)) / ROUND) * 100}%` })),
+      h("p", { className: "game-picture", "aria-hidden": "true" }, q.picture),
+      h("h3", { className: "game-name" }, words(q.name)),
+      h("ul", { className: "card game-list" }, q.ingredients.map((i) => h("li", {}, h("bdi", {}, words(i))))),
+      picked === null
+        ? [h("p", { className: "game-ask" }, t("game.ask")), h("div", { className: "game-answers" }, ["halal", "doubtful", "haram"].map((s) => h("button", { className: `answer answer-${s}`, onclick: () => answer(s) }, icon(s), t(`status.${s}`))))]
+        : [h("div", { className: "game-result", role: "status" }, seal(q.answer, "small"),
+            h("div", {}, h("strong", {}, t(right ? "game.right" : "game.wrong")), h("p", { className: `tone-${q.answer}` }, t("game.itIs"), " ", h("strong", {}, t(`status.${q.answer}`))))),
+          h("div", { className: "card" }, q.why.length ? q.why.map((w) => h("div", { className: "row top" }, h("span", { className: `dot dot-${w.level}` }, icon(w.level)), h("div", {}, h("strong", {}, h("bdi", {}, words(w.name))), h("p", { className: "small" }, t(w.reasonKey)))))
+            : h("p", { className: "row" }, t("summary.clean"))),
+          h("button", { className: "button wide game-next", onclick: () => { at++; picked = null; show(); } }, t(at === ROUND - 1 ? "game.finish" : "game.next"))])];
+  });
+}
+
 // ---------- History ----------
 
 let historyView = { favourites: false, query: "" };
@@ -509,6 +569,7 @@ function drawSettings() {
       picker(t("settings.language"), Object.entries(LANGUAGES), settings.language, (v) => { settings.language = v; saveSettings(); drawAll(); }),
       picker(t("settings.labels"), LABEL_LANGUAGES.map((l) => [l, languageName(l)]), settings.labelLanguage ?? settings.language, (v) => { settings.labelLanguage = v; saveSettings(); })),
     h("p", { className: "footnote" }, t("settings.labelsNote")),
+    section(null, h("button", { className: "row spread", onclick: openGame }, h("span", {}, t("game.title"), h("span", { className: "small block" }, t("game.about"))), icon("next"))),
     drawTheme(),
     section(t("family.title"), settings.profiles.map((p) => h("button", { className: "row spread", onclick: () => openProfile(p.id) },
       h("span", {}, h("bdi", {}, profileName(p)), h("span", { className: "small block" }, summary(p))), icon("next"))),

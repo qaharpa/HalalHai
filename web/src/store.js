@@ -23,6 +23,9 @@ export const settings = {
 };
 export const saveSettings = () => write("halalhai.settings", settings);
 
+/** The best score in the game, kept on this device. */
+export const best = { get: () => Math.min(10, Number(read("halalhai.best")) || 0), set: (n) => write("halalhai.best", n) };
+
 const LIMIT = 300;
 let records = read("halalhai.history");
 if (!Array.isArray(records)) records = [];

@@ -159,6 +159,24 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 .card .segmented { margin: .75rem; }
 .kind { margin-top: 1.5rem; }
 .kind .segmented { margin-top: 0; }
+.welcome .button + .button { margin-top: 0; }
+.game { text-align: center; }
+.game-top { display: flex; justify-content: space-between; }
+.game-track { height: .5rem; border-radius: 1rem; background: var(--field); overflow: hidden; margin-top: .4rem; }
+.game-track div { height: 100%; background: var(--switch); border-radius: 1rem; }
+.game-picture { font-size: 4.5rem; line-height: 1.2; margin-top: 1rem; }
+.game-name { font-size: 1.5rem; color: var(--ink); margin: .25rem 0 .75rem; }
+.game-score { font-size: 3rem; font-weight: 700; line-height: 1.2; }
+.game-list { list-style: none; padding: .75rem 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.game-list li { background: var(--field); border-radius: 999px; padding: .3rem .85rem; }
+.game-ask { font-weight: 600; margin: 1.25rem 0 .75rem; }
+.game-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.answer { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 5.5rem; padding: .5rem .25rem; border-radius: 1.25rem; color: #fff; font-weight: 600; text-align: center; }
+.answer .icon { width: 2rem; height: 2rem; stroke-width: 2.4; }
+.answer-halal { background: #1c7143; } .answer-doubtful { background: #9a5b00; } .answer-haram { background: #b3261e; }
+.game-result { display: flex; align-items: center; justify-content: center; gap: .85rem; margin: 1rem 0; text-align: start; }
+.game .row { text-align: start; }
+.game-next { margin-top: 1rem; position: sticky; bottom: 0; }
 .message { background: var(--card); margin: auto; width: min(22rem, calc(100% - 2rem)); border-radius: 1.5rem; padding: 1.5rem; }
 .message h2 { font-size: 1.15rem; margin-bottom: .4rem; }
 .message-actions { display: grid; gap: .6rem; margin-top: 1.25rem; }
@@ -171,5 +189,7 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 @keyframes turn { to { transform: rotate(1turn); } }
 .toast { position: fixed; inset: auto 0 6rem; margin: 0 auto; width: max-content; border: 0; background: #14161a; color: #fff; border-radius: 999px; padding: .6rem 1.2rem; }
 @media (min-width: 40rem) { .sheet { height: min(52rem, 92dvh); margin: auto; border-radius: 1.5rem; } }
-@media (max-height: 34rem) { .welcome .logo { width: 5rem; height: 5rem; } .welcome-body { gap: .5rem; } .tip, .controls p { display: none; } .shutter { width: 4rem; height: 4rem; } }
+@media (max-height: 34rem) { .welcome .logo { width: 5rem; height: 5rem; } .welcome-body { gap: .5rem; } .welcome .button { margin-top: .25rem; padding-block: .5rem; min-height: 2.75rem; } .tip, .controls p { display: none; } .shutter { width: 4rem; height: 4rem; } }
+@media (max-height: 42rem) { .welcome .logo { width: 6.5rem; height: 6.5rem; } .welcome { padding-block: calc(1rem + var(--top)) calc(1rem + var(--bottom)); } .welcome-body { gap: .6rem; } .welcome-by { padding-top: .75rem; } .game-picture { font-size: 3rem; margin-top: .4rem; } .game-name { font-size: 1.25rem; margin-bottom: .5rem; } .game-ask { margin: .75rem 0 .5rem; } .answer { min-height: 4.5rem; } }
+@media (max-height: 34rem) { .welcome .logo { width: 3.5rem; height: 3.5rem; } .welcome h1 { font-size: 2rem; } .welcome-body p { max-width: 34rem; font-size: 1rem; } .game-picture { display: none; } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.5s; } .switch::after { transition: none; } }

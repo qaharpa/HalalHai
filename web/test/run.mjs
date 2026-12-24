@@ -115,3 +115,23 @@ test("skin care", async () => {
   for (const c of JSON.parse(await readFile(join(here, "iphone-answers.json"))).slice(0, 81)) assert.equal(looksLikeBeauty(c.input.ingredients), false, c.input.ingredients);
   for (const text of ["Water, wine, glycerol, citric acid, xanthan gum, niacinamide, colour (E120), flavour", "Water, sugar, alcohol, glycerin, propylene glycol, titanium dioxide, vanilla extract", "Hydrolysed bovine collagen, hyaluronic acid, sodium hyaluronate, vitamin C, zinc oxide", "Sugar, glucose, gelatine, CI 14720, CI 42090, CI 19140", "Potatoes, oil, dimethylpolysiloxane, zinc oxide", "Vitamin C, gelatin, glycerin, magnesium stearate, silica, tocopherol"]) assert.equal(looksLikeBeauty(text), false, text);
 });
+
+test("the game", async () => {
+  await build({ entryPoints: [join(here, "../src/game.js")], bundle: true, format: "esm", outfile: join(out, "game.mjs") });
+  const { QUESTIONS, ROUND, newRound } = await import(join(out, "game.mjs"));
+  const strings = { ...JSON.parse(await readFile(join(here, "../../HalalLens/Resources/Strings.json"))), ...JSON.parse(await readFile(join(here, "../src/strings-web.json"))) };
+  const answers = QUESTIONS.map((q) => q.answer);
+  assert.deepEqual(answers, [...Array(13).fill("halal"), ...Array(12).fill("doubtful"), ...Array(10).fill("haram")]);
+  for (const q of QUESTIONS) {
+    for (const row of [q.name, ...q.ingredients]) for (const l of ["en", "ar", "ur", "fr"]) assert.ok(row[l], `${q.name.en} ${l}`);
+    assert.equal(q.why.length > 0, q.answer !== "halal", q.name.en);
+    if (q.answer !== "halal") assert.ok(q.why.every((w) => w.level === q.answer && strings[w.reasonKey]), q.name.en);
+  }
+  let last = [];
+  for (let i = 0; i < 200; i++) {
+    const round = newRound(last);
+    assert.equal(new Set(round).size, ROUND);
+    assert.equal(round.filter((q) => last.includes(q)).length, 0);
+    last = round;
+  }
+});

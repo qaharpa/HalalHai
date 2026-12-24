@@ -496,5 +496,125 @@
   "ar": "لم يراجع عالم قواعد الطعام لدينا بعد.",
   "ur": "ابھی کسی عالم نے کھانے کے ہمارے اصولوں کا جائزہ نہیں لیا۔",
   "fr": "Nos règles pour les aliments n’ont pas encore été vérifiées par un savant."
+ },
+ "game.title": {
+  "en": "Halal Hai? The Game",
+  "ar": "لعبة Halal Hai?‎",
+  "ur": "حلال ہے؟ گیم",
+  "fr": "Halal Hai? Le jeu"
+ },
+ "game.play": {
+  "en": "Play the game",
+  "ar": "العب اللعبة",
+  "ur": "گیم کھیلیں",
+  "fr": "Jouer"
+ },
+ "game.about": {
+  "en": "Can you spot what’s halal?",
+  "ar": "هل يمكنك معرفة الحلال؟",
+  "ur": "کیا آپ حلال پہچان سکتے ہیں؟",
+  "fr": "Saurez-vous repérer ce qui est halal ?"
+ },
+ "game.question": {
+  "en": "Food",
+  "ar": "الطعام",
+  "ur": "کھانا",
+  "fr": "Aliment"
+ },
+ "game.score": {
+  "en": "Score:",
+  "ar": "النقاط:",
+  "ur": "اسکور:",
+  "fr": "Score :"
+ },
+ "game.ask": {
+  "en": "What do you think?",
+  "ar": "ما رأيك؟",
+  "ur": "آپ کا کیا خیال ہے؟",
+  "fr": "Qu’en pensez-vous ?"
+ },
+ "game.right": {
+  "en": "Correct!",
+  "ar": "إجابة صحيحة!",
+  "ur": "صحیح جواب!",
+  "fr": "Bonne réponse !"
+ },
+ "game.wrong": {
+  "en": "Not quite.",
+  "ar": "ليست الإجابة الصحيحة.",
+  "ur": "یہ درست نہیں۔",
+  "fr": "Pas tout à fait."
+ },
+ "game.itIs": {
+  "en": "The answer is",
+  "ar": "الإجابة:",
+  "ur": "جواب ہے:",
+  "fr": "La réponse est :"
+ },
+ "game.next": {
+  "en": "Next food",
+  "ar": "الطعام التالي",
+  "ur": "اگلا کھانا",
+  "fr": "Aliment suivant"
+ },
+ "game.finish": {
+  "en": "See my score",
+  "ar": "عرض نتيجتي",
+  "ur": "میرا اسکور دیکھیں",
+  "fr": "Voir mon score"
+ },
+ "game.great": {
+  "en": "Amazing! You know your ingredients.",
+  "ar": "رائع! أنت تعرف المكونات جيداً.",
+  "ur": "زبردست! آپ اجزاء کو خوب پہچانتے ہیں۔",
+  "fr": "Bravo ! Vous connaissez bien les ingrédients."
+ },
+ "game.good": {
+  "en": "Well done! Keep practising.",
+  "ar": "أحسنت! واصل التدريب.",
+  "ur": "شاباش! مشق جاری رکھیں۔",
+  "fr": "Bien joué ! Continuez."
+ },
+ "game.learn": {
+  "en": "Good try! Play again and learn more.",
+  "ar": "محاولة جيدة! العب مرة أخرى وتعلّم المزيد.",
+  "ur": "اچھی کوشش! دوبارہ کھیلیں اور مزید سیکھیں۔",
+  "fr": "Bel essai ! Rejouez pour en apprendre plus."
+ },
+ "game.best": {
+  "en": "Best score:",
+  "ar": "أفضل نتيجة:",
+  "ur": "بہترین اسکور:",
+  "fr": "Meilleur score :"
+ },
+ "game.newBest": {
+  "en": "New best score!",
+  "ar": "أفضل نتيجة جديدة!",
+  "ur": "نیا بہترین اسکور!",
+  "fr": "Nouveau record !"
+ },
+ "game.again": {
+  "en": "Play again",
+  "ar": "العب مرة أخرى",
+  "ur": "دوبارہ کھیلیں",
+  "fr": "Rejouer"
+ },
+ "game.share": {
+  "en": "Challenge a friend",
+  "ar": "تحدَّ صديقاً",
+  "ur": "دوست کو چیلنج کریں",
+  "fr": "Défier un ami"
+ },
+ "game.shareText": {
+  "en": "I scored {score} in Halal Hai? The Game. Can you beat me?",
+  "ar": "حصلت على {score} في لعبة Halal Hai?‎. هل يمكنك التغلب عليّ؟",
+  "ur": "میں نے «حلال ہے؟» گیم میں {score} اسکور کیا۔ کیا آپ مجھے ہرا سکتے ہیں؟",
+  "fr": "J’ai obtenu {score} à Halal Hai? Le jeu. Pouvez-vous faire mieux ?"
+ },
+ "game.note": {
+  "en": "These are example foods. Real ones vary, so always check the label.",
+  "ar": "هذه أمثلة لأطعمة. تختلف المنتجات الحقيقية، فتحقق دائماً من الملصق.",
+  "ur": "یہ مثالی کھانے ہیں۔ اصل چیزیں مختلف ہو سکتی ہیں، اس لیے ہمیشہ لیبل دیکھیں۔",
+  "fr": "Ce sont des exemples. Les vrais produits varient, vérifiez toujours l’étiquette."
  }
 }
