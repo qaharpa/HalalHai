@@ -5,6 +5,9 @@ const code = String(config.counterCode ?? "").trim().toLowerCase();
 export const countsVisitors = /^[a-z0-9][a-z0-9-]{0,49}$/.test(code);
 const HOST = `https://${code}.goatcounter.com`;
 const PERSON = "new-person", FLAG = "halalhai.counted";
+// GoatCounter keeps each answer for hours, even "nothing yet". Asking from a fixed date before the
+// launch avoids the empty answer it saved on the first day.
+const START = "2026-12-01";
 
 async function record(params) {
   try {
@@ -34,7 +37,7 @@ export function peopleCount() {
   if (!countsVisitors) return Promise.resolve(null);
   total ??= (async () => {
     try {
-      const response = await fetch(`${HOST}/counter/${PERSON}.json`, { credentials: "omit" });
+      const response = await fetch(`${HOST}/counter/${PERSON}.json?start=${START}`, { credentials: "omit", cache: "no-store" });
       if (!response.ok) throw new Error("unavailable");
       // The number arrives as text with separators, such as "1 234".
       return Number(String((await response.json()).count).replace(/\D/g, "")) || null;
