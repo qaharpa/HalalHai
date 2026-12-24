@@ -96,10 +96,10 @@
   "fr": "Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil. Sur Android, ouvrez le menu du navigateur et touchez Installer ou Ajouter à l’écran d’accueil."
  },
  "settings.privacy": {
-  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts. Your location is only used in Nearby, and goes to the maps app you open.",
-  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts. يُستخدم موقعك فقط في صفحة «بالقرب»، ويُرسل إلى تطبيق الخرائط الذي تفتحه.",
-  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔ آپ کی لوکیشن صرف ”قریب“ میں استعمال ہوتی ہے اور اسی نقشہ ایپ کو جاتی ہے جو آپ کھولیں۔",
-  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts. Votre position sert uniquement dans À proximité et n’est transmise qu’à l’appli de cartes que vous ouvrez."
+  "en": "Photos are checked on your device and never uploaded. Your history stays in this browser. Barcode numbers and product categories are sent to Open Food Facts. Your location is only used in Nearby, and goes to the maps app you open. If you search for a place by name, your rough position (to about 1 km) goes to BigDataCloud to find your suburb.",
+  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. يبقى سجلك في هذا المتصفح. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts. يُستخدم موقعك فقط في صفحة «بالقرب»، ويُرسل إلى تطبيق الخرائط الذي تفتحه. إذا بحثت عن مكان باسمه، يُرسل موقعك التقريبي (بدقة نحو 1 كم) إلى BigDataCloud لمعرفة الحي.",
+  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ آپ کا ریکارڈ اسی براؤزر میں رہتا ہے۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو بھیجے جاتے ہیں۔ آپ کی لوکیشن صرف ”قریب“ میں استعمال ہوتی ہے اور اسی نقشہ ایپ کو جاتی ہے جو آپ کھولیں۔ نام سے جگہ تلاش کرنے پر آپ کی تقریباً لوکیشن (لگ بھگ 1 کلومیٹر تک) علاقہ معلوم کرنے کے لیے BigDataCloud کو جاتی ہے۔",
+  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Votre historique reste dans ce navigateur. Les codes-barres et catégories sont envoyés à Open Food Facts. Votre position sert uniquement dans À proximité et n’est transmise qu’à l’appli de cartes que vous ouvrez. Si vous cherchez un lieu par son nom, votre position approximative (à environ 1 km) est envoyée à BigDataCloud pour trouver votre quartier."
  },
  "history.none": {
   "en": "Nothing matches your search.",

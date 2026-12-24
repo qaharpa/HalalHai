@@ -360,25 +360,51 @@ function toast(text) {
 
 // ---------- Nearby ----------
 
-const nearby = { kind: "restaurants", place: "", state: "idle", here: null };
+const nearby = { kind: "restaurants", place: "", state: "idle", here: null, suburb: null, suburbFor: null };
 
 /** Finds where the person is, so the maps search around them and not in the middle of the nearest city. */
 function locate() {
   if (nearby.state === "locating") return;
   if (!navigator.geolocation) { nearby.state = "failed"; return; }
   if (nearby.state !== "found") nearby.state = "locating";
-  const done = (state, here) => { nearby.state = state; nearby.here = here; if (tab === "nearby") nearby.refresh?.(); };
+  const done = (state, here) => { nearby.state = state; nearby.here = here; if (nearby.place.trim()) findSuburb(); if (tab === "nearby") nearby.refresh?.(); };
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => done("found", `${coords.latitude.toFixed(4)},${coords.longitude.toFixed(4)}`),
     () => done("failed", null),
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
 }
 
+/**
+ * The Google Maps app ignores the position in a link, so a search by name needs the suburb in words.
+ * Only a rough position, to about a kilometre, is sent to look it up, and only once a name is typed.
+ */
+async function findSuburb() {
+  const rough = nearby.here?.split(",").map((n) => Number(n).toFixed(2)).join(",");
+  if (!rough || nearby.suburbFor === rough) return;
+  nearby.suburbFor = rough;
+  nearby.suburb = null;
+  const [latitude, longitude] = rough.split(",");
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 6000);
+  try {
+    const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${new URLSearchParams({ latitude, longitude, localityLanguage: "en" })}`, { credentials: "omit", signal: abort.signal });
+    if (!response.ok) throw new Error("unavailable");
+    const place = await response.json();
+    const name = [place.locality || place.city, place.principalSubdivision || place.countryName].filter(Boolean).join(", ");
+    if (nearby.suburbFor === rough) nearby.suburb = name.slice(0, 120) || null;
+  } catch {
+    if (nearby.suburbFor === rough) nearby.suburbFor = null; // Search without it, and try again next time.
+  } finally {
+    clearTimeout(timer);
+  }
+  if (tab === "nearby") nearby.refresh?.();
+}
+
 function mapLinks() {
   const words = { restaurants: "halal restaurant", shops: "halal butcher" }[nearby.kind], place = nearby.place.trim();
   if (!place && !nearby.here) return null;
   // What's typed can be a place's name or a suburb, so it is added to the search as it is.
-  const query = encodeURIComponent(place ? `${words} ${place}` : words);
+  const query = encodeURIComponent(!place ? words : nearby.suburb ? `${words} ${place} near ${nearby.suburb}` : `${words} ${place}`);
   if (!nearby.here) return { apple: `https://maps.apple.com/search?query=${query}`, google: `https://www.google.com/maps/search/?api=1&query=${query}` };
   // A wide screen fits the same area when zoomed in further, which spreads the pins out.
   const zoom = innerWidth > 800 ? 15 : 14;
@@ -403,7 +429,7 @@ function drawNearby() {
   screen.className = "page";
   screen.replaceChildren(h("h1", {}, t("near.title")),
     segmented([["restaurants", t("near.restaurants")], ["shops", t("near.shops")]], nearby.kind, (kind) => { nearby.kind = kind; drawNearby(); }),
-    h("input", { type: "search", className: "search", placeholder: t(searchKey), "aria-label": t(searchKey), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; nearby.refresh(); } }),
+    h("input", { type: "search", className: "search", placeholder: t(searchKey), "aria-label": t(searchKey), value: nearby.place, ...typed, enterKeyHint: "done", oninput: (e) => { nearby.place = e.target.value; nearby.refresh(); if (nearby.place.trim().length >= 2) findSuburb(); } }),
     status,
     h("div", { className: "stack" }, google, apple),
     h("div", { className: "card" }, h("div", { className: "row top" }, h("span", { className: "tone-doubtful" }, icon("warning")), h("p", {}, t("near.note")))));
