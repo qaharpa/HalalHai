@@ -635,7 +635,9 @@
   "ur": "پروڈکٹ کی معلومات Open Food Facts سے ہیں، جو رضاکاروں کا مفت ڈیٹا بیس ہے، اوپن ڈیٹا بیس لائسنس کے تحت۔",
   "fr": "Les données viennent d’Open Food Facts, une base gratuite faite par des bénévoles, sous licence Open Database."
  },
- "settings.privacy": {
+ "settings.privacyPage": {"en": "Privacy policy", "ar": "سياسة الخصوصية", "ur": "رازداری کی پالیسی", "fr": "Politique de confidentialité"},
+  "settings.support": {"en": "Help and contact", "ar": "المساعدة والتواصل", "ur": "مدد اور رابطہ", "fr": "Aide et contact"},
+  "settings.privacy": {
   "en": "Photos are checked on your phone and never uploaded. Barcode numbers and product categories are sent to Open Food Facts. The Nearby tab sends the map area to Apple Maps.",
   "ar": "تُفحص الصور على هاتفك ولا تُرفع أبداً. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts، وترسل صفحة «بالقرب» منطقة الخريطة إلى خرائط Apple.",
   "ur": "تصاویر آپ کے فون پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو، اور ”قریب“ ٹیب نقشے کا علاقہ Apple Maps کو بھیجتا ہے۔",

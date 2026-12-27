@@ -55,7 +55,6 @@ If you get a Mac later, open `HalalLens.xcodeproj` in Xcode 26 or later instead.
 ## Before you put it on the App Store
 
 - **Have the rules reviewed.** Ask a halal authority or qualified scholar to check `HalalLens/Core/IngredientRules.swift`, and have fluent speakers check the Arabic, Urdu and French in `HalalLens/Resources/Strings.json`.
-- **Add your contact email** in `HalalLens/App/AppConfig.swift`. Open Food Facts asks for it.
 - **Check the name.** App Store names must be unique, so "Halal Hai?" may be taken. Keep the question mark: without it, the name says "it is halal".
 - **Prepare the listing:** screenshots, description, a support web page and a privacy policy web page.
 - **Test with TestFlight** on real packs, then choose that build on the app's page in App Store Connect and press **Add for Review**.

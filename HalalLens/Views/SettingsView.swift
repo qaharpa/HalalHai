@@ -43,6 +43,8 @@ struct SettingsView: View {
                         Text(settings.t("settings.privacy"))
                         Text(settings.t("settings.data"))
                         Link("Open Food Facts", destination: AppConfig.productDatabase)
+                        Link(settings.t("settings.privacyPage"), destination: AppConfig.privacyPage)
+                        Link(settings.t("settings.support"), destination: AppConfig.supportPage)
                     }
                     .font(.subheadline)
                 }
