@@ -1,0 +1,1130 @@
+[
+ {
+  "picture": "🧆",
+  "name": {
+   "en": "Hummus",
+   "ar": "حمص بالطحينة",
+   "ur": "حمص",
+   "fr": "Houmous"
+  },
+  "ingredients": [
+   {
+    "en": "Chickpeas",
+    "ar": "حمص",
+    "ur": "چنے",
+    "fr": "Pois chiches"
+   },
+   {
+    "en": "Tahini",
+    "ar": "طحينة",
+    "ur": "تل کا پیسٹ",
+    "fr": "Tahini"
+   },
+   {
+    "en": "Olive oil",
+    "ar": "زيت الزيتون",
+    "ur": "زیتون کا تیل",
+    "fr": "Huile d’olive"
+   },
+   {
+    "en": "Lemon juice",
+    "ar": "عصير الليمون",
+    "ur": "لیموں کا رس",
+    "fr": "Jus de citron"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🌴",
+  "name": {
+   "en": "Stuffed dates",
+   "ar": "تمر محشو",
+   "ur": "بھری ہوئی کھجوریں",
+   "fr": "Dattes fourrées"
+  },
+  "ingredients": [
+   {
+    "en": "Dates",
+    "ar": "تمر",
+    "ur": "کھجور",
+    "fr": "Dattes"
+   },
+   {
+    "en": "Peanuts",
+    "ar": "فول سوداني",
+    "ur": "مونگ پھلی",
+    "fr": "Cacahuètes"
+   },
+   {
+    "en": "Honey",
+    "ar": "عسل",
+    "ur": "شہد",
+    "fr": "Miel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🥣",
+  "name": {
+   "en": "Porridge",
+   "ar": "عصيدة الشوفان",
+   "ur": "دلیہ",
+   "fr": "Porridge"
+  },
+  "ingredients": [
+   {
+    "en": "Oats",
+    "ar": "شوفان",
+    "ur": "جئی",
+    "fr": "Flocons d’avoine"
+   },
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Honey",
+    "ar": "عسل",
+    "ur": "شہد",
+    "fr": "Miel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🥔",
+  "name": {
+   "en": "Potato chips",
+   "ar": "رقائق البطاطس",
+   "ur": "آلو کے چپس",
+   "fr": "Chips"
+  },
+  "ingredients": [
+   {
+    "en": "Potatoes",
+    "ar": "بطاطس",
+    "ur": "آلو",
+    "fr": "Pommes de terre"
+   },
+   {
+    "en": "Vegetable oil",
+    "ar": "زيت نباتي",
+    "ur": "سبزیوں کا تیل",
+    "fr": "Huile végétale"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🥭",
+  "name": {
+   "en": "Mango lassi",
+   "ar": "لاسي المانجو",
+   "ur": "مینگو لسی",
+   "fr": "Lassi à la mangue"
+  },
+  "ingredients": [
+   {
+    "en": "Mango",
+    "ar": "مانجو",
+    "ur": "آم",
+    "fr": "Mangue"
+   },
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🫓",
+  "name": {
+   "en": "Flatbread",
+   "ar": "خبز",
+   "ur": "نان",
+   "fr": "Pain plat"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Yeast",
+    "ar": "خميرة",
+    "ur": "خمیر",
+    "fr": "Levure"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍲",
+  "name": {
+   "en": "Lentil soup",
+   "ar": "شوربة العدس",
+   "ur": "دال",
+   "fr": "Soupe de lentilles"
+  },
+  "ingredients": [
+   {
+    "en": "Lentils",
+    "ar": "عدس",
+    "ur": "دال",
+    "fr": "Lentilles"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Spices",
+    "ar": "توابل",
+    "ur": "مسالے",
+    "fr": "Épices"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍚",
+  "name": {
+   "en": "Rice pudding",
+   "ar": "أرز بالحليب",
+   "ur": "کھیر",
+   "fr": "Riz au lait"
+  },
+  "ingredients": [
+   {
+    "en": "Rice",
+    "ar": "أرز",
+    "ur": "چاول",
+    "fr": "Riz"
+   },
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍿",
+  "name": {
+   "en": "Popcorn",
+   "ar": "فشار",
+   "ur": "پاپ کارن",
+   "fr": "Pop-corn"
+  },
+  "ingredients": [
+   {
+    "en": "Corn",
+    "ar": "ذرة",
+    "ur": "مکئی",
+    "fr": "Maïs"
+   },
+   {
+    "en": "Vegetable oil",
+    "ar": "زيت نباتي",
+    "ur": "سبزیوں کا تیل",
+    "fr": "Huile végétale"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍋",
+  "name": {
+   "en": "Lemonade",
+   "ar": "عصير ليمون",
+   "ur": "لیموں پانی",
+   "fr": "Citronnade"
+  },
+  "ingredients": [
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Lemon juice",
+    "ar": "عصير الليمون",
+    "ur": "لیموں کا رس",
+    "fr": "Jus de citron"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍗",
+  "name": {
+   "en": "Halal chicken nuggets",
+   "ar": "ناجتس دجاج حلال",
+   "ur": "حلال چکن نگٹس",
+   "fr": "Nuggets de poulet halal"
+  },
+  "ingredients": [
+   {
+    "en": "Halal chicken",
+    "ar": "دجاج حلال",
+    "ur": "حلال مرغی",
+    "fr": "Poulet halal"
+   },
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Vegetable oil",
+    "ar": "زيت نباتي",
+    "ur": "سبزیوں کا تیل",
+    "fr": "Huile végétale"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍳",
+  "name": {
+   "en": "Omelette",
+   "ar": "عجة البيض",
+   "ur": "آملیٹ",
+   "fr": "Omelette"
+  },
+  "ingredients": [
+   {
+    "en": "Eggs",
+    "ar": "بيض",
+    "ur": "انڈے",
+    "fr": "Œufs"
+   },
+   {
+    "en": "Butter",
+    "ar": "زبدة",
+    "ur": "مکھن",
+    "fr": "Beurre"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🥜",
+  "name": {
+   "en": "Peanut butter",
+   "ar": "زبدة الفول السوداني",
+   "ur": "مونگ پھلی کا مکھن",
+   "fr": "Beurre de cacahuète"
+  },
+  "ingredients": [
+   {
+    "en": "Peanuts",
+    "ar": "فول سوداني",
+    "ur": "مونگ پھلی",
+    "fr": "Cacahuètes"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "halal"
+ },
+ {
+  "picture": "🍬",
+  "name": {
+   "en": "Gummy lollies",
+   "ar": "حلوى هلامية",
+   "ur": "جیلی والی ٹافیاں",
+   "fr": "Bonbons gélifiés"
+  },
+  "ingredients": [
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Gelatine",
+    "ar": "جيلاتين",
+    "ur": "جیلاٹن",
+    "fr": "Gélatine"
+   },
+   {
+    "en": "Fruit juice",
+    "ar": "عصير فواكه",
+    "ur": "پھلوں کا رس",
+    "fr": "Jus de fruits"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "☁️",
+  "name": {
+   "en": "Marshmallows",
+   "ar": "مارشميلو",
+   "ur": "مارش میلو",
+   "fr": "Guimauves"
+  },
+  "ingredients": [
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Gelatine",
+    "ar": "جيلاتين",
+    "ur": "جیلاٹن",
+    "fr": "Gélatine"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍨",
+  "name": {
+   "en": "Ice cream",
+   "ar": "آيس كريم",
+   "ur": "آئس کریم",
+   "fr": "Crème glacée"
+  },
+  "ingredients": [
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Emulsifier (E471)",
+    "ar": "مستحلب (E471)",
+    "ur": "ایملسیفائر (E471)",
+    "fr": "Émulsifiant (E471)"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍭",
+  "name": {
+   "en": "Red lollipop",
+   "ar": "مصاصة حمراء",
+   "ur": "سرخ لالی پاپ",
+   "fr": "Sucette rouge"
+  },
+  "ingredients": [
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Carmine (E120)",
+    "ar": "كارمين (E120)",
+    "ur": "کارمین (E120)",
+    "fr": "Carmin (E120)"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍞",
+  "name": {
+   "en": "Sliced bread",
+   "ar": "خبز مقطع",
+   "ur": "ڈبل روٹی",
+   "fr": "Pain de mie"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Yeast",
+    "ar": "خميرة",
+    "ur": "خمیر",
+    "fr": "Levure"
+   },
+   {
+    "en": "L-cysteine (E920)",
+    "ar": "سيستين (E920)",
+    "ur": "ایل سسٹین (E920)",
+    "fr": "L-cystéine (E920)"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🥧",
+  "name": {
+   "en": "Beef pie",
+   "ar": "فطيرة لحم البقر",
+   "ur": "بیف پائی",
+   "fr": "Tourte au bœuf"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Beef",
+    "ar": "لحم بقر",
+    "ur": "گائے کا گوشت",
+    "fr": "Bœuf"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍜",
+  "name": {
+   "en": "Chicken noodles",
+   "ar": "نودلز بالدجاج",
+   "ur": "چکن نوڈلز",
+   "fr": "Nouilles au poulet"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Chicken",
+    "ar": "دجاج",
+    "ur": "مرغی",
+    "fr": "Poulet"
+   },
+   {
+    "en": "Spices",
+    "ar": "توابل",
+    "ur": "مسالے",
+    "fr": "Épices"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍪",
+  "name": {
+   "en": "Vanilla biscuits",
+   "ar": "بسكويت بالفانيليا",
+   "ur": "ونیلا بسکٹ",
+   "fr": "Biscuits à la vanille"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Butter",
+    "ar": "زبدة",
+    "ur": "مکھن",
+    "fr": "Beurre"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Vanilla extract",
+    "ar": "خلاصة الفانيليا",
+    "ur": "ونیلا ایکسٹریکٹ",
+    "fr": "Extrait de vanille"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍫",
+  "name": {
+   "en": "Shiny chocolates",
+   "ar": "شوكولاتة لامعة",
+   "ur": "چمکدار چاکلیٹ",
+   "fr": "Chocolats brillants"
+  },
+  "ingredients": [
+   {
+    "en": "Cocoa",
+    "ar": "كاكاو",
+    "ur": "کوکو",
+    "fr": "Cacao"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Shellac (E904)",
+    "ar": "شيلاك (E904)",
+    "ur": "شیلاک (E904)",
+    "fr": "Gomme-laque (E904)"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🧀",
+  "name": {
+   "en": "Cheese",
+   "ar": "جبن",
+   "ur": "پنیر",
+   "fr": "Fromage"
+  },
+  "ingredients": [
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Rennet",
+    "ar": "منفحة",
+    "ur": "رینٹ",
+    "fr": "Présure"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍟",
+  "name": {
+   "en": "Hot chips",
+   "ar": "بطاطس مقلية",
+   "ur": "فرنچ فرائز",
+   "fr": "Frites"
+  },
+  "ingredients": [
+   {
+    "en": "Potatoes",
+    "ar": "بطاطس",
+    "ur": "آلو",
+    "fr": "Pommes de terre"
+   },
+   {
+    "en": "Animal fat",
+    "ar": "دهن حيواني",
+    "ur": "حیوانی چربی",
+    "fr": "Graisse animale"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍰",
+  "name": {
+   "en": "Soft cake",
+   "ar": "كعكة طرية",
+   "ur": "نرم کیک",
+   "fr": "Gâteau moelleux"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Eggs",
+    "ar": "بيض",
+    "ur": "انڈے",
+    "fr": "Œufs"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Glycerine (E422)",
+    "ar": "جلسرين (E422)",
+    "ur": "گلیسرین (E422)",
+    "fr": "Glycérine (E422)"
+   }
+  ],
+  "answer": "doubtful"
+ },
+ {
+  "picture": "🍕",
+  "name": {
+   "en": "Pepperoni pizza",
+   "ar": "بيتزا ببروني",
+   "ur": "پیپرونی پیزا",
+   "fr": "Pizza au pepperoni"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Tomatoes",
+    "ar": "طماطم",
+    "ur": "ٹماٹر",
+    "fr": "Tomates"
+   },
+   {
+    "en": "Pepperoni (pork)",
+    "ar": "ببروني (خنزير)",
+    "ur": "پیپرونی (خنزیر کا گوشت)",
+    "fr": "Pepperoni (porc)"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🥓",
+  "name": {
+   "en": "Breakfast roll",
+   "ar": "ساندويتش الفطور",
+   "ur": "ناشتے کا رول",
+   "fr": "Petit pain du matin"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Eggs",
+    "ar": "بيض",
+    "ur": "انڈے",
+    "fr": "Œufs"
+   },
+   {
+    "en": "Bacon (pork)",
+    "ar": "بيكون (خنزير)",
+    "ur": "بیکن (خنزیر کا گوشت)",
+    "fr": "Bacon (porc)"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🥪",
+  "name": {
+   "en": "Lunch sandwich",
+   "ar": "ساندويتش الغداء",
+   "ur": "لنچ سینڈوچ",
+   "fr": "Sandwich du midi"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Butter",
+    "ar": "زبدة",
+    "ur": "مکھن",
+    "fr": "Beurre"
+   },
+   {
+    "en": "Ham (pork)",
+    "ar": "لحم خنزير مدخن",
+    "ur": "ہیم (خنزیر کا گوشت)",
+    "fr": "Jambon (porc)"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🥐",
+  "name": {
+   "en": "Flaky pastry",
+   "ar": "معجنات هشة",
+   "ur": "خستہ پیسٹری",
+   "fr": "Pâte feuilletée"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Water",
+    "ar": "ماء",
+    "ur": "پانی",
+    "fr": "Eau"
+   },
+   {
+    "en": "Lard",
+    "ar": "شحم الخنزير",
+    "ur": "خنزیر کی چربی",
+    "fr": "Saindoux"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🍝",
+  "name": {
+   "en": "Pasta sauce",
+   "ar": "صلصة المعكرونة",
+   "ur": "پاستا ساس",
+   "fr": "Sauce pour pâtes"
+  },
+  "ingredients": [
+   {
+    "en": "Tomatoes",
+    "ar": "طماطم",
+    "ur": "ٹماٹر",
+    "fr": "Tomates"
+   },
+   {
+    "en": "Olive oil",
+    "ar": "زيت الزيتون",
+    "ur": "زیتون کا تیل",
+    "fr": "Huile d’olive"
+   },
+   {
+    "en": "Wine",
+    "ar": "نبيذ",
+    "ur": "شراب (وائن)",
+    "fr": "Vin"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🍮",
+  "name": {
+   "en": "Coffee dessert",
+   "ar": "حلوى القهوة",
+   "ur": "کافی میٹھا",
+   "fr": "Dessert au café"
+  },
+  "ingredients": [
+   {
+    "en": "Milk",
+    "ar": "حليب",
+    "ur": "دودھ",
+    "fr": "Lait"
+   },
+   {
+    "en": "Cocoa",
+    "ar": "كاكاو",
+    "ur": "کوکو",
+    "fr": "Cacao"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Rum",
+    "ar": "مشروب الروم الكحولي",
+    "ur": "رم (شراب)",
+    "fr": "Rhum"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🐟",
+  "name": {
+   "en": "Battered fish",
+   "ar": "سمك مقلي بالعجين",
+   "ur": "تلی ہوئی مچھلی",
+   "fr": "Poisson en beignet"
+  },
+  "ingredients": [
+   {
+    "en": "Fish",
+    "ar": "سمك",
+    "ur": "مچھلی",
+    "fr": "Poisson"
+   },
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Beer",
+    "ar": "بيرة",
+    "ur": "بیئر",
+    "fr": "Bière"
+   },
+   {
+    "en": "Vegetable oil",
+    "ar": "زيت نباتي",
+    "ur": "سبزیوں کا تیل",
+    "fr": "Huile végétale"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🍧",
+  "name": {
+   "en": "Fruit jelly",
+   "ar": "جيلي الفواكه",
+   "ur": "فروٹ جیلی",
+   "fr": "Gelée de fruits"
+  },
+  "ingredients": [
+   {
+    "en": "Fruit juice",
+    "ar": "عصير فواكه",
+    "ur": "پھلوں کا رس",
+    "fr": "Jus de fruits"
+   },
+   {
+    "en": "Sugar",
+    "ar": "سكر",
+    "ur": "چینی",
+    "fr": "Sucre"
+   },
+   {
+    "en": "Pork gelatine",
+    "ar": "جيلاتين خنزير",
+    "ur": "خنزیر کی جیلاٹن",
+    "fr": "Gélatine de porc"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🌭",
+  "name": {
+   "en": "Hot dog",
+   "ar": "نقانق",
+   "ur": "ہاٹ ڈاگ",
+   "fr": "Hot-dog"
+  },
+  "ingredients": [
+   {
+    "en": "Wheat flour",
+    "ar": "دقيق القمح",
+    "ur": "گندم کا آٹا",
+    "fr": "Farine de blé"
+   },
+   {
+    "en": "Pork",
+    "ar": "لحم خنزير",
+    "ur": "خنزیر کا گوشت",
+    "fr": "Porc"
+   },
+   {
+    "en": "Spices",
+    "ar": "توابل",
+    "ur": "مسالے",
+    "fr": "Épices"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "haram"
+ },
+ {
+  "picture": "🍖",
+  "name": {
+   "en": "Black pudding",
+   "ar": "نقانق الدم",
+   "ur": "خون کا ساسیج",
+   "fr": "Boudin noir"
+  },
+  "ingredients": [
+   {
+    "en": "Oats",
+    "ar": "شوفان",
+    "ur": "جئی",
+    "fr": "Flocons d’avoine"
+   },
+   {
+    "en": "Blood",
+    "ar": "دم",
+    "ur": "خون",
+    "fr": "Sang"
+   },
+   {
+    "en": "Salt",
+    "ar": "ملح",
+    "ur": "نمک",
+    "fr": "Sel"
+   }
+  ],
+  "answer": "haram"
+ }
+]
