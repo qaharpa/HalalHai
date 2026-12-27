@@ -20,10 +20,20 @@ struct NearbyView: View {
             }
             .navigationTitle(settings.t("near.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $placeName, prompt: settings.t("near.search"))
+            .searchable(text: $placeName, prompt: settings.t(kind.searchKey))
+            .autocorrectionDisabled()
             .onSubmit(of: .search) { search(named: placeName) }
         }
         .onAppear { finder.locate() }
+        #if DEBUG
+        .task {
+            // Used by the cloud build to photograph a search.
+            guard let words = UserDefaults.standard.string(forKey: "demoSearch") else { return }
+            try? await Task.sleep(for: .seconds(6))
+            placeName = words
+            search(named: words)
+        }
+        #endif
         .onChange(of: finder.location) { _, location in
             guard let location, !hasLocated else { return }
             hasLocated = true
@@ -84,6 +94,10 @@ struct NearbyView: View {
                     case .loaded where finder.places.isEmpty: Text(settings.t("near.none"))
                     default: EmptyView()
                     }
+                    if finder.state != .idle, finder.state != .loading,
+                       let google = finder.googleMaps(kind, typed: placeName.trimmingCharacters(in: .whitespacesAndNewlines)) {
+                        Link(destination: google) { Label(settings.t("near.google"), systemImage: "arrow.up.right.square") }
+                    }
                     ForEach(finder.places) { place in
                         row(place)
                             .id(place.id)
@@ -123,6 +137,6 @@ struct NearbyView: View {
     private func search(named name: String) {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !name.isEmpty { camera = .automatic } // Lets the map frame the new results.
-        finder.search(kind, region: visibleRegion, placeName: name)
+        finder.search(kind, region: visibleRegion, typed: name)
     }
 }

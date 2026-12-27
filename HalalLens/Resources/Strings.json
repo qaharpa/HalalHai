@@ -678,10 +678,10 @@
   "fr": "Boucheries et magasins"
  },
  "near.search": {
-  "en": "Suburb or city",
-  "ar": "الحي أو المدينة",
-  "ur": "علاقہ یا شہر",
-  "fr": "Quartier ou ville"
+  "en": "Restaurant name or suburb",
+  "ar": "اسم المطعم أو الحي",
+  "ur": "ریستوران کا نام یا علاقہ",
+  "fr": "Nom du restaurant ou quartier"
  },
  "near.searchArea": {
   "en": "Search this area",
@@ -690,10 +690,10 @@
   "fr": "Rechercher ici"
  },
  "near.none": {
-  "en": "No places found here. Move the map or search for a city.",
-  "ar": "لم نجد أماكن هنا. حرّك الخريطة أو ابحث عن مدينة.",
-  "ur": "یہاں کوئی جگہ نہیں ملی۔ نقشہ ہلائیں یا شہر تلاش کریں۔",
-  "fr": "Aucun lieu trouvé ici. Déplacez la carte ou cherchez une ville."
+  "en": "No places found. Try another name or suburb, or move the map.",
+  "ar": "لم نجد أماكن. جرّب اسماً أو حياً آخر، أو حرّك الخريطة.",
+  "ur": "کوئی جگہ نہیں ملی۔ کوئی اور نام یا علاقہ لکھیں، یا نقشہ ہلائیں۔",
+  "fr": "Aucun lieu trouvé. Essayez un autre nom ou quartier, ou déplacez la carte."
  },
  "near.error": {
   "en": "Places couldn’t be loaded. Check your connection and try again.",
@@ -708,10 +708,10 @@
   "fr": "La localisation est désactivée. Cherchez une ville, ou autorisez-la dans Réglages."
  },
  "near.note": {
-  "en": "These are Apple Maps matches for “halal”, not places we’ve checked. Ask to see the halal certificate.",
-  "ar": "هذه نتائج خرائط Apple لكلمة «حلال»، ولم نتحقق منها. اطلب رؤية شهادة الحلال.",
-  "ur": "یہ Apple Maps پر ”حلال“ کے نتائج ہیں، ہم نے ان کی جانچ نہیں کی۔ حلال سند دکھانے کو کہیں۔",
-  "fr": "Ce sont des résultats Apple Plans pour « halal », non vérifiés. Demandez à voir le certificat halal."
+  "en": "These are Apple Maps results, not places we’ve checked. Searching by name can also show places that aren’t halal. Ask to see the halal certificate.",
+  "ar": "هذه نتائج من خرائط Apple ولم نتحقق منها. وقد يُظهر البحث بالاسم أماكن غير حلال أيضاً. اطلب رؤية شهادة الحلال.",
+  "ur": "یہ Apple Maps کے نتائج ہیں، ہم نے ان کی جانچ نہیں کی۔ نام سے تلاش کرنے پر ایسی جگہیں بھی آ سکتی ہیں جو حلال نہیں۔ حلال سند دکھانے کو کہیں۔",
+  "fr": "Ce sont des résultats Apple Plans, que nous n’avons pas vérifiés. Une recherche par nom peut aussi montrer des lieux non halal. Demandez à voir le certificat halal."
  },
  "near.directions": {
   "en": "Directions",
@@ -1012,5 +1012,17 @@
   "ar": "الرئيسية",
   "ur": "ہوم",
   "fr": "Accueil"
+ },
+ "near.searchShops": {
+  "en": "Shop name or suburb",
+  "ar": "اسم المتجر أو الحي",
+  "ur": "دکان کا نام یا علاقہ",
+  "fr": "Nom du magasin ou quartier"
+ },
+ "near.google": {
+  "en": "Open in Google Maps",
+  "ar": "فتح في خرائط Google",
+  "ur": "Google Maps میں کھولیں",
+  "fr": "Ouvrir dans Google Maps"
  }
 }

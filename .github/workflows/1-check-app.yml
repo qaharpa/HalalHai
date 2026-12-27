@@ -36,13 +36,16 @@ jobs:
           shot() {
             name=$1; shift
             xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -AppleLocale en_AU "$@"
-            sleep 12
+            sleep 14
             xcrun simctl io "$DEVICE" screenshot "screenshots/$name.png"
           }
           shot 0-home -startTab 4
           shot 0-home-urdu -startTab 4 -language ur
           shot 0-game -startTab 4 -demoGame YES
           shot 0-game-urdu -startTab 4 -demoGame YES -language ur
+          shot 0-near-name -startTab 1 -demoSearch "El Jannah"
+          shot 0-near-suburb -startTab 1 -demoSearch Lakemba
+          shot 0-near-urdu -startTab 1 -language ur
           shot 1-scan -startTab 0
           shot 2-nearby -startTab 1
           shot 3-history -startTab 2
@@ -59,7 +62,7 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot screenshots/11-home-screen.png
       - name: Put small copies of the new screens in the log
         run: |
-          for f in screenshots/0-*.png; do
+          for f in screenshots/0-near*.png screenshots/0-game-urdu.png; do
             sips -Z 1000 -s format jpeg -s formatOptions 50 "$f" --out /tmp/small.jpg > /dev/null
             echo "PIC $(basename "$f" .png) $(base64 -i /tmp/small.jpg | tr -d '\n')"
           done
