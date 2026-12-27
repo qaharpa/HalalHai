@@ -21,6 +21,12 @@ test("same answers as the iPhone app", async () => {
   }
 });
 
+test("Open Food Facts marks make no difference", () => {
+  assert.equal(engine.withoutMarks("Nuts (_Peanuts_ 22%), _Soy_ Protein, _milk_powder"), "Nuts (Peanuts 22%), Soy Protein, milk powder");
+  const ask = (ingredients) => engine.analyze({ source: "label", ingredients, readable: true, languageSupported: true });
+  for (const text of ["sugar, _fish_ gelatine", "sugar, _pork_ gelatine", "free from _pork_, sugar", "_milk_, _wine_ vinegar", "_wheat_ flour, _beer_"]) assert.deepEqual(ask(text), ask(text.replaceAll("_", "")), text);
+});
+
 test("barcodes and QR codes", () => {
   const p = engine.parseCode;
   assert.deepEqual(p("9300675024235"), { product: "9300675024235" });

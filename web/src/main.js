@@ -1,4 +1,4 @@
-import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS } from "./engine.js";
+import { analyze, dietAlerts, parseCode, looksLikeIngredients, letterCount, NEEDS, withoutMarks } from "./engine.js";
 import { analyzeBeauty, looksLikeBeauty } from "./beauty.js";
 import { settings, saveSettings, THEMES, MODES, history, newId, best } from "./store.js";
 import { t, isRTL, LANGUAGES, formatDate, formatNumber, formatList, languageName } from "./i18n.js";
@@ -312,7 +312,7 @@ function openResult(id, onClose) {
     const record = history.get(id);
     const { input } = record, verdict = check(input), isBeauty = input.kind === "beauty";
     const main = verdict.findings.filter((f) => f.level !== "note"), notes = verdict.findings.filter((f) => f.level === "note");
-    const edit = () => openEditor(input.ingredients ?? "", (text) => {
+    const edit = () => openEditor(withoutMarks(input.ingredients ?? ""), (text) => {
       history.update(id, (r) => Object.assign(r.input, { ingredients: text, readable: true, checked: true, languageSupported: isSupported(text) }));
       redraw();
     });
@@ -368,7 +368,7 @@ function openResult(id, onClose) {
         main.length > 0 && section(t("result.why"), main.map(finding)),
         notes.length > 0 && section(t("result.notes"), notes.map(finding)),
         !isBeauty && verdict.status !== "halal" && input.categories?.length > 0 && alternatives(),
-        input.ingredients ? section(t("result.ingredients"), h("p", { className: "row label-text", dir: "auto" }, input.ingredients), h("button", { className: "row link", onclick: edit }, t("result.edit")))
+        input.ingredients ? section(t("result.ingredients"), h("p", { className: "row label-text", dir: "auto" }, withoutMarks(input.ingredients)), h("button", { className: "row link", onclick: edit }, t("result.edit")))
           : [input.packText && section(t("result.packText"), h("p", { className: "row label-text", dir: "auto" }, input.packText)), section(null, h("button", { className: "row link", onclick: edit }, t("type.title")))],
         canSendFeedback && section(null, h("button", { className: "row link", onclick: () => openFeedback(record) }, t("feedback.wrong"))),
         // A label or typed list could be either, so the person can correct the app's guess.

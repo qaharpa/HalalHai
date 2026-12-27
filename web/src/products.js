@@ -1,5 +1,5 @@
 // Product details from Open Food Facts, and from its sister database for skin care, Open Beauty Facts.
-import { analyze } from "./engine.js";
+import { analyze, withoutMarks } from "./engine.js";
 import { looksLikeBeauty } from "./beauty.js";
 import { COVERED, isSupported } from "./language.js";
 import { region } from "./i18n.js";
@@ -36,7 +36,7 @@ export const safeImage = (url) => (/^https:\/\/[a-z0-9.-]+\.open(?:food|beauty)f
 
 export function toInput(product, code) {
   const english = first(product.ingredients_text_en);
-  const ingredients = english ?? first(product.ingredients_text);
+  const ingredients = withoutMarks(english ?? first(product.ingredients_text) ?? "") || null;
   return {
     source: "barcode", code,
     productName: first(product.product_name_en, product.product_name),

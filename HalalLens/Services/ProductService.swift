@@ -46,7 +46,7 @@ struct ProductService {
             input.productName = first(product_name_en, product_name)
             input.brand = first(brands)
             input.imageURL = image_front_small_url
-            input.ingredients = first(ingredients_text_en, ingredients_text)
+            input.ingredients = first(ingredients_text_en, ingredients_text).map(TextTools.withoutMarks)
             input.categories = categories_tags ?? []
             input.additives = additives_tags ?? []
             input.allergens = allergens_tags ?? []

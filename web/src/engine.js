@@ -21,8 +21,11 @@ const RANK = { note: 0, doubtful: 1, haram: 2 };
 const LETTERS = [["ı", "i"], ["’", "'"], ["‘", "'"], ["œ", "oe"], ["ß", "ss"], ["ـ", ""], ["ی", "ي"], ["ى", "ي"], ["ک", "ك"], ["ہ", "ه"], ["ھ", "ه"],
   ["ة", "ه"], ["ۃ", "ه"], ["أ", "ا"], ["إ", "ا"], ["آ", "ا"], ["ے", "ي"]];
 
+/** Open Food Facts marks allergens with underscores: "_Soy_ protein". People shouldn't see them, and the rules shouldn't trip on them. */
+export const withoutMarks = (text) => text.replace(/(?<=[\p{L}\p{N}])_+(?=[\p{L}\p{N}])/gu, " ").replaceAll("_", "");
+
 export function normalize(text) {
-  let s = text.replace(/-\s*\n\s*/g, "").toLowerCase().normalize("NFC");
+  let s = withoutMarks(text).replace(/-\s*\n\s*/g, "").toLowerCase().normalize("NFC");
   for (const [from, to] of LETTERS) s = s.replaceAll(from, to);
   return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ");
 }

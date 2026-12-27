@@ -52,7 +52,7 @@ private struct ResultContent: View {
         }
         .tint(Theme.brand)
         .sheet(isPresented: $isEditing) {
-            IngredientsEditor(text: record.input.ingredients ?? "") { text in
+            IngredientsEditor(text: TextTools.withoutMarks(record.input.ingredients ?? "")) { text in
                 history.update(record.id) {
                     $0.input.ingredients = text
                     $0.input.readable = true
@@ -204,7 +204,8 @@ private struct ResultContent: View {
     }
 
     @ViewBuilder private var ingredients: some View {
-        if let text = record.input.ingredients {
+        // Scans saved by older versions still have the marks.
+        if let text = record.input.ingredients.map(TextTools.withoutMarks) {
             Section(settings.t("result.ingredients")) {
                 Text(text).font(.callout).textSelection(.enabled)
                 Button(settings.t("result.edit")) { isEditing = true }

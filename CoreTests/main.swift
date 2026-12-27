@@ -171,6 +171,12 @@ check(TextTools.looksLikeIngredients("sugar, salt, water, flour"), "list")
 check(!TextTools.looksLikeIngredients("Ingredients:"), "header only")
 check(TextTools.looksLikeIngredients("المكونات: سكر، ملح"), "arabic header")
 
+// Open Food Facts puts underscores around allergens
+check(TextTools.withoutMarks("Nuts (_Peanuts_ 22%), _Soy_ Protein, _milk_powder") == "Nuts (Peanuts 22%), Soy Protein, milk powder", "marks removed")
+for text in ["sugar, _fish_ gelatine", "sugar, _pork_ gelatine", "free from _pork_, sugar", "_milk_, _wine_ vinegar", "_wheat_ flour, _beer_"] {
+    check(label(text) == label(text.replacingOccurrences(of: "_", with: "")), "marks make no difference", text)
+}
+
 // The game: every food has the same answer as on the website, and every reason has a text
 struct Exported: Decodable { var answer: String }
 let gameData = try! Data(contentsOf: URL(fileURLWithPath: "HalalLens/Resources/Game.json"))

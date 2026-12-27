@@ -2,9 +2,15 @@ import Foundation
 
 /// Shared text clean-up and word matching.
 enum TextTools {
+    /// Open Food Facts marks allergens with underscores: "_Soy_ protein". People shouldn't see them, and the rules shouldn't trip on them.
+    static func withoutMarks(_ text: String) -> String {
+        text.replacingOccurrences(of: "(?<=[\\p{L}\\p{N}])_+(?=[\\p{L}\\p{N}])", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "_", with: "")
+    }
+
     /// Lower-cases, strips accents, joins words split across lines, and unifies Arabic and Urdu letters.
     static func normalize(_ text: String) -> String {
-        var s = text.replacingOccurrences(of: "-\\s*\\n\\s*", with: "", options: .regularExpression)
+        var s = withoutMarks(text).replacingOccurrences(of: "-\\s*\\n\\s*", with: "", options: .regularExpression)
         s = s.lowercased()
         for (from, to) in [("ı", "i"), ("’", "'"), ("‘", "'"), ("œ", "oe"), ("ß", "ss"),
                            ("ـ", ""), ("ی", "ي"), ("ى", "ي"), ("ک", "ك"), ("ہ", "ه"), ("ھ", "ه"),
