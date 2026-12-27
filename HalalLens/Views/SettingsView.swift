@@ -40,6 +40,7 @@ struct SettingsView: View {
                 Section(settings.t("settings.about")) {
                     Group {
                         Text(settings.t("result.disclaimer"))
+                        Text(settings.t("result.unreviewed"))
                         Text(settings.t("settings.privacy"))
                         Text(settings.t("settings.data"))
                         Link("Open Food Facts", destination: AppConfig.productDatabase)

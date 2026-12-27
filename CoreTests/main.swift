@@ -171,10 +171,25 @@ check(TextTools.looksLikeIngredients("sugar, salt, water, flour"), "list")
 check(!TextTools.looksLikeIngredients("Ingredients:"), "header only")
 check(TextTools.looksLikeIngredients("المكونات: سكر، ملح"), "arabic header")
 
+// The game: every food has the same answer as on the website, and every reason has a text
+struct Exported: Decodable { var answer: String }
+let gameData = try! Data(contentsOf: URL(fileURLWithPath: "HalalLens/Resources/Game.json"))
+let foods = try! Game.foods(from: gameData), exported = try! JSONDecoder().decode([Exported].self, from: gameData)
+for (food, web) in zip(foods, exported) {
+    let name = "game " + (food.name["en"] ?? "?")
+    check(food.answer.rawValue == web.answer, name, food.answer.rawValue)
+    check(food.answer == .halal || !food.reasons.isEmpty, name + " reason")
+    for row in [food.name] + food.ingredients { for l in ["en", "ar", "ur", "fr"] { check(!(row[l] ?? "").isEmpty, name + " " + l) } }
+}
+let firstRound = Game.newRound(from: foods, last: []), secondRound = Game.newRound(from: foods, last: firstRound)
+check(firstRound.count == Game.roundLength && secondRound.count == Game.roundLength, "game round length")
+check(!secondRound.contains(where: firstRound.contains), "game round repeats")
+
 // Every text key exists in every language
 let path = CommandLine.arguments.dropFirst().first ?? "HalalLens/Resources/Strings.json"
 let table = try! JSONDecoder().decode([String: [String: String]].self, from: Data(contentsOf: URL(fileURLWithPath: path)))
 for (key, row) in table { for l in ["en", "ar", "ur", "fr"] { check(!(row[l] ?? "").isEmpty, "string \(key) \(l)") } }
+for f in foods { for r in f.reasons { check(table[r.reasonKey] != nil, r.reasonKey) } }
 for r in IngredientRules.all { check(table[r.reasonKey] != nil, r.reasonKey) }
 for (_, r) in IngredientRules.additives.values { check(table[r] != nil, r) }
 for n in DietNeed.allCases { check(table["need." + n.rawValue] != nil, n.rawValue) }

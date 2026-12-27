@@ -20,10 +20,14 @@ struct RootView: View {
     @EnvironmentObject private var settings: AppSettings
 
     @EnvironmentObject private var history: HistoryStore
-    @State private var tab = 0
+    // Home comes first on screen. The others keep their old numbers.
+    @State private var tab = 4
 
     var body: some View {
         TabView(selection: $tab) {
+            HomeView { tab = 0 }
+                .tabItem { Label(settings.t("tab.home"), systemImage: "house") }
+                .tag(4)
             ScanView()
                 .tabItem { Label(settings.t("tab.scan"), systemImage: "barcode.viewfinder") }
                 .tag(0)
@@ -40,7 +44,7 @@ struct RootView: View {
         #if DEBUG
         // Used by the cloud build to take screenshots. Not included in App Store builds.
         .onAppear {
-            tab = UserDefaults.standard.integer(forKey: "startTab")
+            if UserDefaults.standard.object(forKey: "startTab") != nil { tab = UserDefaults.standard.integer(forKey: "startTab") }
             if UserDefaults.standard.bool(forKey: "demo"), history.records.isEmpty { history.addSamples() }
         }
         #endif
