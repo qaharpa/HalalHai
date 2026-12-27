@@ -160,7 +160,7 @@ struct GameView: View {
         Button(action: action) {
             Text(settings.t(key)).font(.headline).foregroundStyle(.white)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .background(Theme.cobalt, in: Capsule())
+                .background(Theme.deep, in: Capsule())
         }
     }
 

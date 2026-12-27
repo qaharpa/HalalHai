@@ -21,7 +21,7 @@ struct Alternative: Identifiable, Equatable {
     var page: URL { AppConfig.productDatabase.appendingPathComponent("product/\(id)") }
 }
 
-/// Reads product details from Open Food Facts.
+/// Reads product details from Open Food Facts, and from its sister database for skin care, Open Beauty Facts.
 struct ProductService {
     private static let fields = "code,product_name,product_name_en,brands,image_front_small_url,ingredients_text,ingredients_text_en,categories_tags,labels_tags,additives_tags,allergens_tags,traces_tags,countries_tags"
 
@@ -56,6 +56,13 @@ struct ProductService {
             return input
         }
 
+        func beautyInput(code: String) -> CheckInput {
+            var input = input(code: code)
+            input.kind = .beauty
+            input.vegan = (labels_tags ?? []).contains("en:vegan")
+            return input
+        }
+
         private func first(_ values: String?...) -> String? {
             values.compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }.first { !$0.isEmpty }
         }
@@ -64,9 +71,27 @@ struct ProductService {
     private struct SearchReply: Decodable { var products: [Product]? }
 
     func product(code: String) async throws -> CheckInput {
+        do { return try await foodProduct(code: code) } catch LookupError.notFound { return try await beautyProduct(code: code) }
+    }
+
+    private func foodProduct(code: String) async throws -> CheckInput {
         let reply: ProductReply = try await get("api/v2/product/\(code).json", [URLQueryItem(name: "fields", value: Self.fields)])
         guard let product = reply.product else { throw LookupError.notFound }
-        return product.input(code: code)
+        let input = product.input(code: code)
+        // Now and then a cosmetic is filed under food by mistake.
+        return BeautyChecker.looksLikeBeauty(input.ingredients) ? product.beautyInput(code: code) : input
+    }
+
+    private func beautyProduct(code: String) async throws -> CheckInput {
+        let reply: ProductReply
+        do {
+            reply = try await get("api/v2/product/\(code).json", [URLQueryItem(name: "fields", value: Self.fields)], from: AppConfig.beautyDatabase)
+        } catch LookupError.server {
+            // The food database has already answered, so "not found" is the useful thing to say.
+            throw LookupError.notFound
+        }
+        guard let product = reply.product else { throw LookupError.notFound }
+        return product.beautyInput(code: code)
     }
 
     /// Halal-certified products in the same category, starting with the closest match.
@@ -103,8 +128,8 @@ struct ProductService {
         return "en:" + name.lowercased().replacingOccurrences(of: " ", with: "-")
     }
 
-    private func get<Reply: Decodable>(_ path: String, _ query: [URLQueryItem]) async throws -> Reply {
-        let url = AppConfig.productDatabase.appendingPathComponent(path).appending(queryItems: query)
+    private func get<Reply: Decodable>(_ path: String, _ query: [URLQueryItem], from database: URL = AppConfig.productDatabase) async throws -> Reply {
+        let url = database.appendingPathComponent(path).appending(queryItems: query)
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.setValue(AppConfig.userAgent, forHTTPHeaderField: "User-Agent")
 

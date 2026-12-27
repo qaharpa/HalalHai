@@ -35,6 +35,7 @@ final class ScanModel: ObservableObject {
         var input = CheckInput(source: .typed)
         input.ingredients = text
         input.languageSupported = LanguageCheck.isSupported(text)
+        if BeautyChecker.looksLikeBeauty(text) { input.kind = .beauty }
         result = history.add(input)
     }
 
@@ -83,6 +84,7 @@ final class ScanModel: ObservableObject {
             input.ingredients = contents.text
             input.readable = contents.textConfidence >= 0.4
             input.languageSupported = LanguageCheck.isSupported(contents.text)
+            if BeautyChecker.looksLikeBeauty(contents.text) { input.kind = .beauty }
             result = history.add(input)
             return
         }

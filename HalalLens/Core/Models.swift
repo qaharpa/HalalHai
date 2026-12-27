@@ -10,6 +10,11 @@ enum CheckSource: String, Codable {
     case barcode, label, photo, typed
 }
 
+/// Food and cosmetics have their own rules.
+enum ItemKind: String, Codable, CaseIterable {
+    case food, beauty
+}
+
 /// Everything we know about an item. It is saved in the history, and the verdict is
 /// worked out again each time it is shown, so old scans benefit from improved rules.
 struct CheckInput: Codable, Equatable {
@@ -34,6 +39,13 @@ struct CheckInput: Codable, Equatable {
     var languageSupported = true
     /// What the photo looks like, for example "bacon".
     var visualGuess: VisualGuess?
+    /// Empty for food, and for scans saved before cosmetics could be checked.
+    var kind: ItemKind?
+    /// The database lists the product as vegan.
+    var vegan: Bool?
+
+    var isBeauty: Bool { kind == .beauty }
+    var verdict: Verdict { isBeauty ? BeautyChecker.analyze(self) : HalalAnalyzer.analyze(self) }
 
     init(source: CheckSource) { self.source = source }
 }

@@ -7,7 +7,7 @@ struct ScanRecord: Codable, Identifiable, Equatable {
     var isFavourite = false
     var input: CheckInput
 
-    var verdict: Verdict { HalalAnalyzer.analyze(input) }
+    var verdict: Verdict { input.verdict }
 }
 
 /// Saves scans in a file on the phone. Nothing is sent anywhere.
@@ -63,6 +63,11 @@ final class HistoryStore: ObservableObject {
         let samples = [("Fruit muesli", "Oats, raisins, almonds, honey, salt"),
                        ("Smoky crisps", "Potatoes, sunflower oil, bacon, salt"),
                        ("Party gummies", "Glucose syrup, sugar, gelatine, citric acid, colour (120), emulsifier (471)")]
+        var cream = CheckInput(source: .label)
+        cream.productName = "Day cream"
+        cream.ingredients = "Aqua, Glycerin, Cetearyl Alcohol, Hydrolyzed Collagen, Dimethicone, Phenoxyethanol, Carmine, Parfum"
+        cream.kind = .beauty
+        add(cream)
         for (name, ingredients) in samples {
             var input = CheckInput(source: .typed)
             input.productName = name

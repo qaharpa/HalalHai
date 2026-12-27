@@ -33,7 +33,18 @@ final class AppSettings: ObservableObject {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(profiles), forKey: "profiles") }
     }
 
+    @Published var theme: AppTheme {
+        didSet { Theme.current = theme; UserDefaults.standard.set(theme.rawValue, forKey: "theme") }
+    }
+    @Published var mode: AppMode {
+        didSet { UserDefaults.standard.set(mode.rawValue, forKey: "mode") }
+    }
+
     init() {
+        let chosen = UserDefaults.standard.string(forKey: "theme").flatMap(AppTheme.init(rawValue:)) ?? .blue
+        theme = chosen
+        Theme.current = chosen
+        mode = UserDefaults.standard.string(forKey: "mode").flatMap(AppMode.init(rawValue:)) ?? .auto
         let saved = UserDefaults.standard.string(forKey: "language")
         let preferred = Locale.preferredLanguages.lazy.compactMap { AppLanguage(rawValue: String($0.prefix(2))) }.first
         language = saved.flatMap(AppLanguage.init(rawValue:)) ?? preferred ?? .en

@@ -1,9 +1,51 @@
 import SwiftUI
 
-/// Cobalt from Iznik tiles is the app's own colour. Green, red, amber and grey are kept for verdicts only.
+/// The colours people can choose. They are the same as on the website. Green, red, amber and grey are kept for verdicts only.
+enum AppTheme: String, CaseIterable, Identifiable {
+    case blue, teal, violet, rose, coffee, charcoal
+    var id: String { rawValue }
+    /// Behind white text.
+    var deep: UInt32 {
+        switch self {
+        case .blue: return 0x1B3F8B
+        case .teal: return 0x0B5563
+        case .violet: return 0x4A2F95
+        case .rose: return 0x8F2560
+        case .coffee: return 0x5A3A2A
+        case .charcoal: return 0x2B323D
+        }
+    }
+    /// For text and symbols in dark mode.
+    var tint: UInt32 {
+        switch self {
+        case .blue: return 0x9DB8FF
+        case .teal: return 0x7FD3E0
+        case .violet: return 0xC3B1FF
+        case .rose: return 0xFFA9D2
+        case .coffee: return 0xE2BFA9
+        case .charcoal: return 0xC3CCD9
+        }
+    }
+}
+
+enum AppMode: String, CaseIterable, Identifiable {
+    case auto, light, dark
+    var id: String { rawValue }
+    /// Nothing means the phone's own setting is followed.
+    var scheme: ColorScheme? {
+        switch self {
+        case .auto: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
 enum Theme {
-    static let brand = dynamic(light: 0x1B3F8B, dark: 0x9DB8FF)
-    static let cobalt = Color(uiColor: UIColor(hex: 0x1B3F8B))
+    /// Set by AppSettings. Every screen watches the settings, so it redraws when this changes.
+    static var current = AppTheme.blue
+    static var brand: Color { dynamic(light: current.deep, dark: current.tint) }
+    static var deep: Color { Color(uiColor: UIColor(hex: current.deep)) }
 
     static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })

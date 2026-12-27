@@ -104,7 +104,7 @@ struct ScanView: View {
             if showsSettings, let url = URL(string: UIApplication.openSettingsURLString) {
                 Button(settings.t("scan.openSettings")) { openURL(url) }
                     .buttonStyle(.borderedProminent)
-                    .tint(Theme.cobalt)
+                    .tint(Theme.deep)
             }
         }
         .foregroundStyle(.white)
@@ -136,7 +136,7 @@ struct ScanView: View {
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity)
         // Stops above the tab bar, so the tab names keep their contrast.
-        .background(Theme.cobalt, ignoresSafeAreaEdges: [])
+        .background(Theme.deep, ignoresSafeAreaEdges: [])
     }
 
     private var shutter: some View {

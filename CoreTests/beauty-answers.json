@@ -1,0 +1,244 @@
+[
+ {
+  "ingredients": "Aqua, Glycerin, Cetearyl Alcohol, Dimethicone, Phenoxyethanol, Parfum",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|glycerin|beauty.fat",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Alcohol Denat., Aqua, Parfum, Limonene, Linalool",
+  "name": "Eau de Parfum",
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|alcohol denat|beauty.alcohol",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Alcohol, Fragrance, Water",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|alcohol|beauty.alcohol",
+   "note|fragrance|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Snail Secretion Filtrate, Butylene Glycol, Betaine, 1,2-Hexanediol, Panthenol",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|snail secretion filtrate|beauty.snail"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Hydrolyzed Collagen, Butylene Glycol, Phenoxyethanol, Carbomer",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|hydrolyzed collagen|beauty.gelatine"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Marine Collagen, Butylene Glycol, Phenoxyethanol, Carbomer",
+  "name": null,
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": []
+ },
+ {
+  "ingredients": "Aqua, Stearic Acid, Glyceryl Stearate, Phenoxyethanol, Dimethicone",
+  "name": "Vegan day cream",
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": [
+   "note|stearic acid|beauty.vegan",
+   "note|glyceryl stearate|beauty.vegan"
+  ]
+ },
+ {
+  "ingredients": "Sodium Tallowate, Sodium Palm Kernelate, Aqua, Parfum, Glycerin",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|sodium tallowate|reason.animalFat",
+   "doubtful|glycerin|beauty.fat",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Adeps Suillus, Aqua, Parfum, Glycerin",
+  "name": null,
+  "looks": true,
+  "status": "haram",
+  "summaryKey": "summary.haram",
+  "findings": [
+   "haram|adeps suillus|reason.pork",
+   "doubtful|glycerin|beauty.fat",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Ricinus Communis Seed Oil, Cera Alba, Carmine, Lanolin, Mica, CI 75470, Parfum",
+  "name": "Lipstick",
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|carmine|reason.carmine",
+   "doubtful|ci 75470|reason.carmine",
+   "note|lanolin|beauty.wool",
+   "note|cera alba|beauty.bee",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Sorbitol, Hydrated Silica, Sodium Lauryl Sulfate, Sodium Fluoride, Aroma",
+  "name": "Toothpaste",
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": [
+   "note|aroma|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "معجون أسنان: ماء، سوربيتول، غليسرين",
+  "name": null,
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": []
+ },
+ {
+  "ingredients": "Water, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Fragrance, Hydrolyzed Keratin",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|hydrolyzed keratin|beauty.gelatine",
+   "note|fragrance|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Benzyl Alcohol, Cetyl Alcohol, Dimethicone, Panthenol",
+  "name": "HALAL",
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.claim",
+  "findings": []
+ },
+ {
+  "ingredients": "Sugar, salt, flour, milk",
+  "name": null,
+  "looks": false,
+  "status": "unknown",
+  "summaryKey": "beauty.unrecognised",
+  "findings": []
+ },
+ {
+  "ingredients": "Petrolatum",
+  "name": null,
+  "looks": false,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": []
+ },
+ {
+  "ingredients": "Paraffinum Liquidum, Parfum",
+  "name": null,
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": [
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Glycerin, Alcohol free, Dimethicone, Carbomer, Phenoxyethanol",
+  "name": "Alcohol free toner",
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|glycerin|beauty.fat"
+  ]
+ },
+ {
+  "ingredients": "Potatoes, sunflower oil, bacon, salt",
+  "name": null,
+  "looks": false,
+  "status": "unknown",
+  "summaryKey": "beauty.unrecognised",
+  "findings": []
+ },
+ {
+  "ingredients": "Butyrospermum Parkii Butter, Simmondsia Chinensis Seed Oil, Tocopherol, Lanolin, Mel Extract",
+  "name": null,
+  "looks": true,
+  "status": "halal",
+  "summaryKey": "summary.clean",
+  "findings": [
+   "note|lanolin|beauty.wool",
+   "note|mel extract|beauty.bee"
+  ]
+ },
+ {
+  "ingredients": "Musk, Civet, Alcohol, Parfum",
+  "name": "Attar",
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|alcohol|beauty.alcohol",
+   "doubtful|musk|beauty.secretion",
+   "doubtful|civet|beauty.secretion",
+   "note|parfum|beauty.perfume"
+  ]
+ },
+ {
+  "ingredients": "Aqua, Placental Protein, Phenoxyethanol, Carbomer, Serum Albumin",
+  "name": null,
+  "looks": true,
+  "status": "doubtful",
+  "summaryKey": "beauty.doubtful",
+  "findings": [
+   "doubtful|placental protein|beauty.placenta",
+   "doubtful|serum albumin|beauty.placenta"
+  ]
+ },
+ {
+  "ingredients": "",
+  "name": "Night cream",
+  "looks": false,
+  "status": "unknown",
+  "summaryKey": "summary.unknown",
+  "findings": []
+ },
+ {
+  "ingredients": "xqz, bnm, wert, dfgh, cvbn",
+  "name": null,
+  "looks": false,
+  "status": "unknown",
+  "summaryKey": "beauty.unrecognised",
+  "findings": []
+ }
+]

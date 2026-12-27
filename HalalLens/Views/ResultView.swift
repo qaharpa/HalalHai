@@ -20,6 +20,7 @@ private struct ResultContent: View {
     @EnvironmentObject private var history: HistoryStore
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
+    @State private var isWriting = false
     @State private var search = Search.idle
 
     var body: some View {
@@ -30,9 +31,17 @@ private struct ResultContent: View {
                 product
                 alerts
                 findings(verdict)
-                if verdict.status != .halal, record.input.categories.isEmpty == false { alternatives }
+                if verdict.status != .halal, !record.input.isBeauty, record.input.categories.isEmpty == false { alternatives }
                 ingredients
-                Section {} footer: { Text(settings.t("result.disclaimer")) }
+                if record.input.source != .barcode { kindPicker }
+                Section {
+                    Button(settings.t("feedback.wrong")) { isWriting = true }
+                } footer: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(settings.t(record.input.isBeauty ? "beauty.unreviewed" : "result.unreviewed")).bold()
+                        Text(settings.t("result.disclaimer"))
+                    }
+                }
             }
             .navigationTitle(settings.t("result.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -51,6 +60,9 @@ private struct ResultContent: View {
             }
         }
         .tint(Theme.brand)
+        .sheet(isPresented: $isWriting) {
+            FeedbackView(record: record).environmentObject(settings).localized(settings)
+        }
         .sheet(isPresented: $isEditing) {
             IngredientsEditor(text: TextTools.withoutMarks(record.input.ingredients ?? "")) { text in
                 history.update(record.id) {
@@ -66,6 +78,20 @@ private struct ResultContent: View {
     }
 
     // MARK: - Sections
+
+    /// The app guesses from the names on the label, so the person can correct it.
+    private var kindPicker: some View {
+        Section(settings.t("beauty.checkedAs")) {
+            Picker(settings.t("beauty.checkedAs"), selection: Binding(
+                get: { record.input.kind ?? .food },
+                set: { kind in history.update(record.id) { $0.input.kind = kind } }
+            )) {
+                ForEach(ItemKind.allCases, id: \.self) { Text(settings.t("beauty." + $0.rawValue)).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+        }
+    }
 
     private func header(_ verdict: Verdict) -> some View {
         Section {
@@ -109,6 +135,17 @@ private struct ResultContent: View {
     }
 
     @ViewBuilder private var alerts: some View {
+        // Allergens have Latin names on cosmetics, so saying "none found" there would be unsafe.
+        if record.input.isBeauty {
+            if settings.profiles.contains(where: { !$0.needs.isEmpty }) {
+                Section(settings.t("alerts.title")) { Text(settings.t("beauty.noAlerts")).font(.subheadline) }
+            }
+        } else {
+            foodAlerts
+        }
+    }
+
+    @ViewBuilder private var foodAlerts: some View {
         ForEach(settings.profiles.filter { !$0.needs.isEmpty }) { profile in
             let found = DietChecker.alerts(for: record.input, needs: profile.needs)
             Section(settings.profiles.count > 1 ? settings.name(of: profile) : settings.t("alerts.title")) {
@@ -222,6 +259,7 @@ private struct ResultContent: View {
         var lines = [settings.t(verdict.status.titleKey) + ": " + settings.t(verdict.summaryKey)]
         if let name = record.input.productName { lines.insert(name, at: 0) }
         lines += verdict.findings.filter { $0.level != .note }.map { "• \($0.term): \(settings.t($0.reasonKey))" }
+        lines.append(settings.t(record.input.isBeauty ? "beauty.unreviewed" : "result.unreviewed"))
         lines.append(settings.t("result.disclaimer"))
         return lines.joined(separator: "\n")
     }

@@ -6,6 +6,7 @@ struct SettingsView: View {
     @State private var isConfirmingClear = false
     @State private var isAdding = false
     @State private var newName = ""
+    @State private var isWriting = false
 
     var body: some View {
         NavigationStack {
@@ -14,6 +15,19 @@ struct SettingsView: View {
                     Picker(settings.t("settings.language"), selection: $settings.language) {
                         ForEach(AppLanguage.allCases) { Text($0.name).tag($0) }
                     }
+                }
+                Section(settings.t("theme.title")) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                        ForEach(AppTheme.allCases) { swatch($0) }
+                    }
+                    .padding(.vertical, 6)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(settings.t("theme.colour"))
+                    Picker(settings.t("theme.title"), selection: $settings.mode) {
+                        ForEach(AppMode.allCases) { Text(settings.t("theme." + $0.rawValue)).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
                 Section {
                     ForEach(settings.profiles) { profile in
@@ -37,13 +51,18 @@ struct SettingsView: View {
                 } footer: {
                     Text(settings.t("settings.clearNote"))
                 }
+                Section(settings.t("feedback.title")) {
+                    Button(settings.t("feedback.open")) { isWriting = true }
+                }
                 Section(settings.t("settings.about")) {
                     Group {
                         Text(settings.t("result.disclaimer"))
                         Text(settings.t("result.unreviewed"))
-                        Text(settings.t("settings.privacy"))
+                        Text(settings.t("beauty.unreviewed"))
+                        Text(settings.t("settings.privacy") + " " + settings.t("feedback.privacyApp"))
                         Text(settings.t("settings.data"))
                         Link("Open Food Facts", destination: AppConfig.productDatabase)
+                        Link("Open Beauty Facts", destination: AppConfig.beautyDatabase)
                         Link(settings.t("settings.privacyPage"), destination: AppConfig.privacyPage)
                         Link(settings.t("settings.support"), destination: AppConfig.supportPage)
                     }
@@ -51,6 +70,12 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle(settings.t("tab.settings"))
+            #if DEBUG
+            .task { if UserDefaults.standard.bool(forKey: "demoFeedback") { isWriting = true } }
+            #endif
+            .sheet(isPresented: $isWriting) {
+                FeedbackView(record: nil).environmentObject(settings).localized(settings)
+            }
             .alert(settings.t("family.add"), isPresented: $isAdding) {
                 TextField(settings.t("family.name"), text: $newName)
                 Button(settings.t("common.cancel"), role: .cancel) { newName = "" }
@@ -63,6 +88,22 @@ struct SettingsView: View {
                 Text(settings.t("settings.clearNote"))
             }
         }
+    }
+
+    private func swatch(_ theme: AppTheme) -> some View {
+        let isChosen = settings.theme == theme
+        return Button { settings.theme = theme } label: {
+            HStack(spacing: 6) {
+                if isChosen { Image(systemName: "checkmark").font(.footnote.bold()) }
+                Text(settings.t("theme." + theme.rawValue)).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(Color(uiColor: UIColor(hex: theme.deep)), in: RoundedRectangle(cornerRadius: 12))
+            .overlay { if isChosen { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.primary, lineWidth: 2.5) } }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 
     private func summary(_ profile: Profile) -> String {

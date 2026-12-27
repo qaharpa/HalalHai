@@ -51,6 +51,10 @@ jobs:
           shot 3-history -startTab 2
           shot 4-result -startTab 2 -demoOpen YES
           shot 5-settings -startTab 3
+          shot 5-feedback-urdu -startTab 3 -language ur -demoFeedback YES
+          shot 5-settings-teal-dark -startTab 3 -theme teal -mode dark
+          shot 6-beauty -startTab 2 -demoBeauty YES -theme rose
+          shot 6-beauty-urdu -startTab 2 -demoBeauty YES -language ur
           shot 6-result-arabic -startTab 2 -demoOpen YES -language ar
           shot 7-scan-urdu -startTab 0 -language ur
           shot 8-nearby-urdu -startTab 1 -language ur
@@ -62,7 +66,7 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot screenshots/11-home-screen.png
       - name: Put small copies of the new screens in the log
         run: |
-          for f in screenshots/0-near*.png screenshots/0-game-urdu.png; do
+          for f in screenshots/0-home.png screenshots/5-*.png screenshots/6-beauty*.png; do
             sips -Z 1000 -s format jpeg -s formatOptions 50 "$f" --out /tmp/small.jpg > /dev/null
             echo "PIC $(basename "$f" .png) $(base64 -i /tmp/small.jpg | tr -d '\n')"
           done

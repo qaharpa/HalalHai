@@ -36,7 +36,7 @@ struct IngredientsEditor: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                .tint(Theme.cobalt)
+                .tint(Theme.deep)
                 .disabled(trimmed.isEmpty)
                 .padding()
             }

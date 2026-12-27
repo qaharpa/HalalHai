@@ -12,6 +12,7 @@ struct HalalLensApp: App {
                 .environmentObject(history)
                 .localized(settings)
                 .tint(Theme.brand)
+                .preferredColorScheme(settings.mode.scheme)
         }
     }
 }

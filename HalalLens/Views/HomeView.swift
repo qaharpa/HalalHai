@@ -23,7 +23,7 @@ struct HomeView: View {
                             Label(settings.t("welcome.scan"), systemImage: "barcode.viewfinder")
                                 .font(.headline)
                                 .frame(maxWidth: 300, minHeight: 54)
-                                .foregroundStyle(Theme.cobalt)
+                                .foregroundStyle(Theme.deep)
                                 .background(.white, in: Capsule())
                         }
                         Button { isPlaying = true } label: {
@@ -44,7 +44,7 @@ struct HomeView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background(Theme.cobalt.ignoresSafeArea(edges: .top))
+        .background(Theme.deep.ignoresSafeArea(edges: .top))
         .toolbarBackground(.visible, for: .tabBar)
         .sheet(isPresented: $isPlaying) {
             GameView()

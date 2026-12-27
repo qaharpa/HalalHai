@@ -54,7 +54,7 @@ export function isBeautyList(raw) {
   return only >= 1 && only + common >= Math.max(1, parts / 4) || common >= 2 && common >= parts / 3;
 }
 
-const VEGAN = words(["vegan", "vegane", "vegano", "نباتي صرف"]);
+export const VEGAN = words(["vegan", "vegane", "vegano", "نباتي صرف"]);
 const filled = (s) => (s && s.trim() ? s.trim() : null);
 const RANK = { note: 0, doubtful: 1, haram: 2 };
 
@@ -90,3 +90,6 @@ export function analyzeBeauty(input) {
   }
   return verdict("unknown", input.source === "barcode" ? "summary.noIngredients" : "summary.unknown");
 }
+
+/** For web/tools/export-beauty.mjs, which copies these lists into the iPhone app. */
+export const LISTS = { RULES, ONLY_BEAUTY, ALSO_COMMON, ORAL, ORAL_ARABIC_URDU, ORAL_HINTS, PERFUME, VEGAN };

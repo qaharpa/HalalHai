@@ -52,7 +52,7 @@ struct NearbyView: View {
             UserAnnotation()
             ForEach(finder.places) { place in
                 Marker(place.name, systemImage: kind.symbol, coordinate: place.coordinate)
-                    .tint(Theme.cobalt)
+                    .tint(Theme.deep)
                     .tag(place.id)
             }
         }
@@ -63,7 +63,7 @@ struct NearbyView: View {
                 finder.search(kind, region: visibleRegion)
             }
             .buttonStyle(.borderedProminent)
-            .tint(Theme.cobalt)
+            .tint(Theme.deep)
             .padding(.bottom, 28)
             .disabled(finder.state == .loading)
         }

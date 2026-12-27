@@ -191,12 +191,29 @@ let firstRound = Game.newRound(from: foods, last: []), secondRound = Game.newRou
 check(firstRound.count == Game.roundLength && secondRound.count == Game.roundLength, "game round length")
 check(!secondRound.contains(where: firstRound.contains), "game round repeats")
 
+// Cosmetics: the same answers as on the website
+struct BeautyCase: Decodable { var ingredients: String; var name: String?; var looks: Bool; var status: String; var summaryKey: String; var findings: [String] }
+let beautyCases = try! JSONDecoder().decode([BeautyCase].self, from: Data(contentsOf: URL(fileURLWithPath: "CoreTests/beauty-answers.json")))
+for item in beautyCases {
+    var input = CheckInput(source: .label)
+    input.ingredients = item.ingredients; input.productName = item.name; input.kind = .beauty
+    let verdict = input.verdict, name = "beauty " + item.ingredients
+    check(BeautyChecker.looksLikeBeauty(item.ingredients) == item.looks, name, "looks like cosmetics")
+    check(verdict.status.rawValue == item.status, name, verdict.status.rawValue)
+    check(verdict.summaryKey == item.summaryKey, name, verdict.summaryKey)
+    let found = verdict.findings.map { "\($0.level)|\($0.term)|\($0.reasonKey)" }
+    check(found == item.findings, name, found.joined(separator: "; "))
+}
+// Scans saved before cosmetics could be checked still open
+check((try? JSONDecoder().decode(CheckInput.self, from: JSONEncoder().encode(CheckInput(source: .typed))))?.isBeauty == false, "old scans are food")
+
 // Every text key exists in every language
 let path = CommandLine.arguments.dropFirst().first ?? "HalalLens/Resources/Strings.json"
 let table = try! JSONDecoder().decode([String: [String: String]].self, from: Data(contentsOf: URL(fileURLWithPath: path)))
 for (key, row) in table { for l in ["en", "ar", "ur", "fr"] { check(!(row[l] ?? "").isEmpty, "string \(key) \(l)") } }
 for f in foods { for r in f.reasons { check(table[r.reasonKey] != nil, r.reasonKey) } }
 for r in IngredientRules.all { check(table[r.reasonKey] != nil, r.reasonKey) }
+for r in BeautyRules.all { check(table[r.reasonKey] != nil, r.reasonKey) }
 for (_, r) in IngredientRules.additives.values { check(table[r] != nil, r) }
 for n in DietNeed.allCases { check(table["need." + n.rawValue] != nil, n.rawValue) }
 for s in HalalStatus.allCases { check(table["status." + s.rawValue] != nil, s.rawValue) }

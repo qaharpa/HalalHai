@@ -47,7 +47,8 @@ struct HistoryView: View {
             .overlay { if shown.isEmpty, !query.isEmpty { ContentUnavailableView.search(text: query) } }
         }
         #if DEBUG
-        .task { if UserDefaults.standard.bool(forKey: "demoOpen") { opened = history.records.first } }
+        .task { if UserDefaults.standard.bool(forKey: "demoOpen") { opened = history.records.first }
+            if UserDefaults.standard.bool(forKey: "demoBeauty") { opened = history.records.first { $0.input.isBeauty } } }
         #endif
         .sheet(item: $opened) { record in
             ResultView(recordID: record.id)
