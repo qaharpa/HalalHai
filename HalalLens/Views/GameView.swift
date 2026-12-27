@@ -52,9 +52,9 @@ struct GameView: View {
 
     @ViewBuilder private func question(_ food: GameFood, scroller: ScrollViewProxy) -> some View {
         HStack {
-            Text("\(settings.t("game.question")) \(index + 1)/\(round.count)")
+            pair(settings.t("game.question"), "\(index + 1)/\(round.count)")
             Spacer()
-            Text("\(settings.t("game.score")) \(score)")
+            pair(settings.t("game.score"), "\(score)")
         }
         .font(.subheadline)
         .foregroundStyle(.secondary)
@@ -94,7 +94,7 @@ struct GameView: View {
                 StatusSeal(status: answer, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(settings.t(picked == answer ? "game.right" : "game.wrong")).font(.headline)
-                    Text("\(settings.t("game.itIs")) \(settings.t(answer.titleKey))").foregroundStyle(answer.color)
+                    pair(settings.t("game.itIs"), settings.t(answer.titleKey)).foregroundStyle(answer.color)
                 }
                 Spacer(minLength: 0)
             }
@@ -124,7 +124,10 @@ struct GameView: View {
         Text(score >= 8 ? "🏆" : score >= 5 ? "🌟" : "📖").font(.system(size: 80)).padding(.top, 24).accessibilityHidden(true)
         Text(line).font(.system(size: 56, weight: .bold)).environment(\.layoutDirection, .leftToRight)
         Text(settings.t(score >= 8 ? "game.great" : score >= 5 ? "game.good" : "game.learn")).font(.title3.bold()).multilineTextAlignment(.center)
-        Text(isBest ? settings.t("game.newBest") : "\(settings.t("game.best")) \(best)/\(round.count)").foregroundStyle(.secondary)
+        Group {
+            if isBest { Text(settings.t("game.newBest")) } else { pair(settings.t("game.best"), "\(best)/\(round.count)") }
+        }
+        .foregroundStyle(.secondary)
         wideButton("game.again", action: start)
         ShareLink(item: settings.t("game.shareText").replacingOccurrences(of: "{score}", with: line) + "\n" + AppConfig.website.absoluteString) {
             Label(settings.t("game.share"), systemImage: "square.and.arrow.up").frame(minHeight: 44)
@@ -135,6 +138,15 @@ struct GameView: View {
     // MARK: - Pieces
 
     private func words(_ row: [String: String]) -> String { row[settings.language.rawValue] ?? row["en"] ?? "" }
+
+    /// A label and its value, side by side. As one text, the number would land on the wrong side in Arabic and Urdu.
+    private func pair(_ label: String, _ value: String) -> some View {
+        HStack(spacing: 5) {
+            Text(label)
+            Text(value)
+        }
+        .accessibilityElement(children: .combine)
+    }
 
     private func card(@ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 0, content: content)
