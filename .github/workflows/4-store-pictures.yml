@@ -1,0 +1,54 @@
+name: 4. Take pictures for the App Store
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/4-store-pictures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -project HalalLens.xcodeproj -scheme HalalLens -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { tail -60 build.log; exit 1; }
+      - name: Take the pictures on the largest iPhone
+        run: |
+          mkdir -p pics
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']][-1])")
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app
+          xcrun simctl install "$DEVICE" "$APP"
+          BUNDLE=$(defaults read "$PWD/$APP/Info.plist" CFBundleIdentifier)
+          xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
+          xcrun simctl location "$DEVICE" set -27.4698,153.0251 || true
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          shot() {
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -AppleLocale en_AU "$@"
+            sleep 13
+            xcrun simctl io "$DEVICE" screenshot "pics/$name.png"
+          }
+          shot warm-up -startTab 1
+          for L in en ur ar fr; do
+            shot $L-home -startTab 4 -language $L
+            shot $L-result -startTab 2 -demoOpen YES -language $L
+            shot $L-scan -startTab 0 -language $L
+            shot $L-beauty -startTab 2 -demoBeauty YES -language $L
+            shot $L-history -startTab 2 -language $L
+            shot $L-near -startTab 1 -language $L
+            shot $L-game -startTab 4 -demoGame YES -language $L
+            shot $L-settings -startTab 3 -language $L
+          done
+          rm pics/warm-up.png
+      - name: Keep them on their own branch
+        run: |
+          cd pics && git init -q -b store-pictures && git add . 
+          git -c user.name="Halal Hai" -c user.email="noreply@github.com" commit -qm "Pictures for the App Store"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures
