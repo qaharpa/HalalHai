@@ -24,6 +24,13 @@ struct RootView: View {
     // Home comes first on screen. The others keep their old numbers.
     @State private var tab = 4
 
+    private var rebuild: Bool {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "demoOldSwitch") { return false }
+        #endif
+        return settings.language.isRightToLeft
+    }
+
     var body: some View {
         TabView(selection: $tab) {
             HomeView { tab = 0 }
@@ -42,11 +49,19 @@ struct RootView: View {
                 .tabItem { Label(settings.t("tab.settings"), systemImage: "gearshape") }
                 .tag(3)
         }
+        // Changing between left-to-right and right-to-left while the app is open can leave its lists in mirror writing,
+        // so the screens are built again. The chosen tab is kept, because it is stored outside them.
+        .id(rebuild)
         #if DEBUG
         // Used by the cloud build to take screenshots. Not included in App Store builds.
         .onAppear {
             if UserDefaults.standard.object(forKey: "startTab") != nil { tab = UserDefaults.standard.integer(forKey: "startTab") }
             if UserDefaults.standard.bool(forKey: "demo"), history.records.isEmpty { history.addSamples() }
+            // Changes the language while the app is open, as a person does in Settings: "ur,en".
+            for (step, code) in (UserDefaults.standard.string(forKey: "demoSwitch") ?? "").split(separator: ",").enumerated() {
+                guard let next = AppLanguage(rawValue: String(code)) else { continue }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3 * Double(step + 1)) { settings.language = next }
+            }
         }
         #endif
     }

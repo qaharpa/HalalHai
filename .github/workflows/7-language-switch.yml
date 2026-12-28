@@ -1,0 +1,71 @@
+name: 7. Check changing the language while the app is open
+on:
+  push:
+    branches: [language-switch]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  switch:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app with its watch app
+        run: |
+          set -o pipefail
+          xcodebuild -project HalalLens.xcodeproj -scheme HalalLens -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; tail -40 build.log; exit 1; }
+      - name: Change the language and take pictures
+        run: |
+          mkdir -p pics
+          APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app
+          BUNDLE=$(defaults read "$PWD/$APP/Info.plist" CFBundleIdentifier)
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'Duo' not in x['name']][-1])")
+          PAD=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPad')] or [''])[-1])")
+          shot() {
+            name=$1; shift
+            xcrun simctl terminate "$DEVICE" "$ID" || true
+            xcrun simctl launch "$DEVICE" "$ID" -demo YES "$@"
+            sleep ${WAIT:-16}
+            xcrun simctl io "$DEVICE" screenshot "pics/$name.png"
+          }
+          ID=$BUNDLE
+          DEVICE=$PHONE; xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$APP"
+          shot warm -startTab 3
+          shot phone-old-ur-en -startTab 3 -demoSwitch ur,en -demoOldSwitch YES
+          shot phone-old-en-ur -startTab 3 -demoSwitch en,ur -demoOldSwitch YES
+          shot phone-new-ur-en -startTab 3 -demoSwitch ur,en
+          shot phone-new-en-ur -startTab 3 -demoSwitch en,ur
+          shot phone-new-ar-fr -startTab 3 -demoSwitch ar,fr -mode dark
+          shot phone-new-home -startTab 4 -demoSwitch ur,en
+          shot phone-new-history -startTab 2 -demoSwitch ar,en
+          shot phone-new-scan -startTab 0 -demoSwitch ur,en
+          shot phone-new-near -startTab 1 -demoSwitch ur,en
+          WAIT=22 shot phone-new-many -startTab 3 -demoSwitch ur,en,ar,fr,en
+          xcrun simctl shutdown "$DEVICE"
+          if [ -n "$PAD" ]; then
+            DEVICE=$PAD; xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$APP"
+            shot warm -startTab 3
+            shot pad-new-ur-en -startTab 3 -demoSwitch ur,en
+            xcrun simctl shutdown "$DEVICE"
+          fi
+          WAPP=$APP/Watch/HalalWatch.app
+          ID=$(defaults read "$PWD/$WAPP/Info.plist" CFBundleIdentifier)
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if 'watchOS' in r['name'] and r['isAvailable']][0])")
+          for TYPE in $(xcrun simctl list devicetypes -j | python3 -c "import json,sys; print(' '.join(t['identifier'] for t in reversed(json.load(sys.stdin)['devicetypes']) if t['name'].startswith('Apple Watch Series 9 (45mm)')))"); do
+            if DEVICE=$(xcrun simctl create s9 "$TYPE" "$RUNTIME"); then break; fi
+          done
+          xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$WAPP"
+          shot warm
+          shot watch-old-ur-en -demoSwitch ur,en -demoOldSwitch YES
+          shot watch-new-ur-en -demoSwitch ur,en
+          shot watch-new-en-ur -demoSwitch en,ur
+          rm pics/warm.png
+      - name: Keep them on their own branch
+        if: always()
+        run: |
+          cd pics && git init -q -b store-pictures-switch && git add .
+          git -c user.name="Halal Hai" -c user.email="noreply@github.com" commit -qm "Pictures after changing the language"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures-switch
