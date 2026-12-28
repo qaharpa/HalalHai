@@ -33,7 +33,7 @@ struct AskView: View {
                 }
             }
             .environment(\.layoutDirection, store.direction)
-            .id(rebuild)  // As in the iPhone app: a list that changes direction while it is open is built again.
+            .id(store.direction)  // As in the iPhone app: a list that changes direction while it is open is built again.
             .navigationTitle(store.t("app.name"))
             .navigationDestination(for: String.self) { AnswerView(text: $0) }
         }
@@ -46,13 +46,6 @@ struct AskView: View {
             }
         }
         #endif
-    }
-
-    private var rebuild: Bool {
-        #if DEBUG
-        if UserDefaults.standard.bool(forKey: "demoOldSwitch") { return false }
-        #endif
-        return store.language.isRightToLeft
     }
 
     private func row(_ text: String) -> some View {

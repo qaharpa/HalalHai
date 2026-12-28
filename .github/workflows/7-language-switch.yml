@@ -34,12 +34,24 @@ jobs:
           ID=$BUNDLE
           DEVICE=$PHONE; xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$APP"
           shot warm -startTab 3
-          for K in 0 1 2 3 4 5 6; do
-            WAIT=11 shot phone-$K-ur-en -startTab 3 -demoSwitch ur,en -demoFix $K
-            WAIT=14 shot phone-$K-ur-en-ur -startTab 3 -demoSwitch ur,en,ur -demoFix $K
-          done
+          shot phone-settings-ur-en -startTab 3 -demoSwitch ur,en
+          shot phone-settings-en-ur -startTab 3 -demoSwitch en,ur
+          shot phone-settings-ar-fr-dark -startTab 3 -demoSwitch ar,fr -mode dark
+          shot phone-home-ur-en -startTab 4 -demoSwitch ur,en
+          shot phone-history-ar-en -startTab 2 -demoSwitch ar,en
+          shot phone-result-ar-en -startTab 2 -demoOpen YES -demoSwitch ar,en
+          shot phone-result-en-ar -startTab 2 -demoOpen YES -demoSwitch en,ar
+          WAIT=22 shot phone-many -startTab 3 -demoSwitch ur,en,ar,fr,en
+          xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
+          shot phone-near-ur-en -startTab 1 -demoSwitch ur,en
           xcrun simctl shutdown "$DEVICE"
-          exit 0
+          if [ -n "$PAD" ]; then
+            DEVICE=$PAD; xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$APP"
+            shot warm -startTab 3
+            shot pad-settings-ur-en -startTab 3 -demoSwitch ur,en
+            shot pad-history-ar-en -startTab 2 -demoSwitch ar,en
+            xcrun simctl shutdown "$DEVICE"
+          fi
           WAPP=$APP/Watch/HalalWatch.app
           ID=$(defaults read "$PWD/$WAPP/Info.plist" CFBundleIdentifier)
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if 'watchOS' in r['name'] and r['isAvailable']][0])")
@@ -48,7 +60,6 @@ jobs:
           done
           xcrun simctl bootstatus "$DEVICE" -b; xcrun simctl install "$DEVICE" "$WAPP"
           shot warm
-          shot watch-old-ur-en -demoSwitch ur,en -demoOldSwitch YES
           shot watch-new-ur-en -demoSwitch ur,en
           shot watch-new-en-ur -demoSwitch en,ur
           rm pics/warm.png

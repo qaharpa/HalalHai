@@ -4,7 +4,7 @@ import SwiftUI
 struct HalalLensApp: App {
     @StateObject private var settings = AppSettings()
     @StateObject private var history = HistoryStore()
-    // Home comes first on screen. The others keep their old numbers.
+    // Home comes first on screen. The others keep their old numbers. Kept here so that it survives a change of direction.
     @State private var tab = 4
 
     var body: some Scene {
@@ -12,37 +12,12 @@ struct HalalLensApp: App {
             RootView(tab: $tab)
                 .environmentObject(settings)
                 .environmentObject(history)
-                .modifier(ReadingDirection(settings: settings))
+                .localized(settings)
+                // Going back from right-to-left to left-to-right while the app is open left the lists in mirror writing.
+                // Everything is built again when the direction changes. This must stay outside `localized`, or it does not help.
+                .id(settings.language.isRightToLeft)
                 .tint(Theme.brand)
                 .preferredColorScheme(settings.mode.scheme)
-        }
-    }
-}
-
-struct ReadingDirection: ViewModifier {
-    @ObservedObject var settings: AppSettings
-    @State private var built = false
-
-    private var kind: Int { UserDefaults.standard.integer(forKey: "demoFix") }
-    private var rtl: Bool { settings.language.isRightToLeft }
-
-    private func windows() {
-        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-            for window in scene.windows {
-                window.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight
-                if kind == 4 { window.semanticContentAttribute = rtl ? .forceRightToLeft : .forceLeftToRight }
-            }
-            if kind == 5 { scene.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight }
-        }
-    }
-
-    func body(content: Content) -> some View {
-        switch kind {
-        case 1: content.localized(settings).id(rtl)
-        case 2, 4, 5: content.id(built).localized(settings).onChange(of: rtl, initial: true) { windows(); built = rtl }
-        case 3: content.id(built).environment(\.locale, settings.locale).onChange(of: rtl, initial: true) { windows(); built = rtl }
-        case 6: content.localized(settings).onChange(of: rtl, initial: true) { windows() }
-        default: content.localized(settings)
         }
     }
 }
