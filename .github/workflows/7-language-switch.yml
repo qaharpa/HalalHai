@@ -1,7 +1,5 @@
 name: 7. Check changing the language while the app is open
 on:
-  push:
-    branches: [language-switch]
   workflow_dispatch:
 permissions:
   contents: write
