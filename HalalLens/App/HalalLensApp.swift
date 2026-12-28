@@ -4,15 +4,45 @@ import SwiftUI
 struct HalalLensApp: App {
     @StateObject private var settings = AppSettings()
     @StateObject private var history = HistoryStore()
+    // Home comes first on screen. The others keep their old numbers.
+    @State private var tab = 4
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(tab: $tab)
                 .environmentObject(settings)
                 .environmentObject(history)
-                .localized(settings)
+                .modifier(ReadingDirection(settings: settings))
                 .tint(Theme.brand)
                 .preferredColorScheme(settings.mode.scheme)
+        }
+    }
+}
+
+struct ReadingDirection: ViewModifier {
+    @ObservedObject var settings: AppSettings
+    @State private var built = false
+
+    private var kind: Int { UserDefaults.standard.integer(forKey: "demoFix") }
+    private var rtl: Bool { settings.language.isRightToLeft }
+
+    private func windows() {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows {
+                window.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight
+                if kind == 4 { window.semanticContentAttribute = rtl ? .forceRightToLeft : .forceLeftToRight }
+            }
+            if kind == 5 { scene.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight }
+        }
+    }
+
+    func body(content: Content) -> some View {
+        switch kind {
+        case 1: content.localized(settings).id(rtl)
+        case 2, 4, 5: content.id(built).localized(settings).onChange(of: rtl, initial: true) { windows(); built = rtl }
+        case 3: content.id(built).environment(\.locale, settings.locale).onChange(of: rtl, initial: true) { windows(); built = rtl }
+        case 6: content.localized(settings).onChange(of: rtl, initial: true) { windows() }
+        default: content.localized(settings)
         }
     }
 }
@@ -21,15 +51,7 @@ struct RootView: View {
     @EnvironmentObject private var settings: AppSettings
 
     @EnvironmentObject private var history: HistoryStore
-    // Home comes first on screen. The others keep their old numbers.
-    @State private var tab = 4
-
-    private var rebuild: Bool {
-        #if DEBUG
-        if UserDefaults.standard.bool(forKey: "demoOldSwitch") { return false }
-        #endif
-        return settings.language.isRightToLeft
-    }
+    @Binding var tab: Int
 
     var body: some View {
         TabView(selection: $tab) {
@@ -49,9 +71,6 @@ struct RootView: View {
                 .tabItem { Label(settings.t("tab.settings"), systemImage: "gearshape") }
                 .tag(3)
         }
-        // Changing between left-to-right and right-to-left while the app is open can leave its lists in mirror writing,
-        // so the screens are built again. The chosen tab is kept, because it is stored outside them.
-        .id(rebuild)
         #if DEBUG
         // Used by the cloud build to take screenshots. Not included in App Store builds.
         .onAppear {
