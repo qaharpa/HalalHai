@@ -33,12 +33,18 @@ struct AskView: View {
                 }
             }
             .environment(\.layoutDirection, store.direction)
+            .id(store.direction)  // As in the iPhone app: a list that changes direction while it is open is built again.
             .navigationTitle(store.t("app.name"))
             .navigationDestination(for: String.self) { AnswerView(text: $0) }
         }
         #if DEBUG
         // Used by the cloud build to take pictures. Not included in App Store builds.
-        .onAppear { if let words = UserDefaults.standard.string(forKey: "demoText") { check(words) } }
+        .onAppear { if let words = UserDefaults.standard.string(forKey: "demoText") { check(words) }
+            for (step, code) in (UserDefaults.standard.string(forKey: "demoSwitch") ?? "").split(separator: ",").enumerated() {
+                guard let next = AppLanguage(rawValue: String(code)) else { continue }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3 * Double(step + 1)) { store.language = next }
+            }
+        }
         #endif
     }
 
