@@ -9,13 +9,16 @@ struct AskView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
+                // The watch opens its own input screen, often on the keyboard, so say where speaking starts.
                 Section {
                     TextFieldLink(prompt: Text(store.t("watch.ask"))) {
-                        Label(store.t("watch.ask"), systemImage: "mic.fill")
+                        Label(store.t("watch.ask"), systemImage: "magnifyingglass")
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                     } onSubmit: { check($0) }
                         .listRowBackground(RoundedRectangle(cornerRadius: 14).fill(Brand.blue))
+                } footer: {
+                    Text(store.t("watch.mic"))
                 }
                 if !store.recent.isEmpty {
                     Section(store.t("watch.recent")) { ForEach(store.recent.prefix(4), id: \.self) { row($0) } }

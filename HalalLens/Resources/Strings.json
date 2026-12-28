@@ -1331,6 +1331,12 @@
   "ur": "جزو بولیں یا لکھیں",
   "fr": "Dites ou écrivez un ingrédient"
  },
+ "watch.mic": {
+  "en": "To speak, tap the microphone on the next screen. If you can't see it, open the options there.",
+  "ar": "للتحدث، اضغط على الميكروفون في الشاشة التالية. إذا لم تره، فافتح الخيارات هناك.",
+  "ur": "بولنے کے لیے اگلی اسکرین پر مائیکروفون دبائیں۔ اگر وہ نظر نہ آئے تو وہاں اختیارات کھولیں۔",
+  "fr": "Pour parler, touchez le micro sur l’écran suivant. S’il n’apparaît pas, ouvrez les options."
+ },
  "watch.quick": {
   "en": "Often checked",
   "ar": "يُبحث عنها كثيراً",
