@@ -106,24 +106,6 @@ extension HalalStatus {
     }
 }
 
-/// The eight-pointed khatam star found in tilework: two squares, one turned 45 degrees.
-struct KhatamStar: Shape {
-    func path(in rect: CGRect) -> Path {
-        let centre = CGPoint(x: rect.midX, y: rect.midY)
-        let outer = min(rect.width, rect.height) / 2
-        let inner = outer * cos(.pi / 4) / cos(.pi / 8)
-        var path = Path()
-        for i in 0..<16 {
-            let radius = i.isMultiple(of: 2) ? outer : inner
-            let angle = CGFloat(i) * .pi / 8 - .pi / 2
-            let point = CGPoint(x: centre.x + radius * cos(angle), y: centre.y + radius * sin(angle))
-            if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
-        }
-        path.closeSubpath()
-        return path
-    }
-}
-
 struct StatusSeal: View {
     var status: HalalStatus
     var size: CGFloat

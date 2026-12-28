@@ -1324,5 +1324,53 @@
   "ar": "تُرسل الملاحظات بالبريد الإلكتروني عبر خدمة Web3Forms، مع لغة التطبيق ونوع الجهاز وإصدار نظامه.",
   "ur": "رائے Web3Forms نامی سروس کے ذریعے ای میل ہوتی ہے، ساتھ ایپ کی زبان، آلے کی قسم اور اس کے سسٹم کا ورژن بھی جاتا ہے۔",
   "fr": "Les retours sont envoyés par e-mail via le service Web3Forms, avec la langue de l’app, le type d’appareil et la version de son système."
+ },
+ "watch.ask": {
+  "en": "Say or type an ingredient",
+  "ar": "قل مكوّناً أو اكتبه",
+  "ur": "جزو بولیں یا لکھیں",
+  "fr": "Dites ou écrivez un ingrédient"
+ },
+ "watch.quick": {
+  "en": "Often checked",
+  "ar": "يُبحث عنها كثيراً",
+  "ur": "اکثر پوچھے جانے والے",
+  "fr": "Souvent vérifiés"
+ },
+ "watch.recent": {
+  "en": "Recent",
+  "ar": "الأخيرة",
+  "ur": "حالیہ",
+  "fr": "Récents"
+ },
+ "watch.unlisted": {
+  "en": "This isn’t on our lists of haram or doubtful ingredients. Check the spelling, then check the whole label on your iPhone.",
+  "ar": "هذا ليس في قوائمنا للمكونات المحرّمة أو المشتبه بها. تأكد من الإملاء، ثم افحص الملصق كاملاً على iPhone.",
+  "ur": "یہ حرام یا مشکوک اجزاء کی ہماری فہرست میں نہیں ہے۔ ہجے دیکھ لیں، پھر آئی فون پر پورا لیبل چیک کریں۔",
+  "fr": "Il n’est pas dans nos listes d’ingrédients haram ou douteux. Vérifiez l’orthographe, puis toute l’étiquette sur votre iPhone."
+ },
+ "watch.noList": {
+  "en": "Not on our lists",
+  "ar": "ليس في قوائمنا",
+  "ur": "ہماری فہرست میں نہیں",
+  "fr": "Absent de nos listes"
+ },
+ "watch.haram": {
+  "en": "This is haram, or contains something haram.",
+  "ar": "هذا حرام أو يحتوي على شيء محرّم.",
+  "ur": "یہ حرام ہے یا اس میں کوئی حرام چیز ہے۔",
+  "fr": "C’est haram, ou cela contient quelque chose de haram."
+ },
+ "watch.doubtful": {
+  "en": "It depends on the source. Ask the maker.",
+  "ar": "يعتمد ذلك على المصدر. اسأل الشركة المصنّعة.",
+  "ur": "یہ اس کے ماخذ پر منحصر ہے۔ بنانے والے سے پوچھیں۔",
+  "fr": "Cela dépend de l’origine. Demandez au fabricant."
+ },
+ "watch.note": {
+  "en": "The watch checks ingredients. To check a product, scan it with your iPhone.",
+  "ar": "تفحص الساعة المكونات. لفحص منتج، امسحه بجهاز iPhone.",
+  "ur": "گھڑی اجزاء چیک کرتی ہے۔ پروڈکٹ چیک کرنے کے لیے اسے آئی فون سے اسکین کریں۔",
+  "fr": "La montre vérifie les ingrédients. Pour un produit, scannez-le avec votre iPhone."
  }
 }

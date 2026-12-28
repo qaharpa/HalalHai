@@ -1,0 +1,58 @@
+name: 5. Check the watch app and take pictures
+on:
+  push:
+    branches: [main]
+    paths: ["HalalWatch/**", ".github/workflows/5-watch-pictures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app with its watch app
+        run: |
+          set -o pipefail
+          xcodebuild -project HalalLens.xcodeproj -scheme HalalLens -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; tail -40 build.log; exit 1; }
+          ls build/Build/Products/Debug-iphonesimulator/HalalLens.app/Watch
+      - name: Take the pictures
+        run: |
+          mkdir -p pics
+          xcrun simctl list runtimes
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if 'watchOS' in r['name'] and r['isAvailable']][-1])")
+          APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app/Watch/HalalWatch.app
+          BUNDLE=$(defaults read "$PWD/$APP/Info.plist" CFBundleIdentifier)
+          for W in "ultra|Apple Watch Ultra" "s9|Apple Watch Series 9 (45mm)"; do
+            NAME=${W%%|*}
+            TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; print([t['identifier'] for t in json.load(sys.stdin)['devicetypes'] if t['name'].startswith(sys.argv[1])][-1])" "${W#*|}")
+            DEVICE=$(xcrun simctl create "$NAME" "$TYPE" "$RUNTIME")
+            xcrun simctl bootstatus "$DEVICE" -b
+            xcrun simctl install "$DEVICE" "$APP"
+            shot() {
+              name=$1; shift
+              xcrun simctl terminate "$DEVICE" "$BUNDLE" || true
+              xcrun simctl launch "$DEVICE" "$BUNDLE" "$@"
+              sleep 9
+              xcrun simctl io "$DEVICE" screenshot "pics/$NAME-$name.png"
+            }
+            shot warm
+            for L in en ur ar fr; do
+              shot $L-home -language $L -recent '()'
+              shot $L-doubtful -language $L -demoText E471
+              shot $L-haram -language $L -demoText "$(case $L in ur) echo خنزیر;; ar) echo كحول;; fr) echo 'vin blanc';; *) echo 'white wine';; esac)"
+              shot $L-gelatine -language $L -demoText "$(case $L in ur) echo جیلاٹن;; ar) echo جيلاتين;; fr) echo gélatine;; *) echo gelatine;; esac)"
+            done
+            shot en-number -demoText 471
+            shot en-unlisted -demoText "blue rocks"
+            rm "pics/$NAME-warm.png"
+            xcrun simctl shutdown "$DEVICE"
+          done
+      - name: Keep them on their own branch
+        run: |
+          cd pics && git init -q -b store-pictures-watch && git add .
+          git -c user.name="Halal Hai" -c user.email="noreply@github.com" commit -qm "Pictures of the watch app"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures-watch

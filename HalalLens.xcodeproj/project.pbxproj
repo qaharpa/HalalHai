@@ -5,6 +5,183 @@
 	};
 	objectVersion = 77;
 	objects = {
+		A1B2C3D4E5F6000000000041 /* BeautyChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BeautyChecker.swift; path = HalalLens/Core/BeautyChecker.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000043 /* BeautyRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BeautyRules.swift; path = HalalLens/Core/BeautyRules.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000045 /* CodeParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CodeParser.swift; path = HalalLens/Core/CodeParser.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000047 /* DietChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DietChecker.swift; path = HalalLens/Core/DietChecker.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000049 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Game.swift; path = HalalLens/Core/Game.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000004B /* HalalAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HalalAnalyzer.swift; path = HalalLens/Core/HalalAnalyzer.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000004D /* IngredientRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IngredientRules.swift; path = HalalLens/Core/IngredientRules.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000004F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Models.swift; path = HalalLens/Core/Models.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000051 /* TextTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TextTools.swift; path = HalalLens/Core/TextTools.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000053 /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Shared.swift; path = HalalLens/Shared/Shared.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000055 /* Strings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Strings.json; path = HalalLens/Resources/Strings.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000042 /* BeautyChecker.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000041 /* BeautyChecker.swift */; };
+		A1B2C3D4E5F6000000000044 /* BeautyRules.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000043 /* BeautyRules.swift */; };
+		A1B2C3D4E5F6000000000046 /* CodeParser.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000045 /* CodeParser.swift */; };
+		A1B2C3D4E5F6000000000048 /* DietChecker.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000047 /* DietChecker.swift */; };
+		A1B2C3D4E5F600000000004A /* Game.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000049 /* Game.swift */; };
+		A1B2C3D4E5F600000000004C /* HalalAnalyzer.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004B /* HalalAnalyzer.swift */; };
+		A1B2C3D4E5F600000000004E /* IngredientRules.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004D /* IngredientRules.swift */; };
+		A1B2C3D4E5F6000000000050 /* Models.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004F /* Models.swift */; };
+		A1B2C3D4E5F6000000000052 /* TextTools.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000051 /* TextTools.swift */; };
+		A1B2C3D4E5F6000000000054 /* Shared.swift */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000053 /* Shared.swift */; };
+		A1B2C3D4E5F6000000000056 /* Strings.json */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000055 /* Strings.json */; };
+		A1B2C3D4E5F6000000000057 /* HalalWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HalalWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000058 /* HalalWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = HalalWatch;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000064 /* Shared with the watch */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000041 /* BeautyChecker.swift */,
+				A1B2C3D4E5F6000000000043 /* BeautyRules.swift */,
+				A1B2C3D4E5F6000000000045 /* CodeParser.swift */,
+				A1B2C3D4E5F6000000000047 /* DietChecker.swift */,
+				A1B2C3D4E5F6000000000049 /* Game.swift */,
+				A1B2C3D4E5F600000000004B /* HalalAnalyzer.swift */,
+				A1B2C3D4E5F600000000004D /* IngredientRules.swift */,
+				A1B2C3D4E5F600000000004F /* Models.swift */,
+				A1B2C3D4E5F6000000000051 /* TextTools.swift */,
+				A1B2C3D4E5F6000000000053 /* Shared.swift */,
+				A1B2C3D4E5F6000000000055 /* Strings.json */,
+			);
+			name = "Shared with the watch";
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000059 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000005A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000042 /* BeautyChecker.swift */,
+				A1B2C3D4E5F6000000000044 /* BeautyRules.swift */,
+				A1B2C3D4E5F6000000000046 /* CodeParser.swift */,
+				A1B2C3D4E5F6000000000048 /* DietChecker.swift */,
+				A1B2C3D4E5F600000000004A /* Game.swift */,
+				A1B2C3D4E5F600000000004C /* HalalAnalyzer.swift */,
+				A1B2C3D4E5F600000000004E /* IngredientRules.swift */,
+				A1B2C3D4E5F6000000000050 /* Models.swift */,
+				A1B2C3D4E5F6000000000052 /* TextTools.swift */,
+				A1B2C3D4E5F6000000000054 /* Shared.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000005B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000056 /* Strings.json */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000061 /* HalalWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000057 /* HalalWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1B2C3D4E5F6000000000060 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A1B2C3D4E5F6000000000061 /* HalalWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000062 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F6000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F600000000005C;
+			remoteInfo = HalalWatch;
+		};
+		A1B2C3D4E5F6000000000063 = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F600000000005C /* HalalWatch */;
+			targetProxy = A1B2C3D4E5F6000000000062;
+		};
+		A1B2C3D4E5F600000000005C /* HalalWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F600000000005D;
+			buildPhases = (
+				A1B2C3D4E5F600000000005A /* Sources */,
+				A1B2C3D4E5F6000000000059 /* Frameworks */,
+				A1B2C3D4E5F600000000005B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1B2C3D4E5F6000000000058 /* HalalWatch */,
+			);
+			name = HalalWatch;
+			productName = HalalWatch;
+			productReference = A1B2C3D4E5F6000000000057 /* HalalWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1B2C3D4E5F600000000005E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Halal Hai?";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(APP_BUNDLE_ID)";
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F600000000005F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Halal Hai?";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(APP_BUNDLE_ID)";
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F600000000005D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000005E /* Debug */,
+				A1B2C3D4E5F600000000005F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		A1B2C3D4E5F6000000000001 /* HalalLens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HalalLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D4E5F6000000000002 /* HalalLens */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -36,6 +213,8 @@
 			isa = PBXGroup;
 			children = (
 				A1B2C3D4E5F6000000000002 /* HalalLens */,
+				A1B2C3D4E5F6000000000058 /* HalalWatch */,
+				A1B2C3D4E5F6000000000064 /* Shared with the watch */,
 				A1B2C3D4E5F6000000000007 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -44,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				A1B2C3D4E5F6000000000001 /* HalalLens.app */,
+				A1B2C3D4E5F6000000000057 /* HalalWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,10 +235,12 @@
 				A1B2C3D4E5F6000000000004 /* Sources */,
 				A1B2C3D4E5F6000000000003 /* Frameworks */,
 				A1B2C3D4E5F6000000000005 /* Resources */,
+				A1B2C3D4E5F6000000000060 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1B2C3D4E5F6000000000063,
 			);
 			fileSystemSynchronizedGroups = (
 				A1B2C3D4E5F6000000000002 /* HalalLens */,
@@ -92,12 +274,14 @@
 			projectRoot = "";
 			targets = (
 				A1B2C3D4E5F6000000000008 /* HalalLens */,
+				A1B2C3D4E5F600000000005C /* HalalWatch */,
 			);
 		};
 		A1B2C3D4E5F600000000000B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.example.halalhai;
 				CLANG_ENABLE_MODULES = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -116,6 +300,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.example.halalhai;
 				CLANG_ENABLE_MODULES = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -146,7 +331,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.halalhai;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -172,7 +357,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.halalhai;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				TARGETED_DEVICE_FAMILY = "1,2";

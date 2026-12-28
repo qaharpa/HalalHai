@@ -1,19 +1,5 @@
 import SwiftUI
 
-enum AppLanguage: String, CaseIterable, Identifiable {
-    case en, ar, ur, fr
-    var id: String { rawValue }
-    var name: String {
-        switch self {
-        case .en: return "English"
-        case .ar: return "العربية"
-        case .ur: return "اردو"
-        case .fr: return "Français"
-        }
-    }
-    var isRightToLeft: Bool { self == .ar || self == .ur }
-}
-
 /// One member of the family and what they need to be warned about.
 struct Profile: Codable, Identifiable, Equatable {
     var id = UUID()
