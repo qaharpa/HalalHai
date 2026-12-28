@@ -83,7 +83,7 @@ struct AnswerView: View {
                     .padding(10)
                     .background(.white.opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
                 }
-                Text(store.t(answer.textKey)).font(.footnote).foregroundStyle(.secondary)
+                if let key = answer.textKey { Text(store.t(key)).font(.footnote).foregroundStyle(.secondary) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)

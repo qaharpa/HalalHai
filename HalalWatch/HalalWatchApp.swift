@@ -57,7 +57,7 @@ final class WatchStore: ObservableObject {
 struct WatchAnswer {
     var status: HalalStatus
     var titleKey: String
-    var textKey: String
+    var textKey: String?
     var findings: [Finding]
 
     init(_ text: String) {
@@ -68,6 +68,8 @@ struct WatchAnswer {
         switch verdict.status {
         case .haram: (status, titleKey, textKey) = (.haram, "status.haram", "watch.haram")
         case .doubtful: (status, titleKey, textKey) = (.doubtful, "status.doubtful", "watch.doubtful")
+        // Something worth knowing, but neither haram nor doubtful, such as whey.
+        case .halal where !verdict.findings.isEmpty: (status, titleKey, textKey) = (.unknown, "result.notes", nil)
         // One word can be misheard or misspelled, so not finding it never counts as halal here.
         case .halal, .unknown: (status, titleKey, textKey) = (.unknown, "watch.noList", "watch.unlisted")
         }
