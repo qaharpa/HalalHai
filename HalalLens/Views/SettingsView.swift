@@ -48,6 +48,13 @@ struct SettingsView: View {
                 }
                 Section {
                     Button(settings.t("settings.clear"), role: .destructive) { isConfirmingClear = true }
+                        // On the button itself, because an iPad shows the question beside it.
+                        .confirmationDialog(settings.t("settings.clear"), isPresented: $isConfirmingClear, titleVisibility: .visible) {
+                            Button(settings.t("settings.clear"), role: .destructive) { history.clear() }
+                            Button(settings.t("common.cancel"), role: .cancel) {}
+                        } message: {
+                            Text(settings.t("settings.clearNote"))
+                        }
                 } footer: {
                     Text(settings.t("settings.clearNote"))
                 }
@@ -69,6 +76,7 @@ struct SettingsView: View {
                     .font(.subheadline)
                 }
             }
+            .readableWidth()
             .navigationTitle(settings.t("tab.settings"))
             #if DEBUG
             .task { if UserDefaults.standard.bool(forKey: "demoFeedback") { isWriting = true } }
@@ -80,12 +88,6 @@ struct SettingsView: View {
                 TextField(settings.t("family.name"), text: $newName)
                 Button(settings.t("common.cancel"), role: .cancel) { newName = "" }
                 Button(settings.t("common.done")) { addPerson() }
-            }
-            .confirmationDialog(settings.t("settings.clear"), isPresented: $isConfirmingClear, titleVisibility: .visible) {
-                Button(settings.t("settings.clear"), role: .destructive) { history.clear() }
-                Button(settings.t("common.cancel"), role: .cancel) {}
-            } message: {
-                Text(settings.t("settings.clearNote"))
             }
         }
     }

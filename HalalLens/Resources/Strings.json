@@ -648,10 +648,10 @@
   "fr": "Aide et contact"
  },
  "settings.privacy": {
-  "en": "Photos are checked on your phone and never uploaded. Barcode numbers and product categories are sent to Open Food Facts. The Nearby tab sends the map area to Apple Maps.",
-  "ar": "تُفحص الصور على هاتفك ولا تُرفع أبداً. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts، وترسل صفحة «بالقرب» منطقة الخريطة إلى خرائط Apple.",
-  "ur": "تصاویر آپ کے فون پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو، اور ”قریب“ ٹیب نقشے کا علاقہ Apple Maps کو بھیجتا ہے۔",
-  "fr": "Les photos sont analysées sur votre téléphone et jamais envoyées. Les codes-barres et catégories sont envoyés à Open Food Facts. L’onglet À proximité envoie la zone de la carte à Apple Plans."
+  "en": "Photos are checked on your device and never uploaded. Barcode numbers and product categories are sent to Open Food Facts. The Nearby tab sends the map area to Apple Maps.",
+  "ar": "تُفحص الصور على جهازك ولا تُرفع أبداً. تُرسل أرقام الباركود وفئات المنتجات إلى Open Food Facts، وترسل صفحة «بالقرب» منطقة الخريطة إلى خرائط Apple.",
+  "ur": "تصاویر آپ کے آلے پر جانچی جاتی ہیں اور کبھی اپ لوڈ نہیں ہوتیں۔ بارکوڈ نمبر اور پروڈکٹ کے زمرے Open Food Facts کو، اور ”قریب“ ٹیب نقشے کا علاقہ Apple Maps کو بھیجتا ہے۔",
+  "fr": "Les photos sont analysées sur votre appareil et jamais envoyées. Les codes-barres et catégories sont envoyés à Open Food Facts. L’onglet À proximité envoie la zone de la carte à Apple Plans."
  },
  "tab.nearby": {
   "en": "Nearby",
@@ -1320,9 +1320,9 @@
   "fr": "Sombre"
  },
  "feedback.privacyApp": {
-  "en": "Feedback is sent by email through a service called Web3Forms, with your app language and phone software version.",
-  "ar": "تُرسل الملاحظات بالبريد الإلكتروني عبر خدمة Web3Forms، مع لغة التطبيق وإصدار نظام الهاتف.",
-  "ur": "رائے Web3Forms نامی سروس کے ذریعے ای میل ہوتی ہے، ساتھ ایپ کی زبان اور فون کے سسٹم کا ورژن بھی جاتا ہے۔",
-  "fr": "Les retours sont envoyés par e-mail via le service Web3Forms, avec la langue de l’app et la version du système du téléphone."
+  "en": "Feedback is sent by email through a service called Web3Forms, with your app language, device type and software version.",
+  "ar": "تُرسل الملاحظات بالبريد الإلكتروني عبر خدمة Web3Forms، مع لغة التطبيق ونوع الجهاز وإصدار نظامه.",
+  "ur": "رائے Web3Forms نامی سروس کے ذریعے ای میل ہوتی ہے، ساتھ ایپ کی زبان، آلے کی قسم اور اس کے سسٹم کا ورژن بھی جاتا ہے۔",
+  "fr": "Les retours sont envoyés par e-mail via le service Web3Forms, avec la langue de l’app, le type d’appareil et la version de son système."
  }
 }

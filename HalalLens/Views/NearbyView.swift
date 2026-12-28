@@ -14,9 +14,14 @@ struct NearbyView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                map
-                list
+            GeometryReader { space in
+                // An iPad on its side, or a large one, has room for the map beside the list.
+                let isWide = space.size.width >= 1000
+                let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+                layout {
+                    map.frame(height: isWide ? nil : (space.size.width > 780 ? space.size.height * 0.45 : 300))
+                    list.frame(width: isWide ? 420 : nil)
+                }
             }
             .navigationTitle(settings.t("near.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -67,7 +72,6 @@ struct NearbyView: View {
             .padding(.bottom, 28)
             .disabled(finder.state == .loading)
         }
-        .frame(height: 300)
     }
 
     private var list: some View {
@@ -106,6 +110,7 @@ struct NearbyView: View {
                 }
             }
             .contentMargins(.top, 12, for: .scrollContent)
+            .readableWidth()
             .onChange(of: selected) { _, id in
                 if let id { withAnimation { scroll.scrollTo(id, anchor: .top) } }
             }
@@ -124,7 +129,11 @@ struct NearbyView: View {
                 Button(settings.t("near.directions")) { place.item.openInMaps(launchOptions: nil) }
                 if let phone = place.item.phoneNumber,
                    let url = URL(string: "tel:" + phone.filter { $0.isNumber || $0 == "+" }) {
-                    Button(settings.t("near.call")) { openURL(url) }
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Button(settings.t("near.call")) { openURL(url) }
+                    } else {
+                        Text(phone).textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
+                    }
                 }
             }
             // Without this style, tapping anywhere in a list row presses every button in it.

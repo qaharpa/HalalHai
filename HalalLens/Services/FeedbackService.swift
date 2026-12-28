@@ -10,7 +10,7 @@ enum FeedbackService {
     @MainActor
     static func send(kind: String, message: String, email: String, details: String?, language: String) async -> Outcome {
         var body = ["access_key": AppConfig.feedbackKey, "subject": "Halal Hai? feedback: \(kind)", "from_name": "Halal Hai?", "type": kind,
-                    "message": message, "app_language": language, "phone": "iPhone app, iOS \(UIDevice.current.systemVersion)"]
+                    "message": message, "app_language": language, "phone": "\(UIDevice.current.model) app, version \(UIDevice.current.systemVersion)"]
         if !email.isEmpty { body["email"] = email }
         if let details { body["product_details"] = details }
 

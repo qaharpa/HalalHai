@@ -9,7 +9,7 @@ permissions:
 jobs:
   pictures:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Build the app
@@ -18,10 +18,10 @@ jobs:
           xcodebuild -project HalalLens.xcodeproj -scheme HalalLens -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { tail -60 build.log; exit 1; }
-      - name: Take the pictures on the largest iPhone
+      - name: Take the pictures on the largest iPad, and check a smaller one
         run: |
           mkdir -p pics
-          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']][-1])")
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPad Pro 13' in x['name']][-1])")
           xcrun simctl bootstatus "$DEVICE" -b
           APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app
           xcrun simctl install "$DEVICE" "$APP"
@@ -47,8 +47,23 @@ jobs:
             shot $L-settings -startTab 3 -language $L
           done
           rm pics/warm-up.png
+          # A smaller iPad, only to check the layout.
+          xcrun simctl shutdown "$DEVICE" || true
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPad mini' in x['name'] or 'iPad (A16)' in x['name'] or 'iPad Air 11' in x['name']][-1])")
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
+          xcrun simctl location "$DEVICE" set -27.4698,153.0251 || true
+          shot small-warm -startTab 1
+          shot small-near -startTab 1
+          shot small-home -startTab 4
+          shot small-scan -startTab 0
+          shot small-settings-ur -startTab 3 -language ur -theme teal -mode dark
+          shot small-result -startTab 2 -demoOpen YES
+          shot small-feedback -startTab 3 -demoFeedback YES
+          rm pics/small-warm.png
       - name: Keep them on their own branch
         run: |
-          cd pics && git init -q -b store-pictures && git add . 
+          cd pics && git init -q -b store-pictures-ipad && git add . 
           git -c user.name="Halal Hai" -c user.email="noreply@github.com" commit -qm "Pictures for the App Store"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures-ipad

@@ -10,6 +10,7 @@ struct ScanView: View {
     @EnvironmentObject private var history: HistoryStore
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
+    @Environment(\.horizontalSizeClass) private var widthClass
 
     @StateObject private var model = ScanModel()
     @StateObject private var link = CameraLink()
@@ -134,9 +135,10 @@ struct ScanView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 16)
+        .frame(maxWidth: 560)
         .frame(maxWidth: .infinity)
-        // Stops above the tab bar, so the tab names keep their contrast.
-        .background(Theme.deep, ignoresSafeAreaEdges: [])
+        // Stops above the tab bar, so the tab names keep their contrast. On an iPad the tabs are at the top.
+        .background(Theme.deep, ignoresSafeAreaEdges: widthClass == .regular ? .bottom : [])
     }
 
     private var shutter: some View {

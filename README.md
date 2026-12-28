@@ -4,7 +4,7 @@ The iPhone files keep their original name, `HalalLens`. People who use the app n
 
 This project moved here from `qaharpa/HalalLens`. Keep that project: it sends people from the old address to the new one.
 
-A web app and an iPhone app (iOS 17 or later) that check whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
+A web app and an iPhone and iPad app (iOS or iPadOS 17 or later) that check whether food is halal from a barcode, QR code, photo, ingredients label or typed list.
 
 ## The web app (free)
 

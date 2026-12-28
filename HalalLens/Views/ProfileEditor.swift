@@ -40,6 +40,7 @@ struct ProfileEditor: View {
                 }
             }
         }
+        .readableWidth()
         .navigationTitle(settings.name(of: profile.wrappedValue))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -43,6 +43,7 @@ private struct ResultContent: View {
                     }
                 }
             }
+            .readableWidth()
             .navigationTitle(settings.t("result.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

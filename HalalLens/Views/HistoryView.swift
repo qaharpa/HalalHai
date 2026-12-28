@@ -42,6 +42,7 @@ struct HistoryView: View {
                 }
             }
             .listSectionSpacing(.compact)
+            .readableWidth()
             .navigationTitle(settings.t("tab.history"))
             .searchable(text: $query, prompt: settings.t("history.search"))
             .overlay { if shown.isEmpty, !query.isEmpty { ContentUnavailableView.search(text: query) } }
