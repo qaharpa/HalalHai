@@ -15,12 +15,12 @@ struct NearbyView: View {
     var body: some View {
         NavigationStack {
             GeometryReader { space in
-                // An iPad on its side, or a large one, has room for the map beside the list.
-                let isWide = space.size.width >= 1000
+                // A large iPad, an iPad on its side and an open iPhone Duo on its side have room for the map beside the list.
+                let isWide = space.size.width >= 1000 || (space.size.width >= 700 && space.size.width > space.size.height)
                 let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
                 layout {
                     map.frame(height: isWide ? nil : (space.size.width > 780 ? space.size.height * 0.45 : 300))
-                    list.frame(width: isWide ? 420 : nil)
+                    list.frame(width: isWide ? min(420, space.size.width * 0.5) : nil)
                 }
             }
             .navigationTitle(settings.t("near.title"))

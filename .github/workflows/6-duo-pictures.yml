@@ -1,0 +1,56 @@
+name: 6. Check the app on iPhone Duo and take pictures
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/6-duo-pictures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: What this Mac offers
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devicetypes | grep -iE "duo|ultra|series 9" || true
+          xcrun simctl list devices available | grep -iE "^--|duo"
+          xcrun simctl help | head -90
+          for c in ui io device fold posture hinge; do echo "=== $c"; xcrun simctl help $c 2>&1 | head -60; done
+          ls "$(xcode-select -p)/usr/bin" | tr '\n' ' '
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -project HalalLens.xcodeproj -scheme HalalLens -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; tail -40 build.log; exit 1; }
+          grep -E "warning:.*(Halal|deprec)" build.log | sort -u | head -20 || true
+      - name: Start the iPhone Duo
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'Duo' in x['name']][-1])")
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app
+          xcrun simctl install "$DEVICE" "$APP"
+          echo "BUNDLE=$(defaults read "$PWD/$APP/Info.plist" CFBundleIdentifier)" >> "$GITHUB_ENV"
+          xcrun simctl io "$DEVICE" enumerate || true
+      - name: Take the pictures
+        run: |
+          mkdir -p pics
+          xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
+          xcrun simctl location "$DEVICE" set -27.4698,153.0251 || true
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -startTab 4
+          sleep 14
+          xcrun simctl io "$DEVICE" screenshot pics/plain.png || true
+          for D in internal external inner outer main secondary; do xcrun simctl io "$DEVICE" screenshot --display=$D pics/display-$D.png 2>&1 | tail -2 || true; done
+          sips -g pixelWidth -g pixelHeight pics/*.png || true
+      - name: Keep them on their own branch
+        if: always()
+        run: |
+          mkdir -p pics; cd pics && git init -q -b store-pictures-duo && git add .
+          git -c user.name="Halal Hai" -c user.email="noreply@github.com" commit -qm "Pictures on iPhone Duo" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-pictures-duo
