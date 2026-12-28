@@ -4,7 +4,6 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var settings: AppSettings
     var onScan: () -> Void
-    @Environment(\.horizontalSizeClass) private var widthClass
     @State private var isPlaying = false
 
     var body: some View {
@@ -45,8 +44,8 @@ struct HomeView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        // On an iPad the tabs are at the top, so the colour goes down to the bottom edge too.
-        .background(Theme.deep.ignoresSafeArea(edges: widthClass == .regular ? .all : .top))
+        // Up to every edge: the tabs are at the bottom on an iPhone, at the top on an iPad and at the side on an iPhone Duo.
+        .background(Theme.deep.ignoresSafeArea())
         .toolbarBackground(.visible, for: .tabBar)
         .sheet(isPresented: $isPlaying) {
             GameView()

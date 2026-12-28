@@ -4,6 +4,7 @@ import SwiftUI
 struct NearbyView: View {
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.openURL) private var openURL
+    @Environment(\.horizontalSizeClass) private var widthClass
     @StateObject private var finder = PlaceFinder()
     @State private var kind = PlaceFinder.Kind.restaurants
     @State private var camera = MapCameraPosition.automatic
@@ -25,6 +26,9 @@ struct NearbyView: View {
             }
             .navigationTitle(settings.t("near.title"))
             .navigationBarTitleDisplayMode(.inline)
+            // Without this, the map shows through the search box on small screens and its words cannot be read.
+            .toolbarBackground(widthClass == .compact ? .visible : .automatic, for: .navigationBar)
+            .toolbarBackground(widthClass == .compact ? AnyShapeStyle(Color(uiColor: .systemBackground)) : AnyShapeStyle(.bar), for: .navigationBar)
             .searchable(text: $placeName, prompt: settings.t(kind.searchKey))
             .autocorrectionDisabled()
             .onSubmit(of: .search) { search(named: placeName) }

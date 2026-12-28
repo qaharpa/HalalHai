@@ -48,6 +48,7 @@ jobs:
           all() {
             for L in en ur ar fr; do
               shot $1-$L-home -startTab 4 -language $L
+              if [ $L = en ]; then shot $1-$L-scan2 -startTab 0; fi
               shot $1-$L-result -startTab 2 -demoOpen YES -language $L
               shot $1-$L-beauty -startTab 2 -demoBeauty YES -language $L
               shot $1-$L-near -startTab 1 -language $L
@@ -74,6 +75,18 @@ jobs:
           shot open-en-scan -startTab 0
           all open
           rm -f pics/warm.png
+          # An ordinary iPhone, to see that nothing changed there.
+          xcrun simctl shutdown "$DEVICE"
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS-27-0' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']][-1])")
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/HalalLens.app
+          xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
+          xcrun simctl location "$DEVICE" set -27.4698,153.0251 || true
+          for S in "near 1" "home 4" "scan 0" "history 2" "settings 3" "near 1"; do
+            xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -startTab ${S#* }
+            sleep 12
+            xcrun simctl io "$DEVICE" screenshot "pics/phone-${S% *}.png"
+          done
       - name: Keep them on their own branch
         if: always()
         run: |
