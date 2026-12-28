@@ -12,15 +12,6 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: What this Mac offers
-        run: |
-          xcodebuild -version
-          xcrun simctl list runtimes
-          xcrun simctl list devicetypes | grep -iE "duo|ultra|series 9" || true
-          xcrun simctl list devices available | grep -iE "^--|duo"
-          xcrun simctl help | head -90
-          for c in ui io device fold posture hinge; do echo "=== $c"; xcrun simctl help $c 2>&1 | head -60; done
-          ls "$(xcode-select -p)/usr/bin" | tr '\n' ' '
       - name: Build the app
         run: |
           set -o pipefail
@@ -30,24 +21,59 @@ jobs:
           grep -E "warning:.*(Halal|deprec)" build.log | sort -u | head -20 || true
       - name: Start the iPhone Duo
         run: |
-          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'Duo' in x['name']][-1])")
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS-27-1' in k for x in d[k] if 'Duo' in x['name']][-1])")
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$DEVICE" -b
           APP=build/Build/Products/Debug-iphonesimulator/HalalLens.app
           xcrun simctl install "$DEVICE" "$APP"
           echo "BUNDLE=$(defaults read "$PWD/$APP/Info.plist" CFBundleIdentifier)" >> "$GITHUB_ENV"
-          xcrun simctl io "$DEVICE" enumerate || true
+      - name: Get the tool that folds the simulator
+        run: |
+          # MIT licence. Fixed to a version whose code was read first.
+          git clone -q https://github.com/skarol/duoctl.git "$RUNNER_TEMP/duoctl"
+          git -C "$RUNNER_TEMP/duoctl" checkout -q c6ff3e961a9858fb061907448e702d7d1617dc4a
       - name: Take the pictures
         run: |
           mkdir -p pics
+          duo() { "$RUNNER_TEMP/duoctl/bin/duoctl" -d "$DEVICE" "$@"; }
           xcrun simctl privacy "$DEVICE" grant location "$BUNDLE" || true
           xcrun simctl location "$DEVICE" set -27.4698,153.0251 || true
           xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
-          xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -startTab 4
-          sleep 14
-          xcrun simctl io "$DEVICE" screenshot pics/plain.png || true
-          for D in internal external inner outer main secondary; do xcrun simctl io "$DEVICE" screenshot --display=$D pics/display-$D.png 2>&1 | tail -2 || true; done
-          sips -g pixelWidth -g pixelHeight pics/*.png || true
+          shot() {
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -AppleLocale en_AU "$@"
+            sleep 9
+            duo screenshot "pics/$name.png"
+          }
+          all() {
+            for L in en ur ar fr; do
+              shot $1-$L-home -startTab 4 -language $L
+              shot $1-$L-result -startTab 2 -demoOpen YES -language $L
+              shot $1-$L-beauty -startTab 2 -demoBeauty YES -language $L
+              shot $1-$L-near -startTab 1 -language $L
+              shot $1-$L-history -startTab 2 -language $L
+              shot $1-$L-game -startTab 4 -demoGame YES -language $L
+              shot $1-$L-settings -startTab 3 -language $L
+            done
+          }
+          shot warm -startTab 1; rm pics/warm.png
+          all closed
+          # Unfold it while the app is running: the place on screen must be kept.
+          xcrun simctl launch --terminate-running-process "$DEVICE" "$BUNDLE" -demo YES -startTab 3
+          sleep 6
+          duo open --duration 1
+          sleep 3
+          duo state
+          duo screenshot pics/just-opened.png
+          shot side-en-home -startTab 4
+          shot side-en-near -startTab 1
+          shot side-en-scan -startTab 0
+          shot side-en-result -startTab 2 -demoOpen YES
+          duo rotate portrait
+          duo state
+          shot open-en-scan -startTab 0
+          all open
+          rm -f pics/warm.png
       - name: Keep them on their own branch
         if: always()
         run: |
