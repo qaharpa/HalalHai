@@ -52,6 +52,9 @@ struct RootView: View {
 
     @EnvironmentObject private var history: HistoryStore
     @Binding var tab: Int
+    #if DEBUG
+    private static var demoStarted = false
+    #endif
 
     var body: some View {
         TabView(selection: $tab) {
@@ -76,6 +79,8 @@ struct RootView: View {
         .onAppear {
             if UserDefaults.standard.object(forKey: "startTab") != nil { tab = UserDefaults.standard.integer(forKey: "startTab") }
             if UserDefaults.standard.bool(forKey: "demo"), history.records.isEmpty { history.addSamples() }
+            guard !Self.demoStarted else { return }
+            Self.demoStarted = true
             // Changes the language while the app is open, as a person does in Settings: "ur,en".
             for (step, code) in (UserDefaults.standard.string(forKey: "demoSwitch") ?? "").split(separator: ",").enumerated() {
                 guard let next = AppLanguage(rawValue: String(code)) else { continue }
