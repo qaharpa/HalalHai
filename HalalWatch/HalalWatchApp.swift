@@ -11,7 +11,6 @@ struct HalalWatchApp: App {
             AskView()
                 .environmentObject(store)
                 .environment(\.locale, Locale(identifier: store.language.rawValue))
-                .environment(\.layoutDirection, store.language.isRightToLeft ? .rightToLeft : .leftToRight)
         }
     }
 }
@@ -30,6 +29,9 @@ final class WatchStore: ObservableObject {
         language = UserDefaults.standard.string(forKey: "language").flatMap(AppLanguage.init(rawValue:)) ?? preferred ?? .en
         recent = UserDefaults.standard.stringArray(forKey: "recent") ?? []
     }
+
+    /// For the content only. The clock and the back button keep the watch's own direction, so they never overlap.
+    var direction: LayoutDirection { language.isRightToLeft ? .rightToLeft : .leftToRight }
 
     func remember(_ text: String) {
         recent = Array(([text] + recent.filter { $0.caseInsensitiveCompare(text) != .orderedSame }).prefix(8))

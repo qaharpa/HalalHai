@@ -16,8 +16,6 @@ struct AskView: View {
                             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                     } onSubmit: { check($0) }
                         .listRowBackground(RoundedRectangle(cornerRadius: 14).fill(Brand.blue))
-                } footer: {
-                    Text(store.t("watch.note"))
                 }
                 if !store.recent.isEmpty {
                     Section(store.t("watch.recent")) { ForEach(store.recent.prefix(4), id: \.self) { row($0) } }
@@ -28,9 +26,10 @@ struct AskView: View {
                         ForEach(AppLanguage.allCases) { Text($0.name).tag($0) }
                     }
                 } footer: {
-                    Text(store.t("result.disclaimer") + " " + store.t("result.unreviewed"))
+                    Text([store.t("watch.note"), store.t("result.disclaimer"), store.t("result.unreviewed")].joined(separator: "\n\n"))
                 }
             }
+            .environment(\.layoutDirection, store.direction)
             .navigationTitle(store.t("app.name"))
             .navigationDestination(for: String.self) { AnswerView(text: $0) }
         }
@@ -64,10 +63,15 @@ struct AnswerView: View {
     var body: some View {
         let answer = WatchAnswer(text)
         ScrollView {
-            VStack(spacing: 8) {
-                WatchSeal(status: answer.status, size: 74)
-                Text(store.t(answer.titleKey)).font(.title3.bold()).foregroundStyle(answer.status.watchColor).multilineTextAlignment(.center)
-                Text(text).font(.headline).multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    WatchSeal(status: answer.status, size: 54)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(store.t(answer.titleKey)).font(.title3.bold()).foregroundStyle(answer.status.watchColor)
+                        Text(text).font(.headline).lineLimit(3)
+                    }
+                }
+                .accessibilityElement(children: .combine)
                 ForEach(answer.findings) { finding in
                     VStack(alignment: .leading, spacing: 2) {
                         if finding.term.caseInsensitiveCompare(text) != .orderedSame {
@@ -79,11 +83,12 @@ struct AnswerView: View {
                     .padding(10)
                     .background(.white.opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
                 }
-                Text(store.t(answer.textKey)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(store.t(answer.textKey)).font(.footnote).foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
         }
+        .environment(\.layoutDirection, store.direction)
         .navigationTitle(store.t("result.title"))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   pictures:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -43,10 +43,17 @@ jobs:
             for L in en ur ar fr; do
               shot $L-home -language $L -recent '()'
               shot $L-doubtful -language $L -demoText E471
-              shot $L-haram -language $L -demoText "$(case $L in ur) echo خنزیر;; ar) echo كحول;; fr) echo 'vin blanc';; *) echo 'white wine';; esac)"
-              shot $L-gelatine -language $L -demoText "$(case $L in ur) echo جیلاٹن;; ar) echo جيلاتين;; fr) echo gélatine;; *) echo gelatine;; esac)"
+              case $L in
+                (ur) BAD="خنزیر"; GEL="جیلاٹن" ;;
+                (ar) BAD="كحول"; GEL="جيلاتين" ;;
+                (fr) BAD="vin blanc"; GEL="gélatine" ;;
+                (*) BAD="white wine"; GEL="gelatine" ;;
+              esac
+              shot $L-haram -language $L -demoText "$BAD"
+              shot $L-gelatine -language $L -demoText "$GEL"
             done
             shot en-number -demoText 471
+            shot en-list -demoText whey
             shot en-unlisted -demoText "blue rocks"
             rm "pics/$NAME-warm.png"
             xcrun simctl shutdown "$DEVICE"
